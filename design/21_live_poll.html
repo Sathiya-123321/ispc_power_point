@@ -1,0 +1,683 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>22 Live Poll</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      user-select: none;
+      -webkit-font-smoothing: antialiased;
+    }
+    .font-mono-code {
+      font-family: 'JetBrains Mono', monospace;
+    }
+    /* Subtle custom scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #f1f2f4;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #c7ccd6;
+      border-radius: 3px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #9fa6b2;
+    }
+  </style>
+</head>
+<body class="bg-[#18191B] text-[#1E1E1E] flex flex-col items-center justify-center min-h-screen p-4 overflow-hidden">
+
+  <!-- Desktop App 1920x1080 Container (Scaled/Contained) -->
+  <div class="w-[1920px] h-[1080px] bg-[#F3F4F6] flex flex-col shadow-2xl border border-[#3E424B] overflow-hidden relative select-none">
+    
+    <!-- 1. OS & APP ENVIRONMENT INDICATOR TOP BAR (Dark Native Window Chrome) -->
+    <header class="h-[36px] bg-[#1E1F22] text-[#A6ADB8] flex items-center justify-between px-4 text-xs font-medium border-b border-[#2B2D31] shrink-0 z-30">
+      <div class="flex items-center space-x-3">
+        <span class="inline-flex items-center gap-1.5 font-semibold text-white tracking-wide">
+          <span class="w-2.5 h-2.5 rounded-full bg-[#D32F2F]"></span>
+          22 Live Poll
+        </span>
+        <span class="text-[#565C66]">|</span>
+        <span class="text-[#D1D5DB]">ISPC POWER POINT Desktop Environment (1920×1080)</span>
+        <span class="text-[#565C66]">•</span>
+        <span class="bg-[#2B2D31] text-[#9CA3AF] px-2 py-0.5 rounded text-[11px] font-mono-code">Audience Response Engine 4.2</span>
+      </div>
+
+      <div class="flex items-center space-x-4">
+        <!-- Live Audience Connection Status -->
+        <div class="flex items-center gap-1.5 bg-[#14291F] border border-[#166534] text-[#4ADE80] px-2.5 py-0.5 rounded-full text-[11px] font-medium">
+          <span class="w-1.5 h-1.5 rounded-full bg-[#22C55E] animate-pulse"></span>
+          <span>Live Poll Socket: Connected (142 Active Voters)</span>
+        </div>
+        
+        <span class="text-[#565C66]">|</span>
+        <span class="text-[#9CA3AF] text-[11px]">Build 2026.1 Windows Edition</span>
+        
+        <!-- Standard Windows Window Controls -->
+        <div class="flex items-center space-x-2 pl-3">
+          <button class="w-6 h-6 flex items-center justify-center text-[#9CA3AF] hover:text-white hover:bg-[#2F3136] rounded transition">
+            <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14"/></svg>
+          </button>
+          <button class="w-6 h-6 flex items-center justify-center text-[#9CA3AF] hover:text-white hover:bg-[#2F3136] rounded transition">
+            <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="4" width="16" height="16" rx="1"/></svg>
+          </button>
+          <button class="w-6 h-6 flex items-center justify-center text-[#9CA3AF] hover:text-white hover:bg-[#E81123] rounded transition">
+            <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6L6 18M6 6l12 12"/></svg>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- 2. POWER POINT TITLE & TAB BAR -->
+    <div class="bg-[#FFFFFF] border-b border-[#E1E4EA] px-4 pt-2 shrink-0">
+      <!-- Quick Access & Document Title Row -->
+      <div class="flex items-center justify-between pb-2">
+        <div class="flex items-center space-x-3">
+          <!-- App Logo P Icon -->
+          <div class="w-7 h-7 bg-[#D32F2F] text-white rounded flex items-center justify-center font-bold text-sm shadow-sm tracking-wider">
+            P
+          </div>
+          <!-- Quick Access Toolbar -->
+          <div class="flex items-center space-x-1 text-[#5A606D]">
+            <button title="Save (Ctrl+S)" class="p-1.5 hover:bg-[#F3F4F6] rounded text-[#4B5563]">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7H5a2 2 0 00-2 2v9a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-3m-1 4l-3 3m0 0l-3-3m3 3V4"/></svg>
+            </button>
+            <button title="Undo (Ctrl+Z)" class="p-1.5 hover:bg-[#F3F4F6] rounded text-[#4B5563]">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 10h10a5 5 0 015 5v2M3 10l6-6m-6 6l6 6"/></svg>
+            </button>
+            <button title="Redo (Ctrl+Y)" class="p-1.5 hover:bg-[#F3F4F6] rounded text-[#4B5563]">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 10H11a5 5 0 00-5 5v2m15-7l-6-6m6 6l-6 6"/></svg>
+            </button>
+          </div>
+
+          <div class="h-4 w-[1px] bg-[#E5E7EB] mx-1"></div>
+
+          <!-- Document Title & Sync Pill -->
+          <div class="flex items-center space-x-2">
+            <span class="text-sm font-semibold text-[#1F2937]">Presentation1 - ISPC POWER POINT</span>
+            <span class="inline-flex items-center px-2 py-0.5 rounded text-[11px] font-medium bg-[#ECFDF5] text-[#059669] border border-[#A7F3D0]">
+              <span class="w-1.5 h-1.5 rounded-full bg-[#10B981] mr-1.5"></span>
+              Synced
+            </span>
+          </div>
+        </div>
+
+        <!-- Search Bar, Profile & Share -->
+        <div class="flex items-center space-x-3">
+          <div class="relative w-80">
+            <input type="text" placeholder="Search for a command (Ctrl+K)" class="w-full bg-[#F3F4F6] text-xs text-[#374151] rounded-md pl-8 pr-3 py-1.5 border border-transparent focus:border-[#D32F2F] focus:bg-white focus:outline-none transition" />
+            <svg class="w-3.5 h-3.5 text-[#9CA3AF] absolute left-2.5 top-2.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+          </div>
+
+          <div class="flex items-center space-x-2 pl-2 border-l border-[#E5E7EB]">
+            <div class="w-7 h-7 rounded-full bg-[#D32F2F] text-white flex items-center justify-center text-xs font-semibold">
+              AM
+            </div>
+            <div class="flex items-center space-x-1 cursor-pointer">
+              <span class="text-xs font-medium text-[#374151]">Alex M.</span>
+              <svg class="w-3 h-3 text-[#6B7280]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Ribbon Tab Row -->
+      <nav class="flex items-center space-x-1 text-xs font-medium">
+        <button class="px-3.5 py-1.5 text-[#4B5563] hover:text-[#111827] hover:bg-[#F3F4F6] rounded-t transition">File</button>
+        <button class="px-3.5 py-1.5 text-[#4B5563] hover:text-[#111827] hover:bg-[#F3F4F6] rounded-t transition">Home</button>
+        <button class="px-3.5 py-1.5 text-[#4B5563] hover:text-[#111827] hover:bg-[#F3F4F6] rounded-t transition">Insert</button>
+        <button class="px-3.5 py-1.5 text-[#4B5563] hover:text-[#111827] hover:bg-[#F3F4F6] rounded-t transition">Design</button>
+        <button class="px-3.5 py-1.5 text-[#4B5563] hover:text-[#111827] hover:bg-[#F3F4F6] rounded-t transition">Animations</button>
+        <button class="px-3.5 py-1.5 text-[#4B5563] hover:text-[#111827] hover:bg-[#F3F4F6] rounded-t transition">Slide Show</button>
+        <button class="px-3.5 py-1.5 text-[#4B5563] hover:text-[#111827] hover:bg-[#F3F4F6] rounded-t transition">Review</button>
+        <button class="px-3.5 py-1.5 text-[#4B5563] hover:text-[#111827] hover:bg-[#F3F4F6] rounded-t transition">View</button>
+        <button class="px-3.5 py-1.5 text-[#D32F2F] font-bold border-b-2 border-[#D32F2F] bg-[#FEF2F2] rounded-t flex items-center gap-1.5">
+          <svg class="w-3.5 h-3.5 text-[#D32F2F]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg>
+          Live Poll &amp; Q&amp;A
+        </button>
+      </nav>
+    </div>
+
+    <!-- 3. RIBBON BAR (EXACT 120px HEIGHT) -->
+    <div class="h-[120px] bg-[#F9FAFB] border-b border-[#E1E4EA] px-4 py-2 flex items-stretch space-x-3 shrink-0 overflow-x-auto">
+      
+      <!-- Group 1: Poll Configuration -->
+      <div class="relative bg-white border border-[#E5E7EB] rounded-md px-3 pt-2 pb-6 flex items-center space-x-2 shrink-0 shadow-xs">
+        <button class="flex flex-col items-center justify-center p-2 rounded hover:bg-[#F3F4F6] text-[#D32F2F] transition">
+          <div class="w-9 h-9 rounded bg-[#FEE2E2] flex items-center justify-center mb-1">
+            <svg class="w-5 h-5 text-[#D32F2F]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6"/></svg>
+          </div>
+          <span class="text-[12px] font-medium text-[#111111] leading-tight">New Poll</span>
+        </button>
+
+        <div class="flex flex-col space-y-1">
+          <button class="flex items-center space-x-2 px-2 py-1 rounded hover:bg-[#F3F4F6] text-[12px] text-[#374151]">
+            <svg class="w-3.5 h-3.5 text-[#6B7280]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 10h16M4 14h16M4 18h16"/></svg>
+            <span>Multiple Choice</span>
+          </button>
+          <button class="flex items-center space-x-2 px-2 py-1 rounded hover:bg-[#F3F4F6] text-[12px] text-[#374151]">
+            <svg class="w-3.5 h-3.5 text-[#6B7280]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 8h10M7 12h4m1 8l-4-4H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-3l-4 4z"/></svg>
+            <span>Word Cloud</span>
+          </button>
+          <button class="flex items-center space-x-2 px-2 py-1 rounded hover:bg-[#F3F4F6] text-[12px] text-[#374151]">
+            <svg class="w-3.5 h-3.5 text-[#6B7280]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11.049 2.927c.3-.921 1.603-.921 1.902 0l1.519 4.674a1 1 0 00.95.69h4.915c.969 0 1.371 1.24.588 1.81l-3.976 2.888a1 1 0 00-.363 1.118l1.518 4.674c.3.922-.755 1.688-1.538 1.118l-3.976-2.888a1 1 0 00-1.176 0l-3.976 2.888c-.783.57-1.838-.197-1.538-1.118l1.518-4.674a1 1 0 00-.363-1.118l-3.976-2.888c-.784-.57-.38-1.81.588-1.81h4.914a1 1 0 00.951-.69l1.519-4.674z"/></svg>
+            <span>Quiz Ranking</span>
+          </button>
+        </div>
+        <span class="absolute bottom-1 left-0 right-0 text-center text-[11px] font-medium text-[#6B7280]">Poll Types</span>
+      </div>
+
+      <!-- Group 2: Display & Output -->
+      <div class="relative bg-white border border-[#E5E7EB] rounded-md px-3 pt-2 pb-6 flex items-center space-x-3 shrink-0 shadow-xs">
+        <button class="flex flex-col items-center justify-center p-2 rounded hover:bg-[#F3F4F6] text-[#111111] transition">
+          <div class="w-9 h-9 rounded bg-[#EFF6FF] flex items-center justify-center mb-1">
+            <svg class="w-5 h-5 text-[#2563EB]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v1m6 11h2m-6 0h-2v4m0-11v3m0 0h.01M12 12h4.01M16 20h4M4 12h4m12 0h.01M5 8h2a1 1 0 001-1V5a1 1 0 00-1-1H5a1 1 0 00-1 1v2a1 1 0 001 1zm12 0h2a1 1 0 001-1V5a1 1 0 00-1-1h-2a1 1 0 00-1 1v2a1 1 0 001 1zM5 20h2a1 1 0 001-1v-2a1 1 0 00-1-1H5a1 1 0 00-1 1v2a1 1 0 001 1z"/></svg>
+          </div>
+          <span class="text-[12px] font-medium leading-tight">Show QR Code</span>
+        </button>
+
+        <button class="flex flex-col items-center justify-center p-2 rounded hover:bg-[#F3F4F6] text-[#111111] transition">
+          <div class="w-9 h-9 rounded bg-[#F0FDF4] flex items-center justify-center mb-1">
+            <svg class="w-5 h-5 text-[#16A34A]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg>
+          </div>
+          <span class="text-[12px] font-medium leading-tight">Bar Visual</span>
+        </button>
+
+        <div class="flex flex-col space-y-1">
+          <label class="flex items-center space-x-2 text-[11px] text-[#374151] cursor-pointer">
+            <input type="checkbox" checked class="rounded text-[#D32F2F] focus:ring-[#D32F2F]">
+            <span>Live Percentage</span>
+          </label>
+          <label class="flex items-center space-x-2 text-[11px] text-[#374151] cursor-pointer">
+            <input type="checkbox" checked class="rounded text-[#D32F2F] focus:ring-[#D32F2F]">
+            <span>Vote Counter</span>
+          </label>
+          <label class="flex items-center space-x-2 text-[11px] text-[#374151] cursor-pointer">
+            <input type="checkbox" checked class="rounded text-[#D32F2F] focus:ring-[#D32F2F]">
+            <span>Highlight Leader</span>
+          </label>
+        </div>
+        <span class="absolute bottom-1 left-0 right-0 text-center text-[11px] font-medium text-[#6B7280]">Visualization</span>
+      </div>
+
+      <!-- Group 3: Audience Participation Settings -->
+      <div class="relative bg-white border border-[#E5E7EB] rounded-md px-3 pt-2 pb-6 flex items-center space-x-3 shrink-0 shadow-xs">
+        <div class="flex flex-col justify-center space-y-1.5">
+          <div class="flex items-center space-x-2">
+            <span class="text-[11px] text-[#6B7280] w-20">Voting Link:</span>
+            <span class="px-2 py-0.5 bg-[#F3F4F6] text-[11px] font-mono-code font-semibold text-[#111827] rounded border border-[#E5E7EB]">ispc.vote/solar</span>
+          </div>
+          <div class="flex items-center space-x-2">
+            <span class="text-[11px] text-[#6B7280] w-20">Access Pin:</span>
+            <span class="px-2 py-0.5 bg-[#FEF2F2] text-[11px] font-mono-code font-bold text-[#D32F2F] rounded border border-[#FECACA]">2026</span>
+          </div>
+        </div>
+        <div class="h-10 w-[1px] bg-[#E5E7EB]"></div>
+        <div class="flex flex-col space-y-1">
+          <label class="flex items-center space-x-2 text-[11px] text-[#374151]">
+            <input type="checkbox" checked class="rounded text-[#D32F2F]">
+            <span>Anonymous</span>
+          </label>
+          <label class="flex items-center space-x-2 text-[11px] text-[#374151]">
+            <input type="checkbox" class="rounded text-[#D32F2F]">
+            <span>Multiple Submissions</span>
+          </label>
+        </div>
+        <span class="absolute bottom-1 left-0 right-0 text-center text-[11px] font-medium text-[#6B7280]">Audience Access</span>
+      </div>
+
+      <!-- Group 4: Live Session Actions -->
+      <div class="relative bg-white border border-[#E5E7EB] rounded-md px-3 pt-2 pb-6 flex items-center space-x-2 shrink-0 shadow-xs">
+        <button class="flex flex-col items-center justify-center p-2 rounded hover:bg-[#F3F4F6] text-[#111111] transition">
+          <div class="w-9 h-9 rounded bg-[#FEF3C7] flex items-center justify-center mb-1">
+            <svg class="w-5 h-5 text-[#D97706]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
+          </div>
+          <span class="text-[12px] font-medium leading-tight">Reset Data</span>
+        </button>
+        <button class="flex flex-col items-center justify-center p-2 rounded hover:bg-[#F3F4F6] text-[#111111] transition">
+          <div class="w-9 h-9 rounded bg-[#EDE9FE] flex items-center justify-center mb-1">
+            <svg class="w-5 h-5 text-[#7C3AED]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7v8a2 2 0 002 2h6M8 7V5a2 2 0 012-2h4.586a1 1 0 01.707.293l4.414 4.414a1 1 0 01.293.707V15a2 2 0 01-2 2h-2M8 7H6a2 2 0 00-2 2v10a2 2 0 002 2h8a2 2 0 002-2v-2"/></svg>
+          </div>
+          <span class="text-[12px] font-medium leading-tight">Export CSV</span>
+        </button>
+        <span class="absolute bottom-1 left-0 right-0 text-center text-[11px] font-medium text-[#6B7280]">Session Controls</span>
+      </div>
+
+    </div>
+
+    <!-- 4. MAIN SPLIT WORKSPACE: LEFT 300px PANEL + CENTER CANVAS -->
+    <main class="flex-1 flex overflow-hidden bg-[#E8EAEE] relative">
+
+      <!-- LEFT PANEL: 300px Poll Builder -->
+      <aside class="w-[300px] bg-[#FFFFFF] border-r border-[#D1D5DB] flex flex-col justify-between shrink-0 shadow-sm z-20">
+        <!-- Panel Top Header -->
+        <div class="p-4 border-b border-[#E5E7EB] bg-[#FAFBFD]">
+          <div class="flex items-center justify-between">
+            <div class="flex items-center space-x-2">
+              <span class="w-2.5 h-2.5 rounded-full bg-[#D32F2F]"></span>
+              <h2 class="text-xs font-bold uppercase tracking-wider text-[#1F2937]">Poll Builder</h2>
+            </div>
+            <span class="px-2 py-0.5 rounded text-[10px] font-medium bg-[#FEF2F2] text-[#D32F2F] border border-[#FECACA]">Active Draft</span>
+          </div>
+          <p class="text-[11px] text-[#6B7280] mt-1">Configure live question &amp; choices for Slide 3</p>
+        </div>
+
+        <!-- Scrollable Form Inputs -->
+        <div class="p-4 flex-1 overflow-y-auto space-y-4">
+          <!-- Question Input -->
+          <div>
+            <label class="block text-xs font-semibold text-[#374151] mb-1.5 flex items-center justify-between">
+              <span>Poll Question</span>
+              <span class="text-[10px] text-[#9CA3AF] font-normal">24/120</span>
+            </label>
+            <textarea rows="2" class="w-full text-xs text-[#111827] bg-[#F9FAFB] border border-[#CBD5E1] rounded-md p-2.5 focus:bg-white focus:border-[#D32F2F] focus:ring-1 focus:ring-[#D32F2F] focus:outline-none transition font-medium resize-none shadow-xs">Which planet is largest?</textarea>
+          </div>
+
+          <!-- Question Options Section -->
+          <div>
+            <div class="flex items-center justify-between mb-2">
+              <label class="text-xs font-semibold text-[#374151]">Options (4 Choices)</label>
+              <span class="text-[10px] text-[#6B7280]">Single selection</span>
+            </div>
+
+            <div class="space-y-2.5">
+              <!-- Option A -->
+              <div class="flex items-center space-x-2">
+                <div class="w-6 h-6 rounded bg-[#F3F4F6] text-[#4B5563] border border-[#CBD5E1] flex items-center justify-center text-xs font-bold shrink-0">
+                  A
+                </div>
+                <div class="relative flex-1">
+                  <input type="text" value="Jupiter" class="w-full text-xs font-medium text-[#111827] bg-[#F9FAFB] border border-[#CBD5E1] rounded px-2.5 py-1.5 focus:bg-white focus:border-[#D32F2F] focus:outline-none transition shadow-2xs" />
+                  <span class="absolute right-2 top-1.5 text-[10px] text-[#059669] font-semibold">✓ Correct</span>
+                </div>
+              </div>
+
+              <!-- Option B -->
+              <div class="flex items-center space-x-2">
+                <div class="w-6 h-6 rounded bg-[#F3F4F6] text-[#4B5563] border border-[#CBD5E1] flex items-center justify-center text-xs font-bold shrink-0">
+                  B
+                </div>
+                <input type="text" value="Saturn" class="w-full text-xs font-medium text-[#111827] bg-[#F9FAFB] border border-[#CBD5E1] rounded px-2.5 py-1.5 focus:bg-white focus:border-[#D32F2F] focus:outline-none transition shadow-2xs" />
+              </div>
+
+              <!-- Option C -->
+              <div class="flex items-center space-x-2">
+                <div class="w-6 h-6 rounded bg-[#F3F4F6] text-[#4B5563] border border-[#CBD5E1] flex items-center justify-center text-xs font-bold shrink-0">
+                  C
+                </div>
+                <input type="text" value="Earth" class="w-full text-xs font-medium text-[#111827] bg-[#F9FAFB] border border-[#CBD5E1] rounded px-2.5 py-1.5 focus:bg-white focus:border-[#D32F2F] focus:outline-none transition shadow-2xs" />
+              </div>
+
+              <!-- Option D -->
+              <div class="flex items-center space-x-2">
+                <div class="w-6 h-6 rounded bg-[#F3F4F6] text-[#4B5563] border border-[#CBD5E1] flex items-center justify-center text-xs font-bold shrink-0">
+                  D
+                </div>
+                <input type="text" value="Neptune" class="w-full text-xs font-medium text-[#111827] bg-[#F9FAFB] border border-[#CBD5E1] rounded px-2.5 py-1.5 focus:bg-white focus:border-[#D32F2F] focus:outline-none transition shadow-2xs" />
+              </div>
+            </div>
+
+            <!-- Add option link -->
+            <button class="mt-2 text-[11px] text-[#2563EB] hover:text-[#1D4ED8] font-medium flex items-center space-x-1">
+              <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/></svg>
+              <span>Add another choice</span>
+            </button>
+          </div>
+
+          <!-- Configuration Accordion -->
+          <div class="pt-2 border-t border-[#F3F4F6] space-y-2">
+            <label class="text-[11px] font-semibold text-[#4B5563] uppercase tracking-wider block">Poll Settings</label>
+            
+            <div class="bg-[#F8FAFC] border border-[#E2E8F0] rounded p-2.5 space-y-2 text-[11px]">
+              <div class="flex items-center justify-between">
+                <span class="text-[#334155]">Duration Limit:</span>
+                <span class="font-mono-code font-semibold text-[#0F172A]">02:00 mins</span>
+              </div>
+              <div class="flex items-center justify-between">
+                <span class="text-[#334155]">Show Correct Answer:</span>
+                <span class="text-[#059669] font-medium">After poll closes</span>
+              </div>
+              <div class="flex items-center justify-between">
+                <span class="text-[#334155]">Live Animation:</span>
+                <span class="text-[#2563EB] font-medium">Fluid Ease-out</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Panel Footer with "Add poll to slide" Button -->
+        <div class="p-4 border-t border-[#E5E7EB] bg-[#FAFBFD] space-y-2">
+          <button class="w-full bg-[#111827] hover:bg-[#1F2937] text-white text-xs font-semibold py-2.5 px-4 rounded-md shadow-sm transition flex items-center justify-center space-x-2">
+            <svg class="w-4 h-4 text-[#D32F2F]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 13h6m-3-3v6m5 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+            <span>Add poll to slide</span>
+          </button>
+          <div class="text-center">
+            <span class="text-[10px] text-[#9CA3AF]">Inserted to current slide viewport</span>
+          </div>
+        </div>
+      </aside>
+
+      <!-- CENTER SLIDE CANVAS WORKSPACE -->
+      <section class="flex-1 flex flex-col items-center justify-center p-8 relative overflow-hidden">
+
+        <!-- Slide Bounding Box Container (16:9 Aspect Ratio Presentation Frame) -->
+        <div class="w-[1240px] h-[698px] bg-white rounded-lg shadow-xl border border-[#CBD5E1] flex flex-col justify-between overflow-hidden relative">
+          
+          <!-- Slide Inner Header Tag -->
+          <div class="px-10 pt-8 pb-4 flex items-center justify-between border-b border-[#F1F5F9]">
+            <div class="flex items-center space-x-3">
+              <span class="px-2.5 py-1 bg-[#FEE2E2] text-[#D32F2F] text-xs font-bold rounded tracking-wider uppercase">
+                Audience Interactive Checkpoint
+              </span>
+              <span class="text-xs text-[#64748B] font-mono-code">Doc ref: SS-2026-LIVE</span>
+            </div>
+
+            <!-- Live Session Badge in Slide -->
+            <div class="flex items-center space-x-4">
+              <div class="flex items-center space-x-2 bg-[#F8FAFC] border border-[#E2E8F0] px-3 py-1 rounded-full text-xs">
+                <span class="w-2 h-2 rounded-full bg-[#10B981] animate-ping"></span>
+                <span class="font-medium text-[#334155]">Total Submissions:</span>
+                <span class="font-bold text-[#0F172A] font-mono-code text-sm">142</span>
+              </div>
+              <div class="text-xs font-mono-code font-bold text-[#D32F2F] bg-[#FEF2F2] px-2.5 py-1 rounded border border-[#FECACA]">
+                TIME LEFT: 01:14
+              </div>
+            </div>
+          </div>
+
+          <!-- Slide Core Body: Question + QR Code + Live Bar Chart -->
+          <div class="px-10 py-6 flex-1 flex flex-col justify-between">
+            
+            <!-- Question Title -->
+            <div>
+              <div class="flex items-center space-x-2 text-xs font-bold text-[#D32F2F] uppercase tracking-wider mb-1">
+                <span>Interactive Question 01</span>
+                <span>•</span>
+                <span>Solar System Scale</span>
+              </div>
+              <h1 class="text-3xl font-bold text-[#0F172A] tracking-tight">
+                Which planet is largest in our solar system?
+              </h1>
+              <p class="text-xs text-[#64748B] mt-1">Scan the QR code with any smartphone camera or navigate to the web URL to cast your live vote.</p>
+            </div>
+
+            <!-- Main Interactive Display: QR Code Left + Bar Chart Right -->
+            <div class="grid grid-cols-12 gap-8 items-center my-auto">
+              
+              <!-- QR Code Card (4 Cols) -->
+              <div class="col-span-4 bg-[#F8FAFC] border border-[#E2E8F0] rounded-xl p-5 flex flex-col items-center justify-center text-center shadow-xs">
+                <!-- Authentic SVG QR Code Representation -->
+                <div class="w-44 h-44 bg-white p-3 rounded-lg border border-[#CBD5E1] shadow-xs flex items-center justify-center relative">
+                  <svg class="w-full h-full text-[#111827]" viewBox="0 0 100 100" fill="currentColor">
+                    <!-- Corner Finder Patterns -->
+                    <!-- Top-Left -->
+                    <rect x="5" y="5" width="28" height="28" fill="#111827" rx="3"/>
+                    <rect x="9" y="9" width="20" height="20" fill="white" rx="1"/>
+                    <rect x="13" y="13" width="12" height="12" fill="#D32F2F" rx="1"/>
+
+                    <!-- Top-Right -->
+                    <rect x="67" y="5" width="28" height="28" fill="#111827" rx="3"/>
+                    <rect x="71" y="9" width="20" height="20" fill="white" rx="1"/>
+                    <rect x="75" y="13" width="12" height="12" fill="#D32F2F" rx="1"/>
+
+                    <!-- Bottom-Left -->
+                    <rect x="5" y="67" width="28" height="28" fill="#111827" rx="3"/>
+                    <rect x="9" y="71" width="20" height="20" fill="white" rx="1"/>
+                    <rect x="13" y="75" width="12" height="12" fill="#D32F2F" rx="1"/>
+
+                    <!-- QR Matrix Data Blocks -->
+                    <rect x="37" y="8" width="6" height="6"/>
+                    <rect x="47" y="8" width="12" height="6"/>
+                    <rect x="37" y="18" width="6" height="12"/>
+                    <rect x="47" y="22" width="6" height="6"/>
+                    <rect x="57" y="18" width="6" height="12"/>
+
+                    <rect x="8" y="37" width="10" height="6"/>
+                    <rect x="22" y="37" width="6" height="12"/>
+                    <rect x="8" y="47" width="6" height="12"/>
+                    <rect x="18" y="53" width="10" height="6"/>
+
+                    <!-- Center Area with subtle P brand -->
+                    <rect x="37" y="37" width="26" height="26" fill="#111827" rx="2"/>
+                    <rect x="41" y="41" width="18" height="18" fill="white" rx="1"/>
+                    <rect x="46" y="46" width="8" height="8" fill="#D32F2F"/>
+
+                    <!-- Bottom right grid points -->
+                    <rect x="67" y="37" width="6" height="6"/>
+                    <rect x="77" y="37" width="16" height="6"/>
+                    <rect x="67" y="47" width="12" height="6"/>
+                    <rect x="83" y="47" width="10" height="6"/>
+                    <rect x="73" y="57" width="6" height="6"/>
+                    <rect x="83" y="57" width="10" height="6"/>
+
+                    <rect x="37" y="67" width="6" height="12"/>
+                    <rect x="47" y="67" width="14" height="6"/>
+                    <rect x="47" y="77" width="6" height="16"/>
+                    <rect x="57" y="87" width="6" height="6"/>
+                    <rect x="67" y="67" width="10" height="6"/>
+                    <rect x="71" y="77" width="14" height="6"/>
+                    <rect x="67" y="87" width="12" height="6"/>
+                    <rect x="83" y="87" width="10" height="6"/>
+                  </svg>
+                </div>
+
+                <div class="mt-3">
+                  <div class="text-xs font-semibold text-[#1E293B]">Scan to vote immediately</div>
+                  <div class="text-[11px] text-[#64748B] mt-0.5 font-mono-code">or visit <span class="text-[#D32F2F] font-bold">ispc.vote/solar</span></div>
+                  <div class="inline-block mt-1.5 px-2 py-0.5 bg-white border border-[#CBD5E1] rounded text-[10px] font-mono-code font-bold text-[#334155]">
+                    Passcode: 2026
+                  </div>
+                </div>
+              </div>
+
+              <!-- Live Bar Chart Results (8 Cols) -->
+              <div class="col-span-8 bg-[#FFFFFF] border border-[#E2E8F0] rounded-xl p-6 shadow-xs flex flex-col justify-center space-y-4">
+                
+                <div class="flex items-center justify-between pb-2 border-b border-[#F1F5F9]">
+                  <div class="flex items-center space-x-2">
+                    <span class="text-xs font-bold uppercase tracking-wider text-[#334155]">Live Responses</span>
+                    <span class="px-2 py-0.5 rounded-full text-[10px] font-medium bg-[#DEF7EC] text-[#03543F]">Streaming Live</span>
+                  </div>
+                  <span class="text-xs text-[#64748B] font-mono-code">Updates every 400ms</span>
+                </div>
+
+                <!-- Bar 1: Jupiter (Leading) -->
+                <div class="space-y-1.5">
+                  <div class="flex items-center justify-between text-xs">
+                    <div class="flex items-center space-x-2.5">
+                      <span class="w-5 h-5 rounded bg-[#D32F2F] text-white flex items-center justify-center font-bold text-[11px]">A</span>
+                      <span class="font-bold text-[#0F172A] text-sm">Jupiter</span>
+                      <span class="px-1.5 py-0.5 bg-[#FEF2F2] text-[#D32F2F] text-[10px] font-bold rounded border border-[#FECACA]">Leader • Correct</span>
+                    </div>
+                    <div class="flex items-center space-x-3">
+                      <span class="font-mono-code text-xs text-[#64748B]">102 votes</span>
+                      <span class="font-mono-code font-bold text-[#D32F2F] text-sm">71.8%</span>
+                    </div>
+                  </div>
+                  <!-- Progress Bar Track -->
+                  <div class="w-full h-8 bg-[#F1F5F9] rounded-lg overflow-hidden p-1 flex items-center border border-[#E2E8F0]">
+                    <div class="h-full bg-gradient-to-r from-[#D32F2F] to-[#EF4444] rounded-md transition-all duration-500 shadow-sm flex items-center justify-end pr-3" style="width: 71.8%;">
+                      <span class="text-[11px] font-bold text-white tracking-wide">102</span>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Bar 2: Saturn -->
+                <div class="space-y-1.5">
+                  <div class="flex items-center justify-between text-xs">
+                    <div class="flex items-center space-x-2.5">
+                      <span class="w-5 h-5 rounded bg-[#E2E8F0] text-[#334155] flex items-center justify-center font-bold text-[11px]">B</span>
+                      <span class="font-semibold text-[#1E293B]">Saturn</span>
+                    </div>
+                    <div class="flex items-center space-x-3">
+                      <span class="font-mono-code text-xs text-[#64748B]">24 votes</span>
+                      <span class="font-mono-code font-semibold text-[#334155] text-sm">16.9%</span>
+                    </div>
+                  </div>
+                  <!-- Progress Bar Track -->
+                  <div class="w-full h-7 bg-[#F1F5F9] rounded-lg overflow-hidden p-1 flex items-center border border-[#E2E8F0]">
+                    <div class="h-full bg-[#3B82F6] rounded-md transition-all duration-500 flex items-center justify-end pr-2.5" style="width: 16.9%;">
+                      <span class="text-[10px] font-bold text-white">24</span>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Bar 3: Earth -->
+                <div class="space-y-1.5">
+                  <div class="flex items-center justify-between text-xs">
+                    <div class="flex items-center space-x-2.5">
+                      <span class="w-5 h-5 rounded bg-[#E2E8F0] text-[#334155] flex items-center justify-center font-bold text-[11px]">C</span>
+                      <span class="font-semibold text-[#1E293B]">Earth</span>
+                    </div>
+                    <div class="flex items-center space-x-3">
+                      <span class="font-mono-code text-xs text-[#64748B]">6 votes</span>
+                      <span class="font-mono-code font-semibold text-[#334155] text-sm">4.2%</span>
+                    </div>
+                  </div>
+                  <!-- Progress Bar Track -->
+                  <div class="w-full h-7 bg-[#F1F5F9] rounded-lg overflow-hidden p-1 flex items-center border border-[#E2E8F0]">
+                    <div class="h-full bg-[#94A3B8] rounded-md transition-all duration-500 flex items-center justify-end pr-2" style="width: 7%;">
+                      <span class="text-[10px] font-bold text-white">6</span>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Bar 4: Neptune -->
+                <div class="space-y-1.5">
+                  <div class="flex items-center justify-between text-xs">
+                    <div class="flex items-center space-x-2.5">
+                      <span class="w-5 h-5 rounded bg-[#E2E8F0] text-[#334155] flex items-center justify-center font-bold text-[11px]">D</span>
+                      <span class="font-semibold text-[#1E293B]">Neptune</span>
+                    </div>
+                    <div class="flex items-center space-x-3">
+                      <span class="font-mono-code text-xs text-[#64748B]">10 votes</span>
+                      <span class="font-mono-code font-semibold text-[#334155] text-sm">7.1%</span>
+                    </div>
+                  </div>
+                  <!-- Progress Bar Track -->
+                  <div class="w-full h-7 bg-[#F1F5F9] rounded-lg overflow-hidden p-1 flex items-center border border-[#E2E8F0]">
+                    <div class="h-full bg-[#64748B] rounded-md transition-all duration-500 flex items-center justify-end pr-2" style="width: 10%;">
+                      <span class="text-[10px] font-bold text-white">10</span>
+                    </div>
+                  </div>
+                </div>
+
+              </div>
+
+            </div>
+
+            <!-- Slide Footer Metadata -->
+            <div class="pt-4 border-t border-[#F1F5F9] flex items-center justify-between text-[11px] text-[#94A3B8]">
+              <span>ISPC POWER POINT • Space Exploration Interactive Module</span>
+              <span>Slide 3 of 12 (Live Poll Component)</span>
+            </div>
+
+          </div>
+
+          <!-- Slide Selection / Edit Guide Frame (Dotted Boundary) -->
+          <div class="absolute inset-0 border-2 border-dashed border-[#D32F2F]/30 pointer-events-none rounded-lg"></div>
+
+        </div>
+
+        <!-- Floating Live Action Control Bar at Bottom of Canvas -->
+        <div class="mt-6 flex items-center space-x-4 bg-white/95 backdrop-blur-md px-6 py-3 rounded-full border border-[#CBD5E1] shadow-lg z-30">
+          
+          <div class="flex items-center space-x-2 pr-4 border-r border-[#E2E8F0]">
+            <span class="w-2.5 h-2.5 rounded-full bg-[#22C55E]"></span>
+            <span class="text-xs font-semibold text-[#1E293B]">Poll Status: <span class="text-[#15803D]">Accepting Votes</span></span>
+          </div>
+
+          <!-- Requested Action Button 1: "Start Poll" -->
+          <button class="flex items-center space-x-2 px-5 py-2 rounded-lg bg-[#F8FAFC] hover:bg-[#F1F5F9] border border-[#CBD5E1] text-[#334155] text-xs font-semibold transition active:scale-95 shadow-xs">
+            <svg class="w-4 h-4 text-[#16A34A]" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM9.555 7.168A1 1 0 008 8v4a1 1 0 001.555.832l3-2a1 1 0 000-1.664l-3-2z" clip-rule="evenodd"/></svg>
+            <span>Start Poll</span>
+          </button>
+
+          <!-- Requested Action Button 2: "End Poll" (#D32F2F) -->
+          <button class="flex items-center space-x-2 px-6 py-2 rounded-lg bg-[#D32F2F] hover:bg-[#B71C1C] text-white text-xs font-bold transition active:scale-95 shadow-md">
+            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM8 7a1 1 0 00-1 1v4a1 1 0 001 1h4a1 1 0 001-1V8a1 1 0 00-1-1H8z" clip-rule="evenodd"/></svg>
+            <span>End Poll</span>
+          </button>
+
+          <div class="h-4 w-[1px] bg-[#E2E8F0]"></div>
+
+          <!-- Quick Actions -->
+          <div class="flex items-center space-x-1">
+            <button title="Lock Responses" class="p-2 hover:bg-[#F1F5F9] text-[#64748B] hover:text-[#1E293B] rounded transition">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
+            </button>
+            <button title="Fullscreen Mode" class="p-2 hover:bg-[#F1F5F9] text-[#64748B] hover:text-[#1E293B] rounded transition">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 8V4m0 0h4M4 4l5 5m11-5h-4m4 0v4m0 0l-5 5M4 16v4m0 0h4m-4 0l5-5m11 5l-5-5m5 5v-4m0 4h-4"/></svg>
+            </button>
+          </div>
+
+        </div>
+
+      </section>
+
+    </main>
+
+    <!-- 5. BOTTOM WINDOW STATUS BAR -->
+    <footer class="h-[28px] bg-[#FFFFFF] border-t border-[#D1D5DB] px-4 flex items-center justify-between text-[11px] text-[#4B5563] shrink-0 z-30 select-none">
+      
+      <!-- Left Info -->
+      <div class="flex items-center space-x-4">
+        <span class="bg-[#FEF2F2] text-[#D32F2F] px-2 py-0.5 rounded font-bold border border-[#FECACA]">Live Poll View</span>
+        <span>Slide 3 of 12</span>
+        <span class="text-[#D1D5DB]">|</span>
+        <span>Office Theme</span>
+        <span class="text-[#D1D5DB]">|</span>
+        <span class="flex items-center text-[#059669]">
+          <svg class="w-3.5 h-3.5 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+          Socket Synchronized
+        </span>
+      </div>
+
+      <!-- Right Presentation Views & Zoom Controls -->
+      <div class="flex items-center space-x-4">
+        <!-- View Mode Switchers -->
+        <div class="flex items-center space-x-1 text-[#6B7280]">
+          <button title="Normal View" class="p-1 hover:text-[#111827] rounded">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2" stroke-width="2"/><path d="M9 3v18" stroke-width="2"/></svg>
+          </button>
+          <button title="Slide Sorter" class="p-1 hover:text-[#111827] rounded">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"/></svg>
+          </button>
+          <button title="Live Interactive Poll View" class="p-1 bg-[#FEE2E2] text-[#D32F2F] rounded">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg>
+          </button>
+          <button title="Slide Show" class="p-1 hover:text-[#111827] rounded">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+          </button>
+        </div>
+
+        <span class="text-[#D1D5DB]">|</span>
+
+        <!-- Zoom Slider & Percentage -->
+        <div class="flex items-center space-x-2">
+          <button class="text-[#6B7280] hover:text-[#111827]">-</button>
+          <div class="w-20 h-1 bg-[#E5E7EB] rounded-full relative flex items-center">
+            <div class="w-3 h-3 bg-[#D32F2F] rounded-full border border-white shadow-xs cursor-pointer absolute left-[66%] -translate-x-1/2"></div>
+          </div>
+          <button class="text-[#6B7280] hover:text-[#111827]">+</button>
+          <span class="w-8 font-mono-code text-[11px] font-semibold text-[#1F2937]">66%</span>
+          <button title="Fit to Window" class="p-1 hover:bg-[#F3F4F6] text-[#6B7280] rounded">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 8V4m0 0h4M4 4l5 5m11-5h-4m4 0v4m0 0l-5 5M4 16v4m0 0h4m-4 0l5-5m11 5l-5-5m5 5v-4m0 4h-4"/></svg>
+          </button>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+
+</body>
+</html>

@@ -1,0 +1,88 @@
+ispc_power_point/
+├─ pubspec.yaml
+├─ assets/
+│  ├─ fonts/            (SegoeUI*.ttf if licensed, else keep system font; Calibri for slide text)
+│  ├─ icons/            (SVG icons for ribbon buttons)
+│  ├─ templates/        (template previews and .json deck templates)
+│  └─ themes/           (office_theme.json and the 12 themes)
+├─ lib/
+│  ├─ main.dart
+│  ├─ app.dart                         (MaterialApp, routes)
+│  ├─ core/
+│  │  ├─ theme/
+│  │  │  ├─ app_colors.dart            (#BFDBFF tabs, #D4E3F3 ribbon, #A0BFE8 to #5F89C2 gradient, #F2A73F, #D24726)
+│  │  │  ├─ app_text_styles.dart       (Segoe UI styles)
+│  │  │  └─ app_theme.dart
+│  │  ├─ constants/                    (sizes, shortcuts, strings)
+│  │  ├─ utils/                        (units, color, debouncer)
+│  │  └─ widgets/                      (reused ribbon pieces)
+│  │     ├─ ribbon_group_box.dart      (box with group name strip at the bottom)
+│  │     ├─ ribbon_large_button.dart
+│  │     ├─ ribbon_small_button.dart
+│  │     ├─ ribbon_dropdown.dart
+│  │     ├─ gallery_strip.dart         (themes, transitions, shapes)
+│  │     ├─ app_dialog.dart
+│  │     └─ status_bar.dart
+│  ├─ data/
+│  │  ├─ models/
+│  │  │  ├─ presentation.dart  slide.dart  slide_element.dart
+│  │  │  ├─ text_run.dart  shape_element.dart  image_element.dart
+│  │  │  ├─ table_element.dart  chart_element.dart
+│  │  │  ├─ theme_data.dart  slide_master.dart  slide_layout.dart
+│  │  │  ├─ animation_effect.dart  transition_effect.dart
+│  │  │  ├─ comment.dart  version_entry.dart  brand_kit.dart  user.dart
+│  │  ├─ local/
+│  │  │  ├─ local_database.dart        (offline storage: Hive or sqflite)
+│  │  │  ├─ autosave_service.dart
+│  │  │  └─ recovery_service.dart      (unsaved decks, Restore)
+│  │  ├─ cloud/
+│  │  │  ├─ auth_service.dart          (email, Google)
+│  │  │  ├─ cloud_storage_service.dart (save, sync)
+│  │  │  ├─ share_service.dart         (link, invite, publish, broadcast)
+│  │  │  ├─ comments_service.dart  versions_service.dart
+│  │  │  └─ sync_manager.dart          (online and offline merge)
+│  │  └─ repositories/
+│  │     ├─ presentation_repository.dart
+│  │     └─ template_repository.dart
+│  ├─ services/
+│  │  ├─ pptx/
+│  │  │  ├─ pptx_writer.dart           (build .pptx: OOXML + zip)
+│  │  │  ├─ pptx_reader.dart           (open .pptx)
+│  │  │  └─ ooxml_mappers.dart
+│  │  ├─ export/
+│  │  │  ├─ pdf_exporter.dart  image_exporter.dart
+│  │  │  ├─ video_gif_exporter.dart  handout_builder.dart
+│  │  ├─ import/outline_parser.dart  scanner_bridge.dart
+│  │  ├─ spell_check_service.dart  accessibility_service.dart
+│  │  ├─ deck_optimizer_service.dart  font_embed_service.dart
+│  │  └─ remote_control_service.dart   (phone remote, polls, WebSocket)
+│  ├─ state/                           (Riverpod or Provider)
+│  │  ├─ editor_controller.dart        (current slide, selection, undo/redo)
+│  │  ├─ presentation_controller.dart
+│  │  ├─ ribbon_controller.dart        (active tab, contextual tabs)
+│  │  ├─ clipboard_controller.dart  find_replace_controller.dart
+│  │  ├─ present_controller.dart  settings_controller.dart  auth_controller.dart
+│  ├─ routes/app_router.dart
+│  └─ features/
+│     ├─ start/       splash_screen  home_hub_screen  template_gallery_screen  new_presentation_screen
+│     ├─ auth/        sign_in_screen  create_account_screen
+│     ├─ editor/
+│     │  ├─ editor_screen.dart         (title bar + tab row + ribbon + panes + slide + notes + status bar)
+│     │  ├─ title_bar.dart  tab_row.dart  ribbon_host.dart
+│     │  ├─ ribbon/   home_tab  insert_tab  design_tab  animations_tab  slideshow_tab
+│     │  │            review_tab  view_tab  picture_format_tab  table_design_tab
+│     │  ├─ left_pane/ slides_pane  outline_pane  slide_thumbnail
+│     │  ├─ canvas/    slide_canvas  element_widgets  selection_handles  notes_strip
+│     │  ├─ panes/     format_text_pane  format_picture_pane  chart_data_pane  spelling_pane  animation_pane
+│     │  ├─ dialogs/   replace_dialog  shapes_picker  table_grid_picker  command_search_overlay
+│     │  ├─ master/    slide_master_screen
+│     │  └─ views/     slide_sorter_view  notes_page_view
+│     ├─ present/     presenter_view_screen  present_mode_screen  rehearse_screen  live_poll_screen  remote_pairing_dialog
+│     ├─ share/       share_dialog  compare_versions_screen  panes/comments_history_pane
+│     ├─ review/      accessibility_pane
+│     ├─ export/      export_dialog  deck_optimizer_dialog
+│     ├─ import/      import_dialog
+│     ├─ extras/      brand_kit_screen  student_pack_screen
+│     └─ settings/    settings_screen  (Account, Appearance, Language, Shortcuts, Offline and sync, Autosave, About)
+├─ windows/            (Flutter Windows runner)
+└─ test/               (model, pptx writer, export tests)

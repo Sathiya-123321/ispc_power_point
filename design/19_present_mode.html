@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=1920, height=1080, initial-scale=1.0">
+  <title>20 Present Mode - ISPC POWER POINT</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      user-select: none;
+      -webkit-user-select: none;
+      overflow: hidden;
+      background-color: #0d0f12;
+    }
+    .mono {
+      font-family: 'JetBrains Mono', monospace;
+    }
+    /* Presentation Laser Glow Effect */
+    .laser-glow {
+      box-shadow: 0 0 16px 4px rgba(220, 38, 38, 0.75), 0 0 32px 8px rgba(239, 68, 68, 0.4);
+    }
+    /* Toolbar glass backdrop & transition */
+    .presenter-hud {
+      background: rgba(18, 22, 28, 0.92);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      box-shadow: 0 20px 40px -12px rgba(0, 0, 0, 0.7), 0 0 0 1px rgba(0, 0, 0, 0.5);
+    }
+    /* Subtle custom scrollbar */
+    ::-webkit-scrollbar {
+      display: none;
+    }
+  </style>
+</head>
+<body class="w-[1920px] h-[1080px] bg-[#0F1115] text-[#1E293B] relative flex flex-col justify-between overflow-hidden">
+
+  <!-- TOP APP FRAME TITLE & ENVIRONMENT BAR -->
+  <div class="w-full h-[32px] bg-[#0A0C0E] border-b border-[#22272E] px-4 flex items-center justify-between z-50 text-[11px] text-[#8B949E] tracking-tight shrink-0">
+    <div class="flex items-center gap-3">
+      <div class="flex items-center gap-1.5">
+        <span class="w-2.5 h-2.5 rounded-full bg-[#D32F2F]"></span>
+        <span class="font-bold text-[#E6EDF3] tracking-wide">20 Present Mode</span>
+      </div>
+      <span class="text-[#484F58]">|</span>
+      <span>ISPC POWER POINT Desktop Environment (1920×1080)</span>
+      <span class="text-[#484F58]">•</span>
+      <span class="px-1.5 py-0.5 rounded bg-[#1F242C] text-[#A5D6FF] font-medium text-[10px]">Slide 3 of 12 (25%)</span>
+    </div>
+    <div class="flex items-center gap-4">
+      <div class="flex items-center gap-1.5 text-[#3FB950]">
+        <span class="w-1.5 h-1.5 rounded-full bg-[#3FB950] animate-pulse"></span>
+        <span class="font-medium text-[10px] uppercase tracking-wider">Slide Show Live • 60 FPS</span>
+      </div>
+      <span class="text-[#484F58]">|</span>
+      <span class="mono text-[10px] text-[#8B949E]">Press [ESC] to Exit Show</span>
+      <div class="flex items-center gap-2 ml-2 pl-3 border-l border-[#22272E]">
+        <div class="w-3 h-3 flex items-center justify-center text-[#8B949E] hover:text-white cursor-pointer">
+          <svg class="w-2.5 h-2.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 12H4"/></svg>
+        </div>
+        <div class="w-3 h-3 flex items-center justify-center text-[#8B949E] hover:text-white cursor-pointer">
+          <svg class="w-2.5 h-2.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4h16v16H4z"/></svg>
+        </div>
+        <div class="w-3 h-3 flex items-center justify-center text-[#F85149] hover:bg-[#F85149] hover:text-white rounded cursor-pointer">
+          <svg class="w-2.5 h-2.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MAIN FULL-SCREEN SLIDE SHOW VIEWPORT (EDGE-TO-EDGE PRESENTATION VIEW) -->
+  <main class="relative flex-1 w-full flex items-center justify-center overflow-hidden bg-black">
+
+    <!-- SLIDE CANVAS: Pure 16:9 Slide 3 "Solar System - The Inner Planets" -->
+    <div class="relative w-[1920px] h-[1048px] bg-white overflow-hidden flex flex-col justify-between p-[84px] select-text">
+
+      <!-- SLIDE BACKGROUND SUBTLE GRID & WATERMARK -->
+      <div class="absolute inset-0 pointer-events-none opacity-[0.035]" style="background-image: radial-gradient(#1E293B 1px, transparent 1px); background-size: 32px 32px;"></div>
+
+      <!-- SLIDE HEADER -->
+      <div class="relative z-10">
+        <div class="flex items-center justify-between mb-3">
+          <div class="flex items-center gap-3">
+            <span class="px-2.5 py-1 bg-[#FEE2E2] text-[#D32F2F] text-[12px] font-bold tracking-wider rounded uppercase">
+              Solar System Exploration • Phase II
+            </span>
+            <span class="text-[13px] font-medium text-[#64748B]">Document Reference: SS-2026-IN</span>
+          </div>
+          <div class="flex items-center gap-2">
+            <span class="inline-block w-2.5 h-2.5 rounded-full bg-[#10B981]"></span>
+            <span class="text-[12px] font-semibold text-[#475569] uppercase tracking-wide">Standard Orbit Dataset</span>
+          </div>
+        </div>
+
+        <h1 class="text-[58px] font-extrabold text-[#0F172A] leading-[1.08] tracking-tight">
+          Solar System — The Inner Planets
+        </h1>
+        <p class="text-[20px] font-normal text-[#475569] mt-3 max-w-[1200px] leading-relaxed">
+          The four terrestrial planets are dense, rocky worlds with few or no natural moons, formed within the frost line where volatile compounds could not condense.
+        </p>
+      </div>
+
+      <!-- SLIDE MAIN CONTENT: Split Columns & Metric Cards -->
+      <div class="relative z-10 grid grid-cols-12 gap-8 my-auto py-4">
+
+        <!-- Left 7 Columns: Key Terrestrial Planet Breakdown -->
+        <div class="col-span-7 flex flex-col gap-4">
+          <!-- Mercury -->
+          <div class="flex items-start gap-4 p-4 rounded-xl bg-[#F8FAFC] border border-[#E2E8F0]">
+            <div class="w-10 h-10 rounded-lg bg-[#E2E8F0] flex items-center justify-center text-[#475569] font-bold shrink-0 text-[15px]">
+              ☿
+            </div>
+            <div>
+              <div class="flex items-center gap-2">
+                <h3 class="text-[18px] font-bold text-[#0F172A]">Mercury</h3>
+                <span class="text-[12px] font-semibold text-[#64748B] px-2 py-0.5 rounded bg-[#EDF2F7]">0.39 AU</span>
+              </div>
+              <p class="text-[15px] text-[#475569] mt-1 leading-normal">
+                Extreme diurnal temperature swings (-180°C to 430°C). Lacks substantial atmosphere; heavily cratered ancient silicate crust with oversized iron core.
+              </p>
+            </div>
+          </div>
+
+          <!-- Venus -->
+          <div class="flex items-start gap-4 p-4 rounded-xl bg-[#F8FAFC] border border-[#E2E8F0]">
+            <div class="w-10 h-10 rounded-lg bg-[#FEF3C7] flex items-center justify-center text-[#D97706] font-bold shrink-0 text-[15px]">
+              ♀
+            </div>
+            <div>
+              <div class="flex items-center gap-2">
+                <h3 class="text-[18px] font-bold text-[#0F172A]">Venus</h3>
+                <span class="text-[12px] font-semibold text-[#D97706] px-2 py-0.5 rounded bg-[#FFFBEB]">0.72 AU • Runaway Greenhouse</span>
+              </div>
+              <p class="text-[15px] text-[#475569] mt-1 leading-normal">
+                Permanent opaque sulfur-dioxide cloud cover. Crushing 92-bar surface pressure with sustained surface temperatures exceeding 465°C.
+              </p>
+            </div>
+          </div>
+
+          <!-- Earth -->
+          <div class="flex items-start gap-4 p-4 rounded-xl bg-[#F8FAFC] border border-[#E2E8F0]">
+            <div class="w-10 h-10 rounded-lg bg-[#DBEAFE] flex items-center justify-center text-[#2563EB] font-bold shrink-0 text-[15px]">
+              ♁
+            </div>
+            <div>
+              <div class="flex items-center gap-2">
+                <h3 class="text-[18px] font-bold text-[#0F172A]">Earth</h3>
+                <span class="text-[12px] font-semibold text-[#2563EB] px-2 py-0.5 rounded bg-[#EFF6FF]">1.00 AU • Habitable Zone</span>
+              </div>
+              <p class="text-[15px] text-[#475569] mt-1 leading-normal">
+                Only known world possessing liquid water oceans, dynamic active plate tectonics, and a protective magnetosphere sheltering diverse organic life.
+              </p>
+            </div>
+          </div>
+
+          <!-- Mars (Active Focus with Callout Highlight) -->
+          <div class="flex items-start gap-4 p-4 rounded-xl bg-[#FEF2F2] border-2 border-[#D32F2F] shadow-sm relative overflow-hidden">
+            <div class="absolute top-0 right-0 bg-[#D32F2F] text-white text-[10px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-bl-lg">
+              Primary Mission Focus
+            </div>
+            <div class="w-10 h-10 rounded-lg bg-[#FEE2E2] flex items-center justify-center text-[#D32F2F] font-bold shrink-0 text-[15px]">
+              ♂
+            </div>
+            <div class="pr-20">
+              <div class="flex items-center gap-2">
+                <h3 class="text-[18px] font-bold text-[#991B1B]">Mars</h3>
+                <span class="text-[12px] font-bold text-[#B91C1C] px-2 py-0.5 rounded bg-[#FEE2E2]">1.52 AU</span>
+                <span class="text-[11px] font-medium text-[#7F1D1D] bg-white px-2 py-0.5 rounded border border-[#FECACA]">Thin CO₂ Atmosphere</span>
+              </div>
+              <p class="text-[15px] text-[#7F1D1D] mt-1 font-medium leading-normal">
+                Surface pressure average ~610 Pa (~0.6% Earth). Polar CO₂ and water ice caps with extensive evidence of ancient fluvial deltaic lakebeds.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right 5 Columns: Visual Info-Cards & Data Stats -->
+        <div class="col-span-5 flex flex-col justify-between gap-4">
+          <!-- Stat Card 1 -->
+          <div class="bg-gradient-to-br from-[#F8FAFC] to-[#F1F5F9] border border-[#CBD5E1] rounded-2xl p-6 shadow-sm">
+            <span class="text-[12px] font-bold text-[#64748B] uppercase tracking-wider block mb-2">Comparative Atmospheric Pressure</span>
+            <div class="flex items-baseline gap-3">
+              <span class="text-[42px] font-extrabold text-[#0F172A] tracking-tight">610 Pa</span>
+              <span class="text-[15px] font-semibold text-[#DC2626]">0.006 atm (Mars)</span>
+            </div>
+            <div class="w-full bg-[#E2E8F0] h-2.5 rounded-full mt-3 overflow-hidden flex">
+              <div class="bg-[#D32F2F] h-full rounded-full" style="width: 1.2%"></div>
+              <div class="bg-transparent h-full flex-1"></div>
+            </div>
+            <p class="text-[12px] text-[#64748B] mt-2.5 leading-relaxed">
+              Comparison vs Earth (101.3 kPa / 1 atm) and Venus (9,200 kPa / 92 atm). Requires supersonic retro-propulsion or specialized low-density parachutes.
+            </p>
+          </div>
+
+          <!-- Stat Card 2: Planetary Radii comparison diagram miniature -->
+          <div class="bg-[#FFFFFF] border border-[#E2E8F0] rounded-2xl p-6 shadow-sm flex flex-col justify-between">
+            <div class="flex items-center justify-between mb-3">
+              <span class="text-[12px] font-bold text-[#0F172A] uppercase tracking-wider">Physical Diameters</span>
+              <span class="text-[11px] text-[#64748B] font-medium">Equatorial (km)</span>
+            </div>
+            <div class="grid grid-cols-4 gap-2 text-center py-2">
+              <div class="p-2.5 bg-[#F8FAFC] rounded-lg border border-[#E2E8F0]">
+                <div class="text-[11px] font-semibold text-[#64748B]">Mercury</div>
+                <div class="text-[16px] font-extrabold text-[#1E293B] mt-1">4,879</div>
+                <div class="text-[10px] text-[#94A3B8]">0.38 Earth</div>
+              </div>
+              <div class="p-2.5 bg-[#F8FAFC] rounded-lg border border-[#E2E8F0]">
+                <div class="text-[11px] font-semibold text-[#64748B]">Venus</div>
+                <div class="text-[16px] font-extrabold text-[#1E293B] mt-1">12,104</div>
+                <div class="text-[10px] text-[#94A3B8]">0.95 Earth</div>
+              </div>
+              <div class="p-2.5 bg-[#EFF6FF] rounded-lg border border-[#BFDBFE]">
+                <div class="text-[11px] font-bold text-[#1D4ED8]">Earth</div>
+                <div class="text-[16px] font-extrabold text-[#1E40AF] mt-1">12,742</div>
+                <div class="text-[10px] text-[#3B82F6]">1.00 Ref</div>
+              </div>
+              <div class="p-2.5 bg-[#FEF2F2] rounded-lg border border-[#FECACA]">
+                <div class="text-[11px] font-bold text-[#B91C1C]">Mars</div>
+                <div class="text-[16px] font-extrabold text-[#991B1B] mt-1">6,779</div>
+                <div class="text-[10px] text-[#DC2626]">0.53 Earth</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Key Finding Pill Alert -->
+          <div class="p-4 rounded-xl bg-[#FFFBEB] border border-[#FDE68A] flex items-center gap-3">
+            <div class="w-8 h-8 rounded-full bg-[#F59E0B] text-white flex items-center justify-center font-bold text-[14px] shrink-0">
+              💡
+            </div>
+            <div class="text-[13px] text-[#92400E] leading-snug">
+              <strong class="font-bold">Mission Directive:</strong> In-situ resource utilization (ISRU) experiments prioritize extracting O₂ directly from atmospheric carbon dioxide via electrolysis.
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- SLIDE FOOTER METADATA -->
+      <div class="relative z-10 pt-4 border-t border-[#E2E8F0] flex items-center justify-between text-[13px] text-[#64748B] font-medium">
+        <div class="flex items-center gap-6">
+          <span>ISPC POWER POINT • Space Exploration Series</span>
+          <span>•</span>
+          <span>Presenter: Alex Mercer</span>
+          <span>•</span>
+          <span>Classification: Public Dissemination</span>
+        </div>
+        <div class="flex items-center gap-4">
+          <span>Slide 3 of 12</span>
+          <span class="px-2 py-0.5 rounded bg-[#F1F5F9] text-[#475569] font-semibold text-[11px]">16:9 Widescreen</span>
+        </div>
+      </div>
+
+      <!-- RED LASER POINTER OVERLAY (Simulating live pointer active on Mars atmospheric card) -->
+      <div class="absolute top-[524px] left-[612px] z-30 pointer-events-none flex items-center gap-2">
+        <div class="relative">
+          <span class="w-4 h-4 rounded-full bg-[#EF4444] laser-glow block"></span>
+          <span class="absolute inset-0 rounded-full bg-[#F87171] animate-ping opacity-75"></span>
+        </div>
+        <span class="bg-[#1E293B]/90 text-white text-[10px] font-semibold px-2 py-0.5 rounded backdrop-blur shadow-md tracking-wider uppercase border border-white/10">
+          Laser Pointer
+        </span>
+      </div>
+
+    </div>
+
+    <!-- HOVER FLOATING CONTROL TOOLBAR (PRESENTER HUD) -->
+    <!-- Positioned Bottom Center in a bordered glass HUD box -->
+    <div class="absolute bottom-8 left-1/2 -translate-x-1/2 z-40 presenter-hud rounded-2xl px-3 py-2 flex items-center gap-1.5 shadow-2xl transition-all duration-200 hover:scale-[1.02]">
+
+      <!-- Left Slide Stepper Navigation -->
+      <button class="flex items-center gap-1.5 px-3 py-2 rounded-xl text-[#CBD5E1] hover:text-white hover:bg-white/10 transition-colors text-[13px] font-medium active:scale-95" title="Previous Slide (Page Up / Left Arrow)">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M15 19l-7-7 7-7"/></svg>
+        <span>Prev</span>
+      </button>
+
+      <!-- Slide Indicator Badge -->
+      <div class="px-3 py-1.5 rounded-lg bg-black/40 border border-white/10 text-white text-[12px] font-bold mono tracking-wider flex items-center gap-1">
+        <span class="text-[#EF4444]">03</span>
+        <span class="text-white/40">/</span>
+        <span class="text-white/80">12</span>
+      </div>
+
+      <button class="flex items-center gap-1.5 px-3 py-2 rounded-xl text-[#CBD5E1] hover:text-white hover:bg-white/10 transition-colors text-[13px] font-medium active:scale-95" title="Next Slide (Page Down / Spacebar)">
+        <span>Next</span>
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7"/></svg>
+      </button>
+
+      <!-- Divider -->
+      <div class="w-[1px] h-6 bg-white/15 mx-1"></div>
+
+      <!-- Annotation Tools Group -->
+      <!-- 1. Pen Tool -->
+      <button class="w-10 h-10 rounded-xl flex items-center justify-center text-[#94A3B8] hover:text-white hover:bg-white/10 transition-all group relative active:scale-95" title="Pen Tool (Ctrl+P)">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z"/>
+        </svg>
+        <span class="absolute -top-9 bg-[#0F172A] border border-white/10 text-white text-[10px] font-medium px-2 py-0.5 rounded opacity-0 group-hover:opacity-100 pointer-events-none transition-opacity whitespace-nowrap shadow-lg">Pen</span>
+      </button>
+
+      <!-- 2. Highlighter -->
+      <button class="w-10 h-10 rounded-xl flex items-center justify-center text-[#94A3B8] hover:text-white hover:bg-white/10 transition-all group relative active:scale-95" title="Highlighter (Ctrl+I)">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 21h10a2 2 0 002-2V9.414a1 1 0 00-.293-.707l-5.414-5.414A1 1 0 0012.586 3H7a2 2 0 00-2 2v14a2 2 0 002 2z"/>
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 3v5h5"/>
+        </svg>
+        <span class="absolute -top-9 bg-[#0F172A] border border-white/10 text-white text-[10px] font-medium px-2 py-0.5 rounded opacity-0 group-hover:opacity-100 pointer-events-none transition-opacity whitespace-nowrap shadow-lg">Highlighter</span>
+      </button>
+
+      <!-- 3. Laser Pointer (ACTIVE STATE - Red background badge) -->
+      <button class="w-10 h-10 rounded-xl flex items-center justify-center bg-[#D32F2F] text-white shadow-lg shadow-red-900/40 transition-all group relative active:scale-95 ring-2 ring-red-400/50" title="Laser Pointer (Active - Ctrl+L)">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <circle cx="12" cy="12" r="3" fill="currentColor"/>
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v2m0 14v2m9-9h-2M5 12H3m15.364-6.364l-1.414 1.414M7.05 16.95l-1.414 1.414m12.728 0l-1.414-1.414M7.05 7.05L5.636 5.636"/>
+        </svg>
+        <span class="absolute -top-9 bg-[#D32F2F] text-white text-[10px] font-bold px-2 py-0.5 rounded pointer-events-none whitespace-nowrap shadow-lg">Laser Active</span>
+      </button>
+
+      <!-- 4. Eraser -->
+      <button class="w-10 h-10 rounded-xl flex items-center justify-center text-[#94A3B8] hover:text-white hover:bg-white/10 transition-all group relative active:scale-95" title="Eraser (Ctrl+E)">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/>
+        </svg>
+        <span class="absolute -top-9 bg-[#0F172A] border border-white/10 text-white text-[10px] font-medium px-2 py-0.5 rounded opacity-0 group-hover:opacity-100 pointer-events-none transition-opacity whitespace-nowrap shadow-lg">Eraser</span>
+      </button>
+
+      <!-- Divider -->
+      <div class="w-[1px] h-6 bg-white/15 mx-1"></div>
+
+      <!-- Presentation Controls -->
+      <!-- 5. Black Screen (Toggle 'B') -->
+      <button class="w-10 h-10 rounded-xl flex items-center justify-center text-[#94A3B8] hover:text-white hover:bg-white/10 transition-all group relative active:scale-95" title="Black Screen (Press B)">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <rect x="4" y="4" width="16" height="16" rx="2" stroke-width="2" stroke="currentColor" fill="none"/>
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 10h16M10 4v16"/>
+        </svg>
+        <span class="absolute -top-9 bg-[#0F172A] border border-white/10 text-white text-[10px] font-medium px-2 py-0.5 rounded opacity-0 group-hover:opacity-100 pointer-events-none transition-opacity whitespace-nowrap shadow-lg">Black Screen (B)</span>
+      </button>
+
+      <!-- 6. Timer Button -->
+      <button class="flex items-center gap-2 px-3 py-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-white transition-all group relative active:scale-95" title="Elapsed Presentation Timer">
+        <svg class="w-4 h-4 text-[#F87171]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <circle cx="12" cy="12" r="9" stroke-width="2"/>
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 7v5l3 3"/>
+        </svg>
+        <span class="mono text-[13px] font-semibold tracking-tight text-[#F1F5F9]">12:30</span>
+        <span class="absolute -top-9 bg-[#0F172A] border border-white/10 text-white text-[10px] font-medium px-2 py-0.5 rounded opacity-0 group-hover:opacity-100 pointer-events-none transition-opacity whitespace-nowrap shadow-lg">Elapsed Time</span>
+      </button>
+
+      <!-- Divider -->
+      <div class="w-[1px] h-6 bg-white/15 mx-1"></div>
+
+      <!-- Quick Action: End Slide Show -->
+      <button class="flex items-center gap-1.5 px-3 py-2 rounded-xl bg-[#DC2626]/20 hover:bg-[#DC2626] text-[#FCA5A5] hover:text-white border border-[#DC2626]/40 transition-all text-[12px] font-bold active:scale-95" title="End Slide Show (Esc)">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M6 18L18 6M6 6l12 12"/></svg>
+        <span>End Show</span>
+      </button>
+
+    </div>
+
+    <!-- FLOATING MINI THUMBNAIL PEAK INDICATOR (Bottom Right Corner) -->
+    <div class="absolute bottom-6 right-6 z-30 flex items-center gap-3 bg-[#11141A]/80 backdrop-blur-md px-3.5 py-2 rounded-xl border border-white/10 text-white/80 shadow-lg text-[12px]">
+      <div class="flex items-center gap-2">
+        <span class="text-[11px] text-[#94A3B8]">Next:</span>
+        <span class="font-semibold text-white truncate max-w-[140px]">4. Terrestrial Worlds</span>
+      </div>
+      <div class="w-7 h-5 bg-white/10 rounded border border-white/20 flex items-center justify-center text-[10px] font-bold text-white/60">
+        4
+      </div>
+    </div>
+
+    <!-- KEYBOARD SHORTCUT HINT (Bottom Left Corner) -->
+    <div class="absolute bottom-6 left-6 z-30 flex items-center gap-2 bg-[#11141A]/70 backdrop-blur-md px-3 py-1.5 rounded-lg border border-white/10 text-[#94A3B8] text-[11px]">
+      <span class="w-1.5 h-1.5 rounded-full bg-[#10B981]"></span>
+      <span>Hover bottom to show HUD</span>
+      <span class="text-white/30">•</span>
+      <kbd class="px-1.5 py-0.5 rounded bg-white/10 text-white text-[10px] font-mono">Esc</kbd>
+      <span>Exit</span>
+    </div>
+
+  </main>
+
+  <!-- BOTTOM EDGE: THIN RED PROGRESS BAR (#D32F2F) INDICATING SLIDE PROGRESS (3 of 12 = 25%) -->
+  <div class="w-full h-[4px] bg-[#27272A] relative shrink-0 z-50 overflow-hidden" title="Slide Progress: 3 of 12 (25%)">
+    <!-- Active Slide Progress Fill (25%) -->
+    <div class="h-full bg-[#D32F2F] transition-all duration-300 relative shadow-[0_0_8px_#D32F2F]" style="width: 25%;">
+      <!-- Glowing leading edge indicator dot -->
+      <div class="absolute right-0 top-1/2 -translate-y-1/2 w-2 h-2 rounded-full bg-white shadow-[0_0_6px_#ffffff]"></div>
+    </div>
+  </div>
+
+</body>
+</html>

@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+
+<html class="h-full" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>27 Export | ISPC POWER POINT Desktop Environment (1920×1080) • Presentation Export &amp; Packaging Engine</title>
+<!-- Tailwind CSS CDN -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Tailwind Configuration -->
+<script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            ppt: {
+              50: '#FDF2F2',
+              100: '#FDE8E8',
+              500: '#E02424',
+              600: '#D32F2F',
+              700: '#B71C1C',
+              800: '#9B1C1C',
+              900: '#771D1D'
+            },
+            win: {
+              bg: '#F3F4F6',
+              border: '#E5E7EB',
+              panel: '#FAFAFA',
+              dark: '#1E1E24'
+            }
+          },
+          fontFamily: {
+            sans: ['Segoe UI', 'system-ui', '-apple-system', 'sans-serif'],
+            mono: ['Cascadia Code', 'Consolas', 'monospace']
+          }
+        }
+      }
+    }
+  </script>
+<!-- Custom UI Styles -->
+<style data-purpose="desktop-styling">
+    /* Custom scrollbar for desktop app aesthetic */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #CBD5E1;
+      border-radius: 3px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #94A3B8;
+    }
+    .slide-canvas-shadow {
+      box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.12), 0 8px 10px -6px rgba(0, 0, 0, 0.08);
+    }
+    .comment-pin-pulse {
+      animation: pin-pulse 2.2s infinite ease-in-out;
+    }
+    @keyframes pin-pulse {
+      0%, 100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(211, 47, 47, 0.45); }
+      50% { transform: scale(1.08); box-shadow: 0 0 0 6px rgba(211, 47, 47, 0); }
+    }
+  </style>
+</head>
+<body class="h-screen w-screen overflow-hidden bg-[#F3F4F6] text-slate-800 flex flex-col font-sans select-none text-[13px] antialiased">
+<!-- BEGIN: WindowFrameTitleBar -->
+<header class="bg-[#18191B] text-slate-300 h-9 flex items-center justify-between px-2 shrink-0 border-b border-zinc-800 text-xs"><div class="flex items-center space-x-2"><span class="bg-ppt-600 text-white font-bold px-1.5 py-0.5 rounded text-[10px] tracking-wide uppercase mr-1">27 EXPORT</span><span class="text-zinc-400 text-[11px] border-r border-zinc-700 pr-2">ISPC POWER POINT Desktop Environment (1920×1080) • Presentation Export &amp; Packaging Engine</span><div class="w-5 h-5 bg-ppt-600 rounded flex items-center justify-center font-black text-white text-[11px] shadow-sm ml-1">P</div><div class="flex items-center space-x-1 pl-1 text-zinc-400"><button class="p-1 hover:text-white hover:bg-zinc-800 rounded transition-colors" title="Save (Ctrl+S)"><svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M8 7H5a2 2 0 00-2 2v9a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-3m-1 4l-3 3m0 0l-3-3m3 3V4" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg></button><button class="p-1 hover:text-white hover:bg-zinc-800 rounded transition-colors" title="Undo (Ctrl+Z)"><svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M3 10h10a5 5 0 015 5v2M3 10l6-6M3 10l6 6" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg></button><button class="p-1 hover:text-white hover:bg-zinc-800 rounded transition-colors" title="Redo (Ctrl+Y)"><svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M21 10H11a5 5 0 00-5 5v2m15-7l-6-6m6 6l-6 6" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg></button></div><div class="flex items-center space-x-2 ml-2 pl-2 border-l border-zinc-700"><span class="text-zinc-200 font-semibold text-[11px]">Presentation1 - ISPC POWER POINT</span><div class="flex items-center text-[10px] bg-emerald-950/70 border border-emerald-600/40 text-emerald-400 px-2 py-0.5 rounded-full font-mono"><span class="w-1.5 h-1.5 rounded-full bg-emerald-400 mr-1.5 animate-pulse"></span>Ready to Export: 12 Slides</div></div></div><div class="w-96 max-w-md"><div class="relative flex items-center"><svg class="w-3.5 h-3.5 absolute left-2.5 text-zinc-400 pointer-events-none" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg><input class="w-full bg-zinc-800/90 border border-zinc-700/80 text-zinc-200 pl-8 pr-3 py-1 text-xs rounded focus:outline-none focus:border-ppt-500 focus:ring-1 focus:ring-ppt-500 placeholder-zinc-400" placeholder="Search for tools, slides, or export formats (Ctrl+K)" type="text"/></div></div><div class="flex items-center space-x-3"><div class="hidden xl:flex items-center text-[11px] text-zinc-300 bg-zinc-800/70 border border-zinc-700/60 px-2.5 py-0.5 rounded"><span class="w-2 h-2 rounded-full bg-emerald-500 mr-1.5"></span><span>Cloud Relay: Synced</span></div><div class="flex items-center -space-x-1.5"><div class="w-6 h-6 rounded-full bg-indigo-600 text-white text-[10px] font-semibold flex items-center justify-center ring-2 ring-zinc-900 shadow" title="Sarah K. (Design Lead)">SK</div><div class="w-6 h-6 rounded-full bg-amber-600 text-white text-[10px] font-semibold flex items-center justify-center ring-2 ring-zinc-900 shadow" title="Alex M. (Host)">AM</div></div><button class="bg-ppt-600 hover:bg-ppt-700 text-white px-2.5 py-1 rounded flex items-center space-x-1.5 text-xs font-medium shadow-sm transition"><svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg><span>Share</span></button><div class="flex items-center pl-2 border-l border-zinc-700 space-x-1 text-zinc-400"><button class="w-7 h-6 flex items-center justify-center hover:bg-zinc-800 hover:text-white rounded transition"><span class="w-2.5 h-[1.5px] bg-current"></span></button><button class="w-7 h-6 flex items-center justify-center hover:bg-zinc-800 hover:text-white rounded transition"><span class="w-2.5 h-2.5 border border-current"></span></button><button class="w-7 h-6 flex items-center justify-center hover:bg-red-600 hover:text-white rounded transition"><svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M6 18L18 6M6 6l12 12" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg></button></div></div></header>
+<!-- END: WindowFrameTitleBar -->
+<!-- BEGIN: RibbonMenuAndToolbar -->
+<section class="bg-white border-b border-slate-200 shrink-0 shadow-sm" data-purpose="office-ribbon"><nav class="flex items-center space-x-1 px-3 pt-1 border-b border-slate-100 text-[12px] font-medium text-slate-600"><button class="px-3 py-1 bg-ppt-600 text-white font-semibold rounded-t shadow-xs flex items-center space-x-1"><span>File</span><span class="text-[9px] bg-ppt-700 px-1 py-0.2 rounded font-mono">Export</span></button><button class="px-3 py-1 hover:text-slate-900 hover:bg-slate-100 rounded-t">Home</button><button class="px-3 py-1 hover:text-slate-900 hover:bg-slate-100 rounded-t">Insert</button><button class="px-3 py-1 hover:text-slate-900 hover:bg-slate-100 rounded-t">Design</button><button class="px-3 py-1 hover:text-slate-900 hover:bg-slate-100 rounded-t">Animations</button><button class="px-3 py-1 hover:text-slate-900 hover:bg-slate-100 rounded-t">Slide Show</button><button class="px-3 py-1 hover:text-slate-900 hover:bg-slate-100 rounded-t">Review &amp; Accessibility</button><button class="px-3 py-1 hover:text-slate-900 hover:bg-slate-100 rounded-t">View</button><button class="px-3 py-1 hover:text-slate-900 hover:bg-slate-100 rounded-t text-slate-500">Live Poll &amp; Q&amp;A</button></nav><div class="h-16 px-4 py-1.5 flex items-center space-x-4 overflow-x-auto text-[11px] text-slate-700 bg-gradient-to-b from-white to-slate-50/70"><div class="flex items-center space-x-2 pr-3 border-r border-slate-200"><button class="flex flex-col items-center justify-center px-2.5 py-1 rounded bg-ppt-50 text-ppt-700 border border-ppt-300 font-semibold shadow-xs"><div class="relative flex items-center justify-center"><svg class="w-5 h-5 text-ppt-600" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg><span class="absolute -top-1 -right-2 bg-amber-500 text-white font-bold text-[9px] px-1 rounded-full">4</span></div><span class="text-[10px] mt-0.5">Check Accessibility</span></button><button class="flex flex-col items-center justify-center p-1 rounded hover:bg-slate-100 text-slate-700 w-16 text-center group"><svg class="w-5 h-5 text-slate-600 group-hover:text-ppt-600" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg><span class="text-[10px] mt-0.5 leading-tight">Inspect Deck</span></button></div><div class="flex items-center space-x-2 pr-3 border-r border-slate-200"><button class="flex flex-col items-center justify-center p-1 rounded hover:bg-slate-100 text-slate-700 w-16 text-center group"><svg class="w-5 h-5 text-slate-600 group-hover:text-ppt-600" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg><span class="text-[10px] mt-0.5 leading-tight">Alt Text Pane</span></button><button class="flex flex-col items-center justify-center p-1 rounded hover:bg-slate-100 text-slate-700 w-16 text-center group"><svg class="w-5 h-5 text-slate-600 group-hover:text-ppt-600" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M4 6h16M4 10h16M4 14h16M4 18h16" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg><span class="text-[10px] mt-0.5 leading-tight">Reading Order</span></button><button class="flex flex-col items-center justify-center p-1 rounded hover:bg-slate-100 text-slate-700 w-20 text-center group"><svg class="w-5 h-5 text-slate-600 group-hover:text-ppt-600" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path><path d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg><span class="text-[10px] mt-0.5 leading-tight">Contrast Ratio</span></button></div><div class="flex items-center space-x-2"><button class="flex flex-col items-center justify-center p-1 rounded hover:bg-slate-100 text-slate-700 w-16 text-center group"><svg class="w-5 h-5 text-slate-600 group-hover:text-ppt-600" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg><span class="text-[10px] mt-0.5 leading-tight">Export Report</span></button></div></div></section>
+<!-- END: RibbonMenuAndToolbar -->
+<!-- BEGIN: MainThreeColumnWorkspace -->
+<main class="flex-1 flex overflow-hidden bg-slate-200/80 relative">
+<!-- LEFT COLUMN: Slide Thumbnails Strip (~200px) -->
+<aside class="w-52 bg-[#F8F9FA] border-r border-slate-300 flex flex-col shrink-0 overflow-y-auto p-2 space-y-2.5" data-purpose="slide-thumbnails-strip"><div class="flex items-center justify-between px-1 text-[11px] font-semibold text-slate-500 uppercase tracking-wider"><span>Slides</span><span>12 Total</span></div><div class="group flex items-start space-x-1.5 cursor-pointer"><span class="text-[11px] font-mono text-slate-400 w-3 text-right pt-1">1</span><div class="flex-1 bg-white border border-slate-300 rounded p-1.5 shadow-sm group-hover:border-slate-400 transition"><div class="aspect-[16/9] bg-gradient-to-br from-slate-900 to-indigo-950 rounded flex flex-col items-center justify-center text-white p-2"><span class="text-[8px] font-bold text-center tracking-tight">The Solar System</span><span class="text-[6px] text-slate-400">Deep Space Exploration</span></div></div></div><div class="group flex items-start space-x-1.5 cursor-pointer"><span class="text-[11px] font-mono text-slate-400 w-3 text-right pt-1">2</span><div class="flex-1 bg-white border border-slate-300 rounded p-1.5 shadow-sm group-hover:border-slate-400 transition relative"><span class="absolute -top-1 -right-1 bg-amber-500 text-white font-bold text-[8px] w-3.5 h-3.5 rounded-full flex items-center justify-center shadow" title="1 Warning: Font Size">!</span><div class="aspect-[16/9] bg-white border border-slate-100 rounded p-1 flex flex-col justify-between"><span class="text-[7px] font-bold text-slate-800">Mission Overview</span><div class="grid grid-cols-2 gap-1"><div class="h-3 bg-slate-200 rounded-sm"></div><div class="h-3 bg-slate-200 rounded-sm"></div></div><div class="h-1.5 bg-slate-100 rounded w-2/3"></div></div></div></div><div class="group flex items-start space-x-1.5 cursor-pointer"><span class="text-[11px] font-mono font-bold text-ppt-600 w-3 text-right pt-1">3</span><div class="flex-1 bg-red-50/50 border-2 border-ppt-600 rounded p-1.5 shadow-md relative"><span class="absolute -top-1.5 -right-1.5 bg-red-500 text-white font-bold text-[9px] w-4 h-4 rounded-full flex items-center justify-center shadow" title="1 Error: Missing Alt Text">✕</span><div class="aspect-[16/9] bg-slate-900 rounded p-1 flex flex-col justify-between text-white border border-slate-800"><span class="text-[7px] font-bold truncate text-red-200">Inner Planets Overview</span><div class="flex justify-between items-center px-1"><span class="w-2.5 h-2.5 rounded-full bg-orange-400"></span><span class="w-3 h-3 rounded-full bg-amber-300"></span><span class="w-3.5 h-3.5 rounded-full bg-blue-500"></span><span class="w-3 h-3 rounded-full bg-red-500"></span></div><div class="h-1 bg-slate-700 rounded-full w-full"></div></div></div></div><div class="group flex items-start space-x-1.5 cursor-pointer"><span class="text-[11px] font-mono text-slate-400 w-3 text-right pt-1">4</span><div class="flex-1 bg-white border border-slate-300 rounded p-1.5 shadow-sm group-hover:border-slate-400 transition relative"><span class="absolute -top-1 -right-1 bg-amber-500 text-white font-bold text-[8px] w-3.5 h-3.5 rounded-full flex items-center justify-center shadow" title="1 Warning: Low Contrast">!</span><div class="aspect-[16/9] bg-slate-900 rounded p-1 flex flex-col justify-between text-white"><span class="text-[7px] font-bold text-slate-300">Gas Giants Trajectory</span><div class="flex justify-center items-center space-x-2"><span class="w-4 h-4 rounded-full bg-amber-600"></span><span class="w-3.5 h-3.5 rounded-full bg-yellow-200 border border-yellow-400"></span></div><div class="h-1 bg-slate-800 rounded"></div></div></div></div><div class="group flex items-start space-x-1.5 cursor-pointer"><span class="text-[11px] font-mono text-slate-400 w-3 text-right pt-1">5</span><div class="flex-1 bg-white border border-slate-300 rounded p-1.5 shadow-sm group-hover:border-slate-400 transition relative"><span class="absolute -top-1 -right-1 bg-amber-500 text-white font-bold text-[8px] w-3.5 h-3.5 rounded-full flex items-center justify-center shadow" title="1 Warning: Missing Title">!</span><div class="aspect-[16/9] bg-white border border-slate-100 rounded p-1 flex flex-col justify-between"><span class="text-[7px] font-bold text-slate-800">Kuiper Belt &amp; Oort Cloud</span><div class="h-4 bg-slate-100 rounded border border-dashed border-slate-300 flex items-center justify-center text-[6px] text-slate-400">Data Grid</div><div class="h-1 bg-slate-200 rounded"></div></div></div></div></aside>
+<!-- CENTER COLUMN: Canvas Viewport (16:9 Slide) -->
+<section class="flex-1 flex flex-col items-center justify-center p-6 overflow-auto relative" data-purpose="presentation-stage">
+<!-- Slide Canvas (16:9 Presentation Deck Slide 3) -->
+<div class="relative w-[1000px] h-[562px] bg-slate-950 text-white rounded-md overflow-hidden slide-canvas-shadow border border-slate-700/60 select-text flex flex-col justify-between p-8" id="active-slide-canvas">
+<!-- Canvas Background Starfield Accent -->
+<div class="absolute inset-0 opacity-20 pointer-events-none bg-[radial-gradient(#ffffff_1px,transparent_1px)] [background-size:16px_16px]"></div>
+<!-- Slide Header with PIN #3 -->
+<div class="relative z-10 flex justify-between items-start border-b border-slate-800/80 pb-4">
+<div>
+<div class="flex items-center space-x-2">
+<span class="text-xs uppercase font-mono tracking-widest text-ppt-500 font-bold">Section 02 — Terrestrial System</span>
+<span class="text-xs text-slate-500">•</span>
+<span class="text-xs text-slate-400 font-mono">Astronomical Telemetry v4.2</span>
+</div>
+<!-- Slide Title Anchor for Pin 3 -->
+<div class="relative inline-block mt-1">
+<h1 class="text-3xl font-extrabold tracking-tight text-white flex items-center">
+                Solar System — The Inner Planets
+              </h1>
+<!-- Pin Badge #3 (Title Verification) -->
+</div>
+</div>
+<div class="text-right">
+<span class="text-xs font-mono text-slate-400">ISPC ASTRONOMY DECK</span>
+<div class="text-[10px] text-slate-500">Classification: Public Scientific</div>
+</div>
+</div>
+<!-- Planetary Cards Display Grid -->
+<div class="relative z-10 grid grid-cols-4 gap-4 my-auto">
+<!-- Mercury -->
+<div class="bg-slate-900/90 border border-slate-800 rounded-lg p-3.5 flex flex-col justify-between hover:border-slate-700 transition">
+<div>
+<div class="flex items-center justify-between mb-2">
+<span class="text-xs font-bold text-slate-300">01. MERCURY</span>
+<span class="text-[10px] font-mono text-slate-400">0.39 AU</span>
+</div>
+<div class="h-20 flex items-center justify-center">
+<div class="w-14 h-14 rounded-full bg-gradient-to-tr from-stone-600 via-stone-400 to-stone-300 shadow-md"></div>
+</div>
+</div>
+<div class="mt-3 text-[11px] space-y-1 text-slate-400 font-mono border-t border-slate-800 pt-2">
+<div class="flex justify-between"><span>Radius:</span><span class="text-slate-200">2,440 km</span></div>
+<div class="flex justify-between"><span>Orbital:</span><span class="text-slate-200">88 Earth d</span></div>
+<div class="flex justify-between"><span>Moons:</span><span class="text-slate-200">0</span></div>
+</div>
+</div>
+<!-- Venus with PIN #2 -->
+<div class="relative bg-slate-900/90 border border-slate-800 rounded-lg p-3.5 flex flex-col justify-between hover:border-slate-700 transition">
+<!-- Pin Badge #2 (Atmosphere comment) -->
+<div>
+<div class="flex items-center justify-between mb-2">
+<span class="text-xs font-bold text-amber-200">02. VENUS</span>
+<span class="text-[10px] font-mono text-slate-400">0.72 AU</span>
+</div>
+<div class="h-20 flex items-center justify-center">
+<div class="w-16 h-16 rounded-full bg-gradient-to-tr from-amber-700 via-amber-500 to-yellow-200 shadow-md"></div>
+</div>
+</div>
+<div class="mt-3 text-[11px] space-y-1 text-slate-400 font-mono border-t border-slate-800 pt-2">
+<div class="flex justify-between"><span>Atmosphere:</span><span class="text-amber-300">92 bar CO₂</span></div>
+<div class="flex justify-between"><span>Temp (avg):</span><span class="text-slate-200">464 °C</span></div>
+<div class="flex justify-between"><span>Moons:</span><span class="text-slate-200">0</span></div>
+</div>
+</div>
+<!-- Earth -->
+<div class="bg-slate-900/90 border border-blue-900/40 rounded-lg p-3.5 flex flex-col justify-between shadow-inner">
+<div>
+<div class="flex items-center justify-between mb-2">
+<span class="text-xs font-bold text-blue-400">03. EARTH</span>
+<span class="text-[10px] font-mono text-slate-400">1.00 AU</span>
+</div>
+<div class="h-20 flex items-center justify-center">
+<div class="w-16 h-16 rounded-full bg-gradient-to-tr from-blue-700 via-teal-500 to-blue-300 shadow-[0_0_15px_rgba(59,130,246,0.3)]"></div>
+</div>
+</div>
+<div class="mt-3 text-[11px] space-y-1 text-slate-400 font-mono border-t border-slate-800 pt-2">
+<div class="flex justify-between"><span>Radius:</span><span class="text-slate-200">6,371 km</span></div>
+<div class="flex justify-between"><span>Biosphere:</span><span class="text-emerald-400 font-bold">Active</span></div>
+<div class="flex justify-between"><span>Moons:</span><span class="text-slate-200">1 (Luna)</span></div>
+</div>
+</div>
+<!-- Mars with PIN #1 (Selected Thread) -->
+<div class="relative bg-slate-900 border-2 border-ppt-500 rounded-lg p-3.5 flex flex-col justify-between shadow-[0_0_20px_rgba(211,47,47,0.25)]">
+<!-- Pin Badge #1 (Contrast issue callout) -->
+<div>
+<div class="flex items-center justify-between mb-2">
+<span class="text-xs font-bold text-red-400">04. MARS</span>
+<span class="text-[10px] font-mono text-slate-400">1.52 AU</span>
+</div>
+<div class="h-20 flex items-center justify-center">
+<div class="w-15 h-15 rounded-full bg-gradient-to-tr from-red-800 via-rose-600 to-orange-400 shadow-md"></div>
+</div>
+</div>
+<!-- Callout targeted by comments -->
+<div class="mt-3 text-[11px] space-y-1 text-slate-300 font-mono border-t border-red-900/60 pt-2 bg-red-950/30 -mx-1 px-1 rounded">
+<div class="flex justify-between"><span>Pressure:</span><span class="text-red-300 font-bold">610 Pa</span></div>
+<div class="flex justify-between"><span>Surface:</span><span class="text-slate-200">Iron Oxide</span></div>
+<div class="flex justify-between"><span>Moons:</span><span class="text-slate-200">2 (Phobos, D.)</span></div>
+</div>
+</div>
+</div>
+<!-- Slide Footer Bar -->
+<div class="relative z-10 flex items-center justify-between border-t border-slate-800 pt-3 text-[11px] text-slate-500 font-mono">
+<span>Project Starfall • Academic Slide Deck 2024</span>
+<span>Slide 3 / 12 — Inner Rocky Cores</span>
+</div>
+</div>
+</section>
+<!-- RIGHT COLUMN: Comments & Version History Docked Pane (320px) -->
+<div class="absolute inset-0 bg-slate-900/65 backdrop-blur-sm z-50 flex items-center justify-center p-4 select-none"><div class="w-[1040px] max-w-[96vw] h-[640px] max-h-[94vh] bg-white rounded-lg shadow-2xl border border-slate-300/80 flex flex-col overflow-hidden text-slate-800 animate-in fade-in duration-200"><div class="h-14 px-5 bg-white border-b border-slate-200 flex items-center justify-between shrink-0"><div class="flex items-center space-x-3"><div class="w-9 h-9 rounded-lg bg-ppt-50 text-ppt-600 flex items-center justify-center border border-ppt-200 shadow-xs"><svg class="w-5 h-5" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg></div><div><h2 class="text-base font-bold text-slate-900 leading-tight flex items-center gap-2"><span>Export Presentation</span><span class="bg-red-50 text-ppt-600 text-[10px] px-2 py-0.5 rounded-full font-semibold border border-red-200 uppercase tracking-wider">Package Engine</span></h2><p class="text-[11px] text-slate-500 mt-0.5">Choose file format, rendering quality, and handout layout preferences</p></div></div><div class="flex items-center space-x-2"><button class="w-8 h-8 rounded-md hover:bg-slate-100 text-slate-400 hover:text-slate-700 flex items-center justify-center transition" title="Close Export Dialog"><svg class="w-4 h-4" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M6 18L18 6M6 6l12 12" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg></button></div></div><div class="flex-1 flex overflow-hidden"><div class="w-60 bg-[#F8F9FA] border-r border-slate-200 flex flex-col shrink-0 p-3 space-y-1.5 overflow-y-auto"><div class="text-[10px] font-bold text-slate-400 uppercase tracking-wider px-2 py-1">File Format</div><button class="w-full flex items-center space-x-3 px-3 py-2.5 rounded-lg text-left hover:bg-slate-200/70 transition group text-slate-700"><div class="w-7 h-7 rounded bg-amber-100 text-amber-700 flex items-center justify-center font-bold text-xs shrink-0">P</div><div><div class="font-semibold text-xs leading-none text-slate-800">.pptx PowerPoint</div><div class="text-[10px] text-slate-500 mt-1 truncate">Presentation package, fully editable</div></div></button><button class="w-full flex items-center space-x-3 px-3 py-2.5 rounded-lg text-left bg-red-50/70 border-2 border-ppt-600 shadow-xs relative transition group"><div class="w-7 h-7 rounded bg-ppt-600 text-white flex items-center justify-center font-bold text-xs shrink-0">PDF</div><div class="flex-1 min-w-0"><div class="flex items-center justify-between"><span class="font-bold text-xs leading-none text-ppt-700">PDF Document</span><span class="text-[9px] bg-ppt-600 text-white font-bold px-1 rounded uppercase">Active</span></div><div class="text-[10px] text-slate-600 mt-1 leading-tight">Standard for sharing, printing &amp; archiving</div></div></button><button class="w-full flex items-center space-x-3 px-3 py-2.5 rounded-lg text-left hover:bg-slate-200/70 transition group text-slate-700"><div class="w-7 h-7 rounded bg-blue-100 text-blue-700 flex items-center justify-center font-bold text-xs shrink-0">IMG</div><div><div class="font-semibold text-xs leading-none text-slate-800">PNG / JPG Images</div><div class="text-[10px] text-slate-500 mt-1 truncate">High-res exported raster slides</div></div></button><button class="w-full flex items-center space-x-3 px-3 py-2.5 rounded-lg text-left hover:bg-slate-200/70 transition group text-slate-700"><div class="w-7 h-7 rounded bg-emerald-100 text-emerald-700 flex items-center justify-center font-bold text-xs shrink-0">MP4</div><div><div class="font-semibold text-xs leading-none text-slate-800">MP4 Video</div><div class="text-[10px] text-slate-500 mt-1 truncate">Transitions, timings &amp; narrations</div></div></button><button class="w-full flex items-center space-x-3 px-3 py-2.5 rounded-lg text-left hover:bg-slate-200/70 transition group text-slate-700"><div class="w-7 h-7 rounded bg-indigo-100 text-indigo-700 flex items-center justify-center font-bold text-xs shrink-0">GIF</div><div><div class="font-semibold text-xs leading-none text-slate-800">Animated GIF</div><div class="text-[10px] text-slate-500 mt-1 truncate">Looping animated preview snippet</div></div></button><div class="pt-2 border-t border-slate-200/80 mt-2 px-2"><div class="bg-slate-100/80 border border-slate-200 rounded p-2 text-[10px] text-slate-500 leading-tight">Export conforms to ISO 32000-1 and PDF/UA standards.</div></div></div><div class="flex-1 p-4 overflow-y-auto space-y-4 bg-white border-r border-slate-200"><div class="border-b border-slate-100 pb-2"><h3 class="text-xs font-bold text-slate-800 uppercase tracking-wider flex items-center space-x-2"><span class="w-2 h-2 rounded-full bg-ppt-600"></span><span>Export Settings (PDF Document)</span></h3></div><div class="space-y-1.5"><label class="block text-xs font-semibold text-slate-700">Rendering Quality / Resolution</label><div class="relative"><select class="w-full text-xs bg-slate-50 border border-slate-300 rounded-md py-1.5 px-2.5 text-slate-800 focus:outline-none focus:ring-1 focus:ring-ppt-500 focus:border-ppt-500 font-medium"><option selected="selected">High Print Quality (300 DPI / Archival)</option><option>Standard Web Quality (150 DPI / Balanced)</option><option>Draft Quality (96 DPI / Compact)</option></select></div><p class="text-[10px] text-slate-500">Renders vector lines crisply; embeds full RGB color profiles and high-res textures.</p></div><div class="bg-slate-50 border border-slate-200 rounded-lg p-3 flex items-center justify-between"><div class="flex items-center space-x-2.5"><div class="w-7 h-7 rounded bg-slate-200/80 flex items-center justify-center text-slate-700"><svg class="w-4 h-4" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg></div><div><div class="text-xs font-semibold text-slate-800">Password protect</div><div class="text-[10px] text-slate-500">Require a password to open this document</div></div></div><div class="relative inline-block w-8 h-4 align-middle select-none transition"><input class="sr-only peer" id="password-toggle" type="checkbox"/><label class="block overflow-hidden h-4 rounded-full bg-slate-300 cursor-pointer peer-checked:bg-ppt-600 after:content-[''] after:absolute after:top-0.5 after:left-0.5 after:bg-white after:rounded-full after:h-3 after:w-3 after:transition-all peer-checked:after:translate-x-4" for="password-toggle"></label></div></div><div class="border-t border-slate-100 pt-3 space-y-3"><h3 class="text-xs font-bold text-slate-800 uppercase tracking-wider flex items-center space-x-2"><span class="w-2 h-2 rounded-full bg-amber-500"></span><span>Print &amp; Handout Options</span></h3><div class="space-y-1.5"><label class="block text-xs font-semibold text-slate-700">Handout Layout</label><select class="w-full text-xs bg-slate-50 border border-slate-300 rounded-md py-1.5 px-2.5 text-slate-800 focus:outline-none focus:ring-1 focus:ring-ppt-500 focus:border-ppt-500 font-medium"><option selected="selected">3 Slides per page (with Notes lines)</option><option>1 Slide full page</option><option>2 Slides per page</option><option>6 Slides grid per page</option><option>Notes pages (Slide + speaker notes)</option></select></div><div class="bg-amber-50/60 border border-amber-200/80 rounded-lg p-2.5 flex items-center justify-between"><div class="flex items-center space-x-2"><svg class="w-4 h-4 text-amber-600 shrink-0" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg><span class="text-xs font-medium text-slate-800">Include Notes ruled lines for handwriting</span></div><div class="relative inline-block w-8 h-4 align-middle select-none transition"><input checked="checked" class="sr-only peer" id="notes-toggle" type="checkbox"/><label class="block overflow-hidden h-4 rounded-full bg-slate-300 cursor-pointer peer-checked:bg-ppt-600 after:content-[''] after:absolute after:top-0.5 after:left-0.5 after:bg-white after:rounded-full after:h-3 after:w-3 after:transition-all peer-checked:after:translate-x-4" for="notes-toggle"></label></div></div><div class="space-y-2 pt-1"><label class="flex items-center space-x-2 text-xs text-slate-700 cursor-pointer"><input class="rounded text-ppt-600 focus:ring-ppt-500 border-slate-300" type="checkbox"/><span>Include hidden slides in export package</span></label><label class="flex items-center space-x-2 text-xs text-slate-700 cursor-pointer"><input checked="checked" class="rounded text-ppt-600 focus:ring-ppt-500 border-slate-300" type="checkbox"/><span>Embed document metadata &amp; tags</span></label></div><div class="space-y-1.5 pt-1"><label class="block text-xs font-semibold text-slate-700">Slide Range</label><div class="flex items-center space-x-4 text-xs"><label class="flex items-center space-x-1.5 cursor-pointer"><input checked="checked" class="text-ppt-600 focus:ring-ppt-500 border-slate-300" name="slide-range" type="radio"/><span class="font-medium text-slate-900">All Slides (1-12)</span></label><label class="flex items-center space-x-1.5 cursor-pointer"><input class="text-ppt-600 focus:ring-ppt-500 border-slate-300" name="slide-range" type="radio"/><span class="text-slate-600">Current Slide (Slide 3)</span></label><label class="flex items-center space-x-1.5 cursor-pointer"><input class="text-ppt-600 focus:ring-ppt-500 border-slate-300" name="slide-range" type="radio"/><span class="text-slate-600">Custom</span></label></div></div></div></div><div class="w-80 bg-[#F8F9FA] flex flex-col shrink-0 p-4 justify-between overflow-y-auto"><div class="space-y-3"><div class="flex items-center justify-between"><span class="text-xs font-bold text-slate-800 uppercase tracking-wider">Page Preview</span><span class="text-[11px] font-mono text-slate-500">Page 1 of 4</span></div><div class="bg-white border border-slate-300 rounded shadow-md p-3 mx-auto w-64 aspect-[8.5/11] flex flex-col justify-between select-none relative"><div class="flex items-center justify-between border-b border-slate-200 pb-1"><span class="text-[7px] font-bold text-slate-700 truncate max-w-[140px]">Presentation1 - ISPC POWER POINT</span><span class="text-[6px] text-slate-400 font-mono">Handout • Page 1</span></div><div class="flex-1 flex flex-col justify-around py-2 space-y-2"><div class="flex space-x-2 items-center"><div class="w-24 aspect-[16/9] bg-slate-900 rounded border border-slate-700 p-1 flex flex-col justify-between shrink-0 shadow-xs"><div class="text-[5px] font-bold text-white text-center">The Solar System</div><div class="text-[4px] text-slate-400 text-center">Slide 1</div></div><div class="flex-1 space-y-1.5"><div class="h-[1px] bg-slate-300 w-full"></div><div class="h-[1px] bg-slate-300 w-full"></div><div class="h-[1px] bg-slate-300 w-full"></div><div class="h-[1px] bg-slate-300 w-3/4"></div></div></div><div class="flex space-x-2 items-center"><div class="w-24 aspect-[16/9] bg-white rounded border border-slate-300 p-1 flex flex-col justify-between shrink-0 shadow-xs"><div class="text-[5px] font-bold text-slate-800">Mission Overview</div><div class="grid grid-cols-2 gap-0.5"><div class="h-1 bg-slate-200 rounded-xs"></div><div class="h-1 bg-slate-200 rounded-xs"></div></div><div class="text-[4px] text-slate-400">Slide 2</div></div><div class="flex-1 space-y-1.5"><div class="h-[1px] bg-slate-300 w-full"></div><div class="h-[1px] bg-slate-300 w-full"></div><div class="h-[1px] bg-slate-300 w-full"></div><div class="h-[1px] bg-slate-300 w-3/4"></div></div></div><div class="flex space-x-2 items-center"><div class="w-24 aspect-[16/9] bg-slate-950 rounded border border-ppt-600 p-1 flex flex-col justify-between shrink-0 shadow-xs"><div class="text-[5px] font-bold text-red-300">The Inner Planets</div><div class="flex justify-center space-x-1"><span class="w-1 h-1 rounded-full bg-orange-400"></span><span class="w-1 h-1 rounded-full bg-amber-300"></span><span class="w-1.5 h-1.5 rounded-full bg-blue-500"></span><span class="w-1 h-1 rounded-full bg-red-500"></span></div><div class="text-[4px] text-slate-400">Slide 3</div></div><div class="flex-1 space-y-1.5"><div class="h-[1px] bg-slate-300 w-full"></div><div class="h-[1px] bg-slate-300 w-full"></div><div class="h-[1px] bg-slate-300 w-full"></div><div class="h-[1px] bg-slate-300 w-3/4"></div></div></div></div><div class="border-t border-slate-200 pt-1 flex justify-between text-[6px] text-slate-400 font-mono"><span>ISPC Telemetry v4.2</span><span>3 Slides/Page</span></div></div><div class="flex items-center justify-between text-xs px-2"><button class="text-slate-400 hover:text-slate-700 disabled:opacity-40 font-medium">&lt; Previous</button><span class="font-mono text-[11px] text-slate-600">1 / 4</span><button class="text-slate-600 hover:text-slate-900 font-medium">Next &gt;</button></div></div><div class="pt-2 border-t border-slate-200 flex items-center justify-between text-[11px]"><span class="text-slate-500 font-medium">Estimated File Size:</span><span class="font-mono font-bold text-slate-800 bg-slate-200/80 px-2 py-0.5 rounded text-[10px]">4.8 MB</span></div></div></div><div class="h-15 px-5 bg-slate-50 border-t border-slate-200 flex items-center justify-between shrink-0"><div class="flex items-center space-x-2 text-xs text-slate-600 min-w-0"><span class="font-semibold text-slate-700 shrink-0">Destination:</span><span class="font-mono text-[11px] text-slate-800 bg-white border border-slate-200 px-2 py-1 rounded truncate max-w-sm">Documents/ISPC_Presentations/SolarSystem_v4.pdf</span><button class="text-ppt-600 hover:text-ppt-700 font-semibold underline text-xs shrink-0 ml-1">Change...</button></div><div class="flex items-center space-x-3 shrink-0"><button class="px-4 py-2 bg-white hover:bg-slate-100 border border-slate-300 text-slate-700 rounded-md text-xs font-semibold shadow-xs transition">Cancel</button><button class="px-6 py-2 bg-ppt-600 hover:bg-ppt-700 active:scale-[0.99] text-white rounded-md text-xs font-semibold shadow-sm flex items-center space-x-2 transition"><svg class="w-4 h-4" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg><span>Export File</span></button></div></div></div></div></main>
+<!-- END: MainThreeColumnWorkspace -->
+<!-- BEGIN: BottomStatusBar -->
+<footer class="bg-white border-t border-slate-300 h-6 px-3 flex items-center justify-between text-xs text-slate-600 shrink-0 font-sans" data-purpose="app-status-bar">
+<!-- Left: Status Indicators -->
+<div class="flex items-center space-x-4">
+<span class="font-medium text-slate-800">Slide 3 of 12</span>
+<span class="text-slate-300">|</span>
+<span>Office Theme</span>
+<span class="text-slate-300">|</span>
+<!-- Comments open badge -->
+<div class="flex items-center space-x-1.5 text-amber-700 font-medium"><span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span><span class="text-slate-700 font-medium text-[11px]">Ready to Export: PDF Selected (12 Slides)</span></div>
+<span class="text-slate-300">|</span>
+<div class="flex items-center space-x-1 text-emerald-600">
+<span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+<span class="text-[11px]">Mobile Bridge Service Ready</span>
+</div>
+</div>
+<!-- Right: View Modes & Zoom Controls -->
+<div class="flex items-center space-x-3">
+<!-- View Modes -->
+<div class="flex items-center space-x-1 text-slate-500">
+<!-- Normal View (Active Red Tint) -->
+<button class="p-1 rounded bg-red-100 text-ppt-700" title="Normal View">
+<svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h7" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+</button>
+<!-- Slide Sorter -->
+<button class="p-1 rounded hover:bg-slate-100" title="Slide Sorter">
+<svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+</button>
+<!-- Reading View -->
+<button class="p-1 rounded hover:bg-slate-100" title="Reading View">
+<svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+</button>
+<!-- Slide Show Full Screen -->
+<button class="p-1 rounded hover:bg-slate-100 text-ppt-600" title="Start Slide Show">
+<svg class="w-3.5 h-3.5" fill="currentColor" viewbox="0 0 20 20"><path clip-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM9.555 7.168A1 1 0 008 8v4a1 1 0 001.555.832l3-2a1 1 0 000-1.664l-3-2z" fill-rule="evenodd"></path></svg>
+</button>
+</div>
+<span class="text-slate-300">|</span>
+<!-- Zoom Slider and Fit Window -->
+<div class="flex items-center space-x-1.5">
+<button class="text-slate-500 hover:text-slate-800 text-sm font-bold leading-none px-1" title="Zoom Out">−</button>
+<div class="w-20 bg-slate-200 h-1.5 rounded-full overflow-hidden relative cursor-pointer">
+<div class="bg-ppt-600 h-full w-[66%]"></div>
+</div>
+<button class="text-slate-500 hover:text-slate-800 text-sm font-bold leading-none px-1" title="Zoom In">+</button>
+<span class="w-8 text-right font-mono text-[11px] text-slate-700">66%</span>
+<button class="p-1 text-slate-500 hover:text-slate-800 rounded" title="Fit slide to current window">
+<svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M4 8V4m0 0h4M4 4l5 5m11-1V4m0 0h-4m4 0l-5 5M4 16v4m0 0h4m-4 0l5-5m11 5l-5-5m5 5v-4m0 4h-4" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+</button>
+</div>
+</div>
+</footer>
+<!-- END: BottomStatusBar -->
+</body></html>

@@ -1,0 +1,720 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=1920, height=1080, initial-scale=1.0">
+  <title>25b Compare Versions | ISPC POWER POINT</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Segoe+UI:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap');
+    
+    * {
+      box-sizing: border-box;
+      user-select: none;
+      -webkit-font-smoothing: antialiased;
+    }
+    
+    body {
+      font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+      margin: 0;
+      padding: 0;
+      overflow: hidden;
+      background-color: #0f172a;
+      width: 1920px;
+      height: 1080px;
+    }
+    
+    .font-mono {
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    /* Subtle custom scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #f1f5f9;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 3px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #94a3b8;
+    }
+
+    .diff-highlight {
+      background-color: #FDECEA;
+      border: 1.5px dashed #D32F2F;
+      box-shadow: 0 0 0 2px rgba(211, 47, 47, 0.15);
+    }
+
+    .diff-highlight-solid {
+      background-color: #FDECEA;
+      border: 1.5px solid #D32F2F;
+      box-shadow: 0 2px 8px rgba(211, 47, 47, 0.12);
+    }
+  </style>
+</head>
+<body class="w-[1920px] h-[1080px] flex flex-col justify-between bg-[#1e293b] text-[#1e293b] relative">
+
+  <!-- ================= 1. WINDOW TITLE BAR (ENVIRONMENT CHROME) ================= -->
+  <div class="h-8 bg-[#1e2124] text-gray-300 flex items-center justify-between px-3 text-xs border-b border-[#2d3139] flex-shrink-0 z-50">
+    <div class="flex items-center gap-2">
+      <span class="inline-block bg-[#D32F2F] text-white px-2 py-0.5 rounded text-[10px] font-bold tracking-wider uppercase">25b Compare Versions</span>
+      <span class="text-gray-400 font-medium">ISPC POWER POINT Desktop Environment (1920×1080)</span>
+      <span class="text-gray-600">•</span>
+      <span class="text-amber-400 font-mono text-[11px] flex items-center gap-1.5 bg-[#2a2215] px-2 py-0.5 rounded border border-amber-500/30">
+        <span class="w-1.5 h-1.5 rounded-full bg-amber-400 animate-pulse"></span>
+        Interactive Slide Diff Review • Compare Engine v3.8
+      </span>
+    </div>
+    <div class="flex items-center gap-4">
+      <span class="text-emerald-400 font-mono text-[11px] flex items-center gap-1.5">
+        <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+        Compare State: 4 Delta Highlights Detected
+      </span>
+      <span class="text-gray-500">|</span>
+      <span class="text-gray-400 font-medium">Host: Alex M. (Design Review)</span>
+      <div class="flex items-center ml-2 space-x-2 text-gray-400">
+        <button class="hover:text-white px-1.5 py-0.5 rounded hover:bg-white/10 transition-colors"><i class="fa-solid fa-window-minimize text-[10px]"></i></button>
+        <button class="hover:text-white px-1.5 py-0.5 rounded hover:bg-white/10 transition-colors"><i class="fa-regular fa-window-restore text-[10px]"></i></button>
+        <button class="hover:text-red-400 px-1.5 py-0.5 rounded hover:bg-red-500/20 transition-colors"><i class="fa-solid fa-xmark text-xs"></i></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= 2. APP TOP BAR & QUICK ACCESS ================= -->
+  <div class="h-10 bg-[#2b2d30] text-white flex items-center justify-between px-3 border-b border-[#3c3f44] flex-shrink-0">
+    <div class="flex items-center gap-3">
+      <!-- App Icon Brand -->
+      <div class="w-6 h-6 bg-[#D32F2F] text-white font-bold text-sm rounded flex items-center justify-center shadow-sm">
+        P
+      </div>
+      <!-- Quick Access Toolbar -->
+      <div class="flex items-center gap-1 text-gray-300 border-r border-gray-600/60 pr-3">
+        <button class="w-7 h-7 flex items-center justify-center rounded hover:bg-white/10 text-gray-300 hover:text-white" title="Save Copy"><i class="fa-regular fa-floppy-disk text-xs"></i></button>
+        <button class="w-7 h-7 flex items-center justify-center rounded hover:bg-white/10 text-gray-300 hover:text-white" title="Undo"><i class="fa-solid fa-arrow-rotate-left text-xs"></i></button>
+        <button class="w-7 h-7 flex items-center justify-center rounded hover:bg-white/10 text-gray-300 hover:text-white" title="Redo"><i class="fa-solid fa-arrow-rotate-right text-xs"></i></button>
+      </div>
+      <!-- Title & Sync badge -->
+      <div class="flex items-center gap-2">
+        <span class="font-semibold text-xs tracking-tight text-gray-100">Presentation1 - ISPC POWER POINT</span>
+        <span class="bg-amber-950/70 text-amber-300 text-[11px] px-2 py-0.5 rounded-full border border-amber-600/50 flex items-center gap-1">
+          <i class="fa-solid fa-code-compare text-[10px]"></i> Reviewing Slide Diffs
+        </span>
+      </div>
+    </div>
+
+    <!-- Center Search Bar -->
+    <div class="w-[440px] relative">
+      <i class="fa-solid fa-magnifying-glass absolute left-3 top-2 text-gray-400 text-xs"></i>
+      <input type="text" placeholder="Search differences, properties, or jump to slide... (Ctrl+K)" class="w-full bg-[#1e2022] text-xs text-gray-200 placeholder-gray-400 pl-8 pr-8 py-1 rounded border border-[#444850] focus:outline-none focus:border-[#D32F2F]">
+      <span class="absolute right-2.5 top-1.5 text-[10px] text-gray-400 bg-gray-700/60 px-1 rounded">Ctrl+K</span>
+    </div>
+
+    <!-- Right Profile & Compare Info -->
+    <div class="flex items-center gap-3">
+      <div class="flex items-center gap-2 text-xs text-gray-300">
+        <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+        <span class="text-gray-300 text-[11px]">Synced with Cloud Repository</span>
+      </div>
+      <div class="flex -space-x-1.5 overflow-hidden">
+        <div class="w-6 h-6 rounded-full bg-blue-600 text-white text-[10px] font-bold flex items-center justify-center ring-1 ring-white/20">SK</div>
+        <div class="w-6 h-6 rounded-full bg-amber-600 text-white text-[10px] font-bold flex items-center justify-center ring-1 ring-white/20">AM</div>
+      </div>
+      <button class="bg-[#D32F2F] hover:bg-[#b71c1c] text-white text-xs font-medium px-3 py-1 rounded flex items-center gap-1.5 transition-colors shadow">
+        <i class="fa-solid fa-share-nodes text-[11px]"></i> Share
+      </button>
+    </div>
+  </div>
+
+  <!-- ================= 3. OFFICE RIBBON MENU ================= -->
+  <div class="bg-[#f8fafc] border-b border-[#cbd5e1] flex-shrink-0 text-gray-700">
+    <!-- Ribbon Tabs -->
+    <div class="flex items-center px-3 border-b border-gray-200 text-xs font-normal space-x-1">
+      <button class="px-3 py-1.5 text-gray-600 hover:text-gray-900 hover:bg-gray-200/60 rounded-t">File</button>
+      <button class="px-3 py-1.5 text-gray-600 hover:text-gray-900 hover:bg-gray-200/60 rounded-t">Home</button>
+      <button class="px-3 py-1.5 text-gray-600 hover:text-gray-900 hover:bg-gray-200/60 rounded-t">Insert</button>
+      <button class="px-3 py-1.5 text-gray-600 hover:text-gray-900 hover:bg-gray-200/60 rounded-t">Design</button>
+      <button class="px-3 py-1.5 text-gray-600 hover:text-gray-900 hover:bg-gray-200/60 rounded-t">Animations</button>
+      <button class="px-3 py-1.5 text-gray-600 hover:text-gray-900 hover:bg-gray-200/60 rounded-t">Slide Show</button>
+      <!-- ACTIVE TAB -->
+      <button class="px-4 py-1.5 text-[#D32F2F] font-semibold border-b-2 border-[#D32F2F] bg-white rounded-t shadow-sm">Review & Compare</button>
+      <button class="px-3 py-1.5 text-gray-600 hover:text-gray-900 hover:bg-gray-200/60 rounded-t">View</button>
+      <button class="px-3 py-1.5 text-gray-600 hover:text-gray-900 hover:bg-gray-200/60 rounded-t">Live Poll & Q&A</button>
+    </div>
+
+    <!-- Ribbon Action Bar (100px) -->
+    <div class="h-[96px] bg-[#f8fafc] px-4 py-2 flex items-center justify-between gap-6 text-xs">
+      <div class="flex items-center gap-5">
+        <!-- Group 1: Navigation & Diff Stepper -->
+        <div class="flex items-center gap-3 pr-4 border-r border-gray-300">
+          <div class="flex flex-col items-center">
+            <div class="flex items-center gap-1">
+              <button class="w-8 h-8 rounded border border-gray-300 bg-white hover:bg-red-50 hover:text-[#D32F2F] flex items-center justify-center text-gray-700 shadow-sm transition-colors">
+                <i class="fa-solid fa-chevron-left text-xs"></i>
+              </button>
+              <div class="px-2.5 py-1 bg-white border border-gray-300 rounded text-center">
+                <span class="font-bold text-[#D32F2F] text-xs">Diff 2 of 4</span>
+                <div class="text-[10px] text-gray-500">Mars Callout Box</div>
+              </div>
+              <button class="w-8 h-8 rounded border border-gray-300 bg-white hover:bg-red-50 hover:text-[#D32F2F] flex items-center justify-center text-gray-700 shadow-sm transition-colors">
+                <i class="fa-solid fa-chevron-right text-xs"></i>
+              </button>
+            </div>
+            <span class="text-[10px] text-gray-500 mt-1 uppercase font-semibold tracking-wider">Navigate Diffs</span>
+          </div>
+
+          <div class="flex flex-col gap-1">
+            <button class="px-2.5 py-1 rounded bg-white hover:bg-gray-100 border border-gray-300 text-gray-700 flex items-center gap-1.5 text-[11px] shadow-sm">
+              <i class="fa-solid fa-arrows-to-dot text-[#D32F2F]"></i> Focus Next Change
+            </button>
+            <button class="px-2.5 py-1 rounded bg-white hover:bg-gray-100 border border-gray-300 text-gray-700 flex items-center gap-1.5 text-[11px] shadow-sm">
+              <i class="fa-regular fa-square-check text-emerald-600"></i> Mark Slide Reviewed
+            </button>
+          </div>
+        </div>
+
+        <!-- Group 2: Display Modes -->
+        <div class="flex items-center gap-4 pr-4 border-r border-gray-300">
+          <div class="flex flex-col items-center">
+            <div class="flex items-center bg-gray-200/80 p-0.5 rounded border border-gray-300">
+              <button class="px-3 py-1.5 rounded bg-white text-[#D32F2F] font-semibold text-xs shadow flex items-center gap-1.5">
+                <i class="fa-solid fa-table-columns"></i> Side-by-Side
+              </button>
+              <button class="px-3 py-1.5 rounded text-gray-600 hover:text-gray-900 text-xs flex items-center gap-1.5">
+                <i class="fa-solid fa-layer-group"></i> Overlay (Ghost)
+              </button>
+              <button class="px-3 py-1.5 rounded text-gray-600 hover:text-gray-900 text-xs flex items-center gap-1.5">
+                <i class="fa-solid fa-sliders"></i> Split Wipe
+              </button>
+            </div>
+            <span class="text-[10px] text-gray-500 mt-1 uppercase font-semibold tracking-wider">Comparison Layout</span>
+          </div>
+
+          <!-- Highlight Filters -->
+          <div class="flex flex-col gap-1 text-[11px]">
+            <label class="flex items-center gap-1.5 text-gray-700 cursor-pointer">
+              <input type="checkbox" checked class="accent-[#D32F2F] rounded">
+              <span>Highlight Text Modifications</span>
+            </label>
+            <label class="flex items-center gap-1.5 text-gray-700 cursor-pointer">
+              <input type="checkbox" checked class="accent-[#D32F2F] rounded">
+              <span>Highlight Shape & Visual Tweaks</span>
+            </label>
+            <label class="flex items-center gap-1.5 text-gray-700 cursor-pointer">
+              <input type="checkbox" checked class="accent-[#D32F2F] rounded">
+              <span>Show Deletion Callouts</span>
+            </label>
+          </div>
+        </div>
+
+        <!-- Group 3: Revision Summary Chips -->
+        <div class="flex flex-col justify-center">
+          <div class="flex items-center gap-2">
+            <span class="px-2.5 py-1 bg-emerald-50 text-emerald-700 border border-emerald-300 rounded font-medium text-[11px] flex items-center gap-1">
+              <i class="fa-solid fa-plus-circle text-emerald-600"></i> +2 Additions
+            </span>
+            <span class="px-2.5 py-1 bg-red-50 text-red-700 border border-red-300 rounded font-medium text-[11px] flex items-center gap-1">
+              <i class="fa-solid fa-pen text-[#D32F2F]"></i> 2 Text Modifies
+            </span>
+            <span class="px-2.5 py-1 bg-amber-50 text-amber-800 border border-amber-300 rounded font-medium text-[11px] flex items-center gap-1">
+              <i class="fa-solid fa-object-ungroup text-amber-600"></i> 1 Style Update
+            </span>
+          </div>
+          <span class="text-[10px] text-gray-500 mt-1 text-center font-medium">Comparing Slide 3 of 12 • 4 total modifications detected</span>
+        </div>
+      </div>
+
+      <!-- Quick Action Buttons on Right Ribbon -->
+      <div class="flex items-center gap-2">
+        <button class="px-3 py-2 bg-white hover:bg-gray-100 border border-gray-300 rounded text-gray-700 font-medium text-xs flex items-center gap-1.5 shadow-sm">
+          <i class="fa-solid fa-rotate-left text-gray-500"></i> Reject All Changes
+        </button>
+        <button class="px-4 py-2 bg-[#D32F2F] hover:bg-[#b71c1c] text-white font-semibold rounded text-xs flex items-center gap-2 shadow-sm transition-colors">
+          <i class="fa-solid fa-check-double"></i> Accept All Changes
+        </button>
+        <button class="w-8 h-8 rounded border border-gray-300 bg-white hover:bg-gray-100 flex items-center justify-center text-gray-500" title="Exit Diff Mode">
+          <i class="fa-solid fa-xmark text-sm"></i>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= 4. MAIN SPLIT COMPARISON WORKSPACE ================= -->
+  <div class="flex-1 flex overflow-hidden bg-[#0d131f] relative">
+
+    <!-- LEFT CANVAS: VERSION A (CURRENT) -->
+    <div class="flex-1 flex flex-col border-r-2 border-[#1e293b] p-3 pb-2 overflow-hidden bg-[#0b0f19]">
+      <!-- Version A Header Badge & Metadata -->
+      <div class="h-9 px-3 bg-[#131b2c] border border-[#1e2a42] rounded-t-lg flex items-center justify-between text-xs mb-1">
+        <div class="flex items-center gap-2">
+          <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 ring-2 ring-emerald-500/20"></span>
+          <span class="font-bold text-white tracking-wide text-xs">Version A (Current)</span>
+          <span class="bg-emerald-500/10 text-emerald-400 text-[10px] px-2 py-0.5 rounded font-mono border border-emerald-500/30">HEAD • Today 14:20</span>
+          <span class="text-gray-400 text-[11px]">Edited by <strong class="text-gray-200">Alex M.</strong></span>
+        </div>
+        <div class="flex items-center gap-3">
+          <span class="text-gray-400 text-[11px] font-mono"><i class="fa-regular fa-clock mr-1"></i>Saved 10 min ago</span>
+          <span class="bg-red-500/10 text-red-300 border border-red-500/30 text-[10px] px-2 py-0.5 rounded font-semibold flex items-center gap-1">
+            <span class="w-1.5 h-1.5 rounded-full bg-[#D32F2F]"></span> 4 New Diffs
+          </span>
+        </div>
+      </div>
+
+      <!-- Slide A Frame (16:9 Presentation Canvas - Current Version) -->
+      <div class="flex-1 rounded-b-lg bg-[#05070e] border border-[#1e2a42] p-4 flex flex-col justify-between relative overflow-hidden shadow-2xl">
+        <!-- Subtle Starfield / Grid Texture -->
+        <div class="absolute inset-0 opacity-15 pointer-events-none" style="background-image: radial-gradient(#60a5fa 1px, transparent 1px); background-size: 28px 28px;"></div>
+        
+        <!-- Slide Watermark / Classification -->
+        <div class="flex items-center justify-between text-[11px] text-gray-500 font-mono relative z-10 border-b border-gray-800/80 pb-2">
+          <div>
+            <span class="text-red-400 font-semibold tracking-wider uppercase">● TERRESTRIAL SYSTEM</span>
+            <span class="text-gray-500 ml-2">Astronomical Telemetry v4.2</span>
+          </div>
+          <div class="flex items-center gap-3">
+            <span class="text-gray-400">ISPC ASTRONOMY WORKING GROUP</span>
+            <span class="bg-gray-800 text-gray-300 px-1.5 py-0.5 rounded text-[10px]">Doc: SS-2026-TERR</span>
+          </div>
+        </div>
+
+        <!-- Slide Title & Diff 1: Subtitle Text Update -->
+        <div class="relative z-10 my-3">
+          <div class="flex items-center justify-between">
+            <h1 class="text-2xl font-bold text-white tracking-tight flex items-center gap-2">
+              The Solar System — The Inner Planets
+            </h1>
+            <span class="text-xs text-gray-400 font-mono">Slide 03 / 12</span>
+          </div>
+          
+          <!-- DIFF HIGHLIGHT #1 (Updated summary paragraph text) -->
+          <div class="mt-2 p-2 rounded diff-highlight relative group">
+            <div class="absolute -top-3 left-2 bg-[#D32F2F] text-white text-[9px] font-bold px-1.5 py-0.2 rounded uppercase tracking-wider flex items-center gap-1 shadow">
+              <i class="fa-solid fa-pen text-[8px]"></i> Diff #1 • Modified Text (Wording Clarified)
+            </div>
+            <p class="text-xs text-gray-900 leading-relaxed font-medium">
+              The four inner terrestrial planets are dense, rocky worlds formed within the circumstellar frost line, featuring distinct solid silicate crusts, dynamic magnetic fields, and metallic nickel-iron cores.
+            </p>
+          </div>
+        </div>
+
+        <!-- 4 Terrestrial Planet Cards -->
+        <div class="relative z-10 grid grid-cols-4 gap-3 my-auto">
+
+          <!-- 01. MERCURY -->
+          <div class="bg-[#0f172a]/90 border border-gray-700/60 rounded-lg p-2.5 flex flex-col justify-between h-[210px] relative">
+            <div>
+              <div class="flex items-center justify-between border-b border-gray-700/50 pb-1.5 mb-2">
+                <span class="text-xs font-bold text-gray-200">01. MERCURY</span>
+                <span class="text-[10px] text-gray-400 font-mono">0.39 AU</span>
+              </div>
+              <!-- Planet Visual -->
+              <div class="w-14 h-14 rounded-full mx-auto my-1 bg-gradient-to-tr from-gray-600 via-gray-400 to-gray-200 shadow-inner flex items-center justify-center">
+                <div class="w-12 h-12 rounded-full border border-gray-400/30"></div>
+              </div>
+              <div class="space-y-1 text-[10px] font-mono mt-2">
+                <div class="flex justify-between text-gray-400"><span>Radius:</span> <span class="text-gray-200">2,440 km</span></div>
+                <div class="flex justify-between text-gray-400"><span>Orbital Period:</span> <span class="text-gray-200">88 Earth d</span></div>
+                <div class="flex justify-between text-gray-400"><span>Surface Temp:</span> <span class="text-amber-400">167 °C avg</span></div>
+              </div>
+            </div>
+            <div class="text-[9px] text-gray-400 bg-gray-800/60 px-1.5 py-0.5 rounded text-center">Cratered iron-rich core</div>
+          </div>
+
+          <!-- 02. VENUS (DIFF HIGHLIGHT #2: Atmosphere Spec updated from 90 to 92 bar) -->
+          <div class="bg-[#0f172a]/90 border border-gray-700/60 rounded-lg p-2.5 flex flex-col justify-between h-[210px] relative">
+            <div>
+              <div class="flex items-center justify-between border-b border-gray-700/50 pb-1.5 mb-2">
+                <span class="text-xs font-bold text-amber-300">02. VENUS</span>
+                <span class="text-[10px] text-amber-400 font-mono">0.72 AU</span>
+              </div>
+              <!-- Planet Visual -->
+              <div class="w-14 h-14 rounded-full mx-auto my-1 bg-gradient-to-tr from-amber-700 via-yellow-500 to-amber-200 shadow-inner"></div>
+              
+              <div class="space-y-1 text-[10px] font-mono mt-2">
+                <!-- DIFF #2 HIGHLIGHTED SPEC -->
+                <div class="diff-highlight p-1 rounded relative">
+                  <div class="absolute -top-2.5 right-1 bg-[#D32F2F] text-white text-[8px] font-bold px-1 rounded uppercase">
+                    Diff #2
+                  </div>
+                  <div class="flex justify-between text-gray-900 font-bold">
+                    <span>Atmosphere:</span>
+                    <span class="text-[#D32F2F]">92 bar CO₂</span>
+                  </div>
+                </div>
+                <div class="flex justify-between text-gray-400 pt-0.5"><span>Temp (avg):</span> <span class="text-amber-300">464 °C</span></div>
+                <div class="flex justify-between text-gray-400"><span>Moons:</span> <span class="text-gray-200">0</span></div>
+              </div>
+            </div>
+            <div class="text-[9px] text-amber-300/80 bg-amber-950/40 px-1.5 py-0.5 rounded text-center border border-amber-800/30">Runaway Greenhouse</div>
+          </div>
+
+          <!-- 03. EARTH -->
+          <div class="bg-[#0f172a]/90 border border-blue-900/50 rounded-lg p-2.5 flex flex-col justify-between h-[210px] relative">
+            <div>
+              <div class="flex items-center justify-between border-b border-blue-800/50 pb-1.5 mb-2">
+                <span class="text-xs font-bold text-blue-300">03. EARTH</span>
+                <span class="text-[10px] text-blue-400 font-mono">1.00 AU</span>
+              </div>
+              <!-- Planet Visual -->
+              <div class="w-14 h-14 rounded-full mx-auto my-1 bg-gradient-to-tr from-blue-700 via-teal-500 to-emerald-200 shadow-inner"></div>
+              <div class="space-y-1 text-[10px] font-mono mt-2">
+                <div class="flex justify-between text-gray-400"><span>Radius:</span> <span class="text-gray-200">6,371 km</span></div>
+                <div class="flex justify-between text-gray-400"><span>Biosphere:</span> <span class="text-emerald-400 font-semibold">Active</span></div>
+                <div class="flex justify-between text-gray-400"><span>Moons:</span> <span class="text-gray-200">1 (Luna)</span></div>
+              </div>
+            </div>
+            <div class="text-[9px] text-blue-300 bg-blue-950/60 px-1.5 py-0.5 rounded text-center border border-blue-800/40">Liquid H₂O Oceans</div>
+          </div>
+
+          <!-- 04. MARS (DIFF HIGHLIGHT #3: Solid red border + updated pressure spec to 610 Pa) -->
+          <div class="rounded-lg p-2.5 flex flex-col justify-between h-[210px] relative diff-highlight-solid">
+            <!-- Diff badge on card corner -->
+            <div class="absolute -top-3 left-2 bg-[#D32F2F] text-white text-[9px] font-bold px-2 py-0.5 rounded uppercase tracking-wider shadow-md flex items-center gap-1">
+              <i class="fa-solid fa-highlighter text-[8px]"></i> Diff #3 • Card Highlight & Pressure Update
+            </div>
+            
+            <div>
+              <div class="flex items-center justify-between border-b border-red-300 pb-1.5 mb-2 mt-1">
+                <span class="text-xs font-bold text-red-900">04. MARS</span>
+                <span class="text-[10px] text-red-800 font-mono font-bold">1.52 AU</span>
+              </div>
+              <!-- Planet Visual -->
+              <div class="w-14 h-14 rounded-full mx-auto my-1 bg-gradient-to-tr from-red-800 via-orange-600 to-amber-300 shadow-md"></div>
+              
+              <div class="space-y-1 text-[10px] font-mono mt-2">
+                <!-- Modified field highlighted -->
+                <div class="bg-red-100/90 border border-red-300 p-1 rounded flex justify-between font-bold text-gray-950">
+                  <span>Pressure:</span>
+                  <span class="text-[#D32F2F] font-bold">610 Pa (0.6% Earth)</span>
+                </div>
+                <div class="flex justify-between text-gray-800 font-medium"><span>Surface:</span> <span class="text-gray-900">Iron Oxide</span></div>
+                <div class="flex justify-between text-gray-800 font-medium"><span>Moons:</span> <span class="text-gray-900">2 (Phobos, Deimos)</span></div>
+              </div>
+            </div>
+            <div class="text-[9px] text-red-950 bg-red-200/90 font-bold px-1.5 py-0.5 rounded text-center border border-red-300">
+              Target for Exploration 2028
+            </div>
+          </div>
+        </div>
+
+        <!-- Slide Footer Bar & Diff 4: Added Callout Note -->
+        <div class="relative z-10 border-t border-gray-800/80 pt-2 flex items-center justify-between">
+          <div class="text-[10px] text-gray-500 font-mono">
+            ISPC POWER POINT • Space Exploration Module • Confidential
+          </div>
+
+          <!-- DIFF HIGHLIGHT #4 (New footnote badge added) -->
+          <div class="diff-highlight px-2 py-0.5 rounded flex items-center gap-1.5 relative">
+            <span class="w-1.5 h-1.5 rounded-full bg-[#D32F2F]"></span>
+            <span class="text-[10px] font-bold text-[#D32F2F] uppercase">Diff #4 Added:</span>
+            <span class="text-[10px] text-gray-900 font-medium">Telemetry re-verified with JPL Ephemeris DE440</span>
+          </div>
+
+          <div class="text-[10px] text-gray-400 font-mono">
+            Revision: <span class="text-emerald-400 font-bold">Rev 4 (Today)</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Version A Action Card Beneath Canvas -->
+      <div class="h-10 bg-[#131b2c] border border-t-0 border-[#1e2a42] rounded-b-lg px-3 flex items-center justify-between text-xs mt-1">
+        <div class="flex items-center gap-2 text-gray-300 text-[11px]">
+          <span class="font-semibold text-emerald-400">Current Worktree:</span>
+          <span>Contains 4 unmerged enhancements proposed by Alex M.</span>
+        </div>
+        <div class="flex items-center gap-2">
+          <button class="px-2.5 py-1 bg-white/10 hover:bg-white/20 text-gray-200 rounded text-[11px] font-medium transition-colors">
+            <i class="fa-solid fa-code text-[10px] mr-1"></i> View Diff Script
+          </button>
+          <button class="px-3 py-1 bg-emerald-600 hover:bg-emerald-700 text-white rounded text-[11px] font-semibold transition-colors flex items-center gap-1 shadow">
+            <i class="fa-solid fa-check text-[10px]"></i> Keep Version A
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- RIGHT CANVAS: VERSION B (YESTERDAY) -->
+    <div class="flex-1 flex flex-col p-3 pb-2 overflow-hidden bg-[#0b0f19]">
+      <!-- Version B Header Badge & Metadata -->
+      <div class="h-9 px-3 bg-[#131b2c] border border-[#1e2a42] rounded-t-lg flex items-center justify-between text-xs mb-1">
+        <div class="flex items-center gap-2">
+          <span class="w-2.5 h-2.5 rounded-full bg-blue-400 ring-2 ring-blue-500/20"></span>
+          <span class="font-bold text-white tracking-wide text-xs">Version B (Yesterday)</span>
+          <span class="bg-blue-500/10 text-blue-400 text-[10px] px-2 py-0.5 rounded font-mono border border-blue-500/30">TAG • Yesterday 09:15</span>
+          <span class="text-gray-400 text-[11px]">Committed by <strong class="text-gray-200">Alex M.</strong></span>
+        </div>
+        <div class="flex items-center gap-3">
+          <span class="text-gray-400 text-[11px] font-mono"><i class="fa-solid fa-box-archive mr-1"></i>Base Revision</span>
+          <span class="bg-gray-800 text-gray-300 text-[10px] px-2 py-0.5 rounded font-medium">Original Baseline</span>
+        </div>
+      </div>
+
+      <!-- Slide B Frame (16:9 Presentation Canvas - Yesterday Version) -->
+      <div class="flex-1 rounded-b-lg bg-[#05070e] border border-[#1e2a42] p-4 flex flex-col justify-between relative overflow-hidden shadow-2xl opacity-90">
+        <!-- Starfield Texture -->
+        <div class="absolute inset-0 opacity-15 pointer-events-none" style="background-image: radial-gradient(#60a5fa 1px, transparent 1px); background-size: 28px 28px;"></div>
+        
+        <!-- Slide Watermark / Classification -->
+        <div class="flex items-center justify-between text-[11px] text-gray-500 font-mono relative z-10 border-b border-gray-800/80 pb-2">
+          <div>
+            <span class="text-gray-400 font-semibold tracking-wider uppercase">● TERRESTRIAL SYSTEM</span>
+            <span class="text-gray-500 ml-2">Astronomical Telemetry v4.2</span>
+          </div>
+          <div class="flex items-center gap-3">
+            <span class="text-gray-400">ISPC ASTRONOMY WORKING GROUP</span>
+            <span class="bg-gray-800 text-gray-300 px-1.5 py-0.5 rounded text-[10px]">Doc: SS-2026-TERR</span>
+          </div>
+        </div>
+
+        <!-- Slide Title & Original Subtitle -->
+        <div class="relative z-10 my-3">
+          <div class="flex items-center justify-between">
+            <h1 class="text-2xl font-bold text-white tracking-tight flex items-center gap-2">
+              The Solar System — The Inner Planets
+            </h1>
+            <span class="text-xs text-gray-400 font-mono">Slide 03 / 12</span>
+          </div>
+          
+          <!-- ORIGINAL SUBTITLE (Older phrasing without the silicate/frost line update) -->
+          <div class="mt-2 p-2 rounded bg-gray-900/60 border border-gray-800 relative">
+            <div class="absolute -top-3 left-2 bg-gray-700 text-gray-300 text-[9px] font-bold px-1.5 py-0.2 rounded uppercase tracking-wider">
+              Original Text (Yesterday)
+            </div>
+            <p class="text-xs text-gray-400 leading-relaxed">
+              The four inner terrestrial planets are small, rocky worlds located close to the Sun, featuring solid mineral surfaces and varying atmospheres.
+            </p>
+          </div>
+        </div>
+
+        <!-- 4 Terrestrial Planet Cards (Original Yesterday Layout) -->
+        <div class="relative z-10 grid grid-cols-4 gap-3 my-auto">
+
+          <!-- 01. MERCURY -->
+          <div class="bg-[#0f172a]/90 border border-gray-700/60 rounded-lg p-2.5 flex flex-col justify-between h-[210px] relative">
+            <div>
+              <div class="flex items-center justify-between border-b border-gray-700/50 pb-1.5 mb-2">
+                <span class="text-xs font-bold text-gray-200">01. MERCURY</span>
+                <span class="text-[10px] text-gray-400 font-mono">0.39 AU</span>
+              </div>
+              <!-- Planet Visual -->
+              <div class="w-14 h-14 rounded-full mx-auto my-1 bg-gradient-to-tr from-gray-600 via-gray-400 to-gray-200 shadow-inner flex items-center justify-center">
+                <div class="w-12 h-12 rounded-full border border-gray-400/30"></div>
+              </div>
+              <div class="space-y-1 text-[10px] font-mono mt-2">
+                <div class="flex justify-between text-gray-400"><span>Radius:</span> <span class="text-gray-200">2,440 km</span></div>
+                <div class="flex justify-between text-gray-400"><span>Orbital Period:</span> <span class="text-gray-200">88 Earth d</span></div>
+                <div class="flex justify-between text-gray-400"><span>Surface Temp:</span> <span class="text-amber-400">167 °C avg</span></div>
+              </div>
+            </div>
+            <div class="text-[9px] text-gray-400 bg-gray-800/60 px-1.5 py-0.5 rounded text-center">Cratered iron-rich core</div>
+          </div>
+
+          <!-- 02. VENUS (Older value: "90 bar CO2") -->
+          <div class="bg-[#0f172a]/90 border border-gray-700/60 rounded-lg p-2.5 flex flex-col justify-between h-[210px] relative">
+            <div>
+              <div class="flex items-center justify-between border-b border-gray-700/50 pb-1.5 mb-2">
+                <span class="text-xs font-bold text-amber-300">02. VENUS</span>
+                <span class="text-[10px] text-amber-400 font-mono">0.72 AU</span>
+              </div>
+              <!-- Planet Visual -->
+              <div class="w-14 h-14 rounded-full mx-auto my-1 bg-gradient-to-tr from-amber-700 via-yellow-500 to-amber-200 shadow-inner"></div>
+              
+              <div class="space-y-1 text-[10px] font-mono mt-2">
+                <div class="flex justify-between text-gray-300 p-1 bg-gray-800/40 rounded">
+                  <span>Atmosphere:</span>
+                  <span class="text-gray-300 line-through">90 bar CO₂</span>
+                </div>
+                <div class="flex justify-between text-gray-400 pt-0.5"><span>Temp (avg):</span> <span class="text-amber-300">464 °C</span></div>
+                <div class="flex justify-between text-gray-400"><span>Moons:</span> <span class="text-gray-200">0</span></div>
+              </div>
+            </div>
+            <div class="text-[9px] text-amber-300/80 bg-amber-950/40 px-1.5 py-0.5 rounded text-center border border-amber-800/30">Runaway Greenhouse</div>
+          </div>
+
+          <!-- 03. EARTH -->
+          <div class="bg-[#0f172a]/90 border border-blue-900/50 rounded-lg p-2.5 flex flex-col justify-between h-[210px] relative">
+            <div>
+              <div class="flex items-center justify-between border-b border-blue-800/50 pb-1.5 mb-2">
+                <span class="text-xs font-bold text-blue-300">03. EARTH</span>
+                <span class="text-[10px] text-blue-400 font-mono">1.00 AU</span>
+              </div>
+              <!-- Planet Visual -->
+              <div class="w-14 h-14 rounded-full mx-auto my-1 bg-gradient-to-tr from-blue-700 via-teal-500 to-emerald-200 shadow-inner"></div>
+              <div class="space-y-1 text-[10px] font-mono mt-2">
+                <div class="flex justify-between text-gray-400"><span>Radius:</span> <span class="text-gray-200">6,371 km</span></div>
+                <div class="flex justify-between text-gray-400"><span>Biosphere:</span> <span class="text-emerald-400 font-semibold">Active</span></div>
+                <div class="flex justify-between text-gray-400"><span>Moons:</span> <span class="text-gray-200">1 (Luna)</span></div>
+              </div>
+            </div>
+            <div class="text-[9px] text-blue-300 bg-blue-950/60 px-1.5 py-0.5 rounded text-center border border-blue-800/40">Liquid H₂O Oceans</div>
+          </div>
+
+          <!-- 04. MARS (Original plain gray card without red highlight and older 600 Pa spec) -->
+          <div class="bg-[#0f172a]/90 border border-gray-700/60 rounded-lg p-2.5 flex flex-col justify-between h-[210px] relative opacity-90">
+            <div>
+              <div class="flex items-center justify-between border-b border-gray-700/50 pb-1.5 mb-2">
+                <span class="text-xs font-bold text-gray-300">04. MARS</span>
+                <span class="text-[10px] text-gray-400 font-mono">1.52 AU</span>
+              </div>
+              <!-- Planet Visual -->
+              <div class="w-14 h-14 rounded-full mx-auto my-1 bg-gradient-to-tr from-red-800 via-orange-600 to-amber-300 shadow-md"></div>
+              
+              <div class="space-y-1 text-[10px] font-mono mt-2">
+                <div class="flex justify-between text-gray-400 p-1 bg-gray-800/40 rounded">
+                  <span>Pressure:</span>
+                  <span class="text-gray-300 line-through">600 Pa (0.5% Earth)</span>
+                </div>
+                <div class="flex justify-between text-gray-400"><span>Surface:</span> <span class="text-gray-200">Iron Oxide</span></div>
+                <div class="flex justify-between text-gray-400"><span>Moons:</span> <span class="text-gray-200">2 (Phobos, Deimos)</span></div>
+              </div>
+            </div>
+            <div class="text-[9px] text-gray-400 bg-gray-800/60 px-1.5 py-0.5 rounded text-center">
+              Original baseline card
+            </div>
+          </div>
+        </div>
+
+        <!-- Slide B Footer (Without the added footnote) -->
+        <div class="relative z-10 border-t border-gray-800/80 pt-2 flex items-center justify-between">
+          <div class="text-[10px] text-gray-500 font-mono">
+            ISPC POWER POINT • Space Exploration Module • Confidential
+          </div>
+          <div class="text-[10px] text-gray-500 italic">
+            [No ephemeris verification note in this revision]
+          </div>
+          <div class="text-[10px] text-gray-400 font-mono">
+            Revision: <span class="text-blue-400 font-bold">Rev 3 (Yesterday)</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Version B Action Card Beneath Canvas -->
+      <div class="h-10 bg-[#131b2c] border border-t-0 border-[#1e2a42] rounded-b-lg px-3 flex items-center justify-between text-xs mt-1">
+        <div class="flex items-center gap-2 text-gray-300 text-[11px]">
+          <span class="font-semibold text-blue-400">Historical Snapshot:</span>
+          <span>Captured on Oct 23, 2026 at 09:15 UTC</span>
+        </div>
+        <div class="flex items-center gap-2">
+          <button class="px-2.5 py-1 bg-white/10 hover:bg-white/20 text-gray-200 rounded text-[11px] font-medium transition-colors">
+            <i class="fa-solid fa-clock-rotate-left text-[10px] mr-1"></i> View Commit Logs
+          </button>
+          <button class="px-3 py-1 bg-gray-700 hover:bg-gray-600 text-white rounded text-[11px] font-medium transition-colors flex items-center gap-1 shadow">
+            <i class="fa-solid fa-arrow-rotate-left text-[10px]"></i> Revert to Version B
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Center Floating Diff Legend Pill -->
+    <div class="absolute top-5 left-1/2 -translate-x-1/2 bg-[#1e293b]/95 backdrop-blur-md border border-[#334155] text-white px-4 py-1.5 rounded-full shadow-2xl flex items-center gap-4 text-xs z-30">
+      <div class="flex items-center gap-1.5">
+        <span class="w-3 h-3 rounded bg-[#FDECEA] border border-[#D32F2F]"></span>
+        <span class="text-gray-200 font-medium text-[11px]">Red Tint Box (#FDECEA): Text & Spec Modifications</span>
+      </div>
+      <span class="text-gray-500">|</span>
+      <div class="flex items-center gap-1.5">
+        <span class="w-3 h-3 rounded border-2 border-[#D32F2F]"></span>
+        <span class="text-gray-200 font-medium text-[11px]">Red Outline (#D32F2F): Object & Card Emphasis</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= 5. INTERACTIVE DIFF REVIEW FOOTER BAR ================= -->
+  <div class="h-14 bg-[#ffffff] border-t border-[#cbd5e1] px-6 flex items-center justify-between shadow-lg flex-shrink-0 z-40">
+    <!-- Left: Diff Navigation & Selection Tracker -->
+    <div class="flex items-center gap-4 text-xs">
+      <div class="flex items-center gap-2">
+        <span class="font-bold text-gray-800 text-sm flex items-center gap-1.5">
+          <i class="fa-solid fa-code-compare text-[#D32F2F]"></i> Reviewing Slide 3 of 12
+        </span>
+        <span class="text-gray-400">|</span>
+        <span class="text-gray-600 font-medium">4 Total Changes Highlighted:</span>
+      </div>
+
+      <div class="flex items-center gap-1.5">
+        <span class="px-2 py-0.5 rounded bg-red-100 text-[#D32F2F] font-bold text-[11px] border border-red-200">
+          Diff 1: Description
+        </span>
+        <span class="px-2 py-0.5 rounded bg-red-100 text-[#D32F2F] font-bold text-[11px] border border-red-200">
+          Diff 2: Venus 92 bar
+        </span>
+        <span class="px-2 py-0.5 rounded bg-red-600 text-white font-bold text-[11px] shadow-sm">
+          Diff 3: Mars 610 Pa
+        </span>
+        <span class="px-2 py-0.5 rounded bg-red-100 text-[#D32F2F] font-bold text-[11px] border border-red-200">
+          Diff 4: Ephemeris Note
+        </span>
+      </div>
+    </div>
+
+    <!-- Center: Quick Slide Paging Controls -->
+    <div class="flex items-center gap-2">
+      <button class="px-3 py-1.5 bg-gray-100 hover:bg-gray-200 border border-gray-300 rounded text-gray-700 text-xs font-medium flex items-center gap-1.5 shadow-sm">
+        <i class="fa-solid fa-arrow-left text-[11px]"></i> Previous Slide
+      </button>
+      <span class="text-xs font-semibold text-gray-700 px-2 font-mono">Slide 03 / 12</span>
+      <button class="px-3 py-1.5 bg-gray-100 hover:bg-gray-200 border border-gray-300 rounded text-gray-700 text-xs font-medium flex items-center gap-1.5 shadow-sm">
+        Next Slide <i class="fa-solid fa-arrow-right text-[11px]"></i>
+      </button>
+    </div>
+
+    <!-- Right: Primary Action Buttons (Accept Changes in solid #D32F2F) -->
+    <div class="flex items-center gap-3">
+      <button class="px-4 py-2 bg-white hover:bg-gray-50 border border-gray-300 text-gray-700 font-medium text-xs rounded shadow-sm transition-colors flex items-center gap-1.5">
+        <i class="fa-regular fa-circle-xmark text-gray-500"></i> Discard Revisions
+      </button>
+      <button class="px-4 py-2 bg-gray-100 hover:bg-gray-200 border border-gray-300 text-gray-800 font-medium text-xs rounded shadow-sm transition-colors flex items-center gap-1.5">
+        <i class="fa-regular fa-copy text-gray-600"></i> Merge as New Slide
+      </button>
+      <!-- PRIMARY REQUESTED ACTION BUTTON: "Accept Changes" in #D32F2F -->
+      <button class="px-6 py-2 bg-[#D32F2F] hover:bg-[#b71c1c] active:bg-[#991b1b] text-white font-bold text-xs rounded shadow-md transition-all flex items-center gap-2 ring-2 ring-[#D32F2F]/20">
+        <i class="fa-solid fa-check text-sm"></i>
+        <span>Accept Changes</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- ================= 6. SYSTEM STATUS BAR ================= -->
+  <div class="h-6 bg-[#f1f5f9] border-t border-[#cbd5e1] px-4 flex items-center justify-between text-[11px] text-gray-600 flex-shrink-0">
+    <div class="flex items-center gap-4">
+      <span class="font-medium">Slide 3 of 12</span>
+      <span class="text-gray-400">|</span>
+      <span>Office Theme</span>
+      <span class="text-gray-400">|</span>
+      <span class="text-emerald-700 font-medium flex items-center gap-1">
+        <i class="fa-solid fa-circle-check text-[10px]"></i> Version Engine Synchronized
+      </span>
+      <span class="text-gray-400">|</span>
+      <span class="bg-[#FDECEA] text-[#D32F2F] px-1.5 py-0.2 rounded font-bold border border-[#D32F2F]/30">
+        Diff Comparison Mode Active
+      </span>
+    </div>
+    <div class="flex items-center gap-4">
+      <!-- View mode icons -->
+      <div class="flex items-center gap-1 text-gray-500">
+        <button class="p-1 hover:text-gray-900 rounded" title="Normal View"><i class="fa-solid fa-bars-progress text-[10px]"></i></button>
+        <button class="p-1 hover:text-gray-900 rounded" title="Slide Sorter"><i class="fa-solid fa-table-cells text-[10px]"></i></button>
+        <button class="p-1 hover:text-gray-900 rounded" title="Reading View"><i class="fa-solid fa-book-open text-[10px]"></i></button>
+        <button class="p-1 text-[#D32F2F] bg-red-100 rounded px-1.5 font-bold" title="Side-by-Side Diff Active"><i class="fa-solid fa-table-columns text-[10px]"></i></button>
+      </div>
+      <span class="text-gray-400">|</span>
+      <!-- Zoom controls -->
+      <div class="flex items-center gap-2">
+        <button class="text-gray-500 hover:text-gray-900"><i class="fa-solid fa-minus text-[9px]"></i></button>
+        <div class="w-20 h-1.5 bg-gray-300 rounded-full relative overflow-hidden">
+          <div class="w-[66%] h-full bg-[#D32F2F] rounded-full"></div>
+        </div>
+        <button class="text-gray-500 hover:text-gray-900"><i class="fa-solid fa-plus text-[9px]"></i></button>
+        <span class="font-mono text-gray-700 font-semibold w-7 text-right">66%</span>
+        <button class="p-1 hover:text-gray-900 text-gray-500" title="Fit to Window"><i class="fa-regular fa-square text-[10px]"></i></button>
+      </div>
+    </div>
+  </div>
+
+</body>
+</html>

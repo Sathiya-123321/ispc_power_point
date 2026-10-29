@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>ISPC POWER POINT - Slide Show</title>
+<!-- Tailwind CSS CDN -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script data-purpose="tailwind-config">
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            appRed: '#D32F2F',
+            appRedActive: '#B71C1C',
+            appRedTint: '#FDECEA',
+            appBorder: '#C4CAD3',
+            appCanvas: '#E9ECF0',
+            appRibbon: '#F3F4F6',
+            appText: '#111111',
+          },
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+          }
+        }
+      }
+    };
+  </script>
+<style data-purpose="typography">
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+    body {
+      font-family: 'Inter', sans-serif;
+      color: #111111;
+      overflow: hidden;
+      user-select: none;
+    }
+  </style>
+<style data-purpose="custom-elements">
+    /* Subtle custom scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #F3F4F6;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #C4CAD3;
+      border-radius: 3px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #9CA3AF;
+    }
+
+    /* Dashed placeholder frames matching standard slide editors */
+    .slide-placeholder-frame {
+      border: 1px dashed #A0AEC0;
+    }
+    .slide-placeholder-frame:hover {
+      border-color: #4B5563;
+    }
+  </style>
+</head>
+<body class="bg-black flex justify-center items-center h-screen w-screen p-0 m-0">
+<!-- BEGIN: ApplicationWindowContainer -->
+<!-- 1920x1080 Fixed Desktop Application Viewport -->
+<div class="w-[1920px] h-[1080px] bg-white flex flex-col overflow-hidden relative shadow-2xl">
+<!-- BEGIN: EnvironmentBar -->
+<!-- Top Environment & Build Information Bar -->
+<div class="h-[28px] bg-[#1E1E1E] text-[#B0B0B0] text-[12px] px-4 flex items-center justify-between shrink-0 select-none border-b border-[#333333]">
+<div class="flex items-center space-x-2">
+<span class="font-semibold text-white">10 Slide Show</span>
+<span>|</span>
+<span>ISPC POWER POINT Desktop Environment (1920×1080)</span>
+</div>
+<div class="flex items-center space-x-3 text-[11px]">
+<span>Build 2026.1 Windows Edition</span>
+<div class="flex items-center space-x-1.5 text-emerald-400 font-medium">
+<span class="inline-block w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+<span>Ready</span>
+</div>
+</div>
+</div>
+<!-- END: EnvironmentBar -->
+<!-- BEGIN: TitleBar -->
+<!-- Window Header & Quick Access Controls (Fixed 40px) -->
+<header class="h-[40px] bg-white border-b border-appBorder flex items-center justify-between px-3 shrink-0 relative">
+<!-- Left side: App Logo and Quick Access -->
+<div class="flex items-center space-x-2">
+<div class="w-6 h-6 rounded-full bg-appRed text-white flex items-center justify-center font-bold text-xs shadow-sm">
+          P
+        </div>
+<div class="flex items-center space-x-1 pl-1 text-gray-700">
+<!-- Save icon -->
+<button class="p-1 hover:bg-gray-100 rounded" title="Save (Ctrl+S)">
+<svg class="w-4 h-4 text-[#444444]" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+<path d="M8 7H5a2 2 0 00-2 2v9a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-3m-1 4l-3 3m0 0l-3-3m3 3V4" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+</svg>
+</button>
+<!-- Undo icon -->
+<button class="p-1 hover:bg-gray-100 rounded" title="Undo (Ctrl+Z)">
+<svg class="w-4 h-4 text-[#444444]" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+<path d="M3 10h10a5 5 0 015 5v2M3 10l6-6M3 10l6 6" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+</svg>
+</button>
+<!-- Redo icon -->
+<button class="p-1 hover:bg-gray-100 rounded text-gray-400 cursor-not-allowed" title="Redo (Ctrl+Y)">
+<svg class="w-4 h-4" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+<path d="M21 10H11a5 5 0 00-5 5v2m15-7l-6-6m6 6l-6 6" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+</svg>
+</button>
+</div>
+</div>
+<!-- Center text: Title -->
+<div class="absolute left-1/2 transform -translate-x-1/2 flex items-center pointer-events-none">
+<span class="text-[14px] font-semibold text-appText tracking-tight">Presentation1 - ISPC POWER POINT</span>
+</div>
+<!-- Right controls: Synced pill, Search bar, Profile, Window controls -->
+<div class="flex items-center space-x-3">
+<!-- Synced Status Pill -->
+<div class="flex items-center space-x-1.5 bg-[#F0F2F5] px-2.5 py-0.5 rounded-full border border-gray-200">
+<span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+<span class="text-[11px] text-gray-700 font-medium">Synced</span>
+</div>
+<!-- Search Bar -->
+<div class="relative w-[220px]">
+<span class="absolute inset-y-0 left-0 pl-2.5 flex items-center pointer-events-none text-gray-400">
+<svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+<path d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+</svg>
+</span>
+<input class="w-full text-[12px] bg-[#F8F9FA] pl-8 pr-2 py-1 rounded border border-gray-300 focus:outline-none focus:border-appRed focus:bg-white text-gray-800 placeholder-gray-400" placeholder="Search for a command (Ctrl+K)" readonly="" type="text"/>
+</div>
+<!-- User Profile Pill -->
+<div class="flex items-center space-x-1.5 pl-1 cursor-pointer">
+<div class="w-6 h-6 rounded-full bg-orange-600 text-white flex items-center justify-center text-[10px] font-bold">
+            AM
+          </div>
+<span class="text-[12px] font-medium text-gray-700">Alex M.</span>
+<svg class="w-3 h-3 text-gray-500" fill="currentColor" viewbox="0 0 20 20">
+<path clip-rule="evenodd" d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z" fill-rule="evenodd"></path>
+</svg>
+</div>
+<!-- Native Window Controls -->
+<div class="flex items-center pl-2">
+<button class="w-8 h-8 flex items-center justify-center hover:bg-gray-100 text-gray-600 text-sm">─</button>
+<button class="w-8 h-8 flex items-center justify-center hover:bg-gray-100 text-gray-600 text-sm">□</button>
+<button class="w-8 h-8 flex items-center justify-center hover:bg-red-600 hover:text-white text-gray-600 text-sm">✕</button>
+</div>
+</div>
+</header>
+<!-- END: TitleBar -->
+<!-- BEGIN: RibbonTabsRow -->
+<!-- Ribbon Tab Headers Row (Fixed 32px) -->
+<nav class="h-[32px] bg-white border-b border-appBorder px-3 flex items-center space-x-1 shrink-0 text-[13px] select-none">
+<button class="px-3 py-1 font-medium text-appText hover:bg-gray-100 rounded-t">File</button>
+<button class="px-3 py-1 font-medium text-appText hover:bg-gray-100 rounded-t">Home</button>
+<button class="px-3 py-1 font-medium text-appText hover:bg-gray-100 rounded-t">Insert</button>
+<button class="px-3 py-1 font-medium text-appText hover:bg-gray-100 rounded-t">Design</button>
+<button class="px-3 py-1 font-medium text-appText hover:bg-gray-100 rounded-t">Animations</button>
+<!-- Active Tab: Slide Show -->
+<div class="relative px-3 py-1 font-semibold text-appRed flex items-center">
+<span>Slide Show</span>
+<div class="absolute bottom-[-5px] left-0 right-0 h-[2.5px] bg-appRed rounded-full"></div>
+</div>
+<button class="px-3 py-1 font-medium text-appText hover:bg-gray-100 rounded-t">Review</button>
+<button class="px-3 py-1 font-medium text-appText hover:bg-gray-100 rounded-t">View</button>
+</nav>
+<!-- END: RibbonTabsRow -->
+<!-- BEGIN: RibbonCommandBar -->
+<!-- Command Toolbar Area (110px height, grouped boxes) -->
+<section class="h-[110px] bg-appRibbon border-b border-appBorder px-4 py-2 flex items-center space-x-3 shrink-0 select-none overflow-x-auto">
+<!-- Group 1: Start Slide Show -->
+<div class="h-full bg-white border border-appBorder rounded-[6px] px-3.5 py-1.5 flex flex-col justify-between items-center shadow-xs">
+<div class="flex items-center space-x-3.5 flex-1 pt-0.5">
+<!-- Button: From Beginning -->
+<button class="flex flex-col items-center group px-1 py-0.5 rounded hover:bg-gray-50 focus:outline-none">
+<div class="w-8 h-8 rounded border border-gray-400 bg-gray-50 flex items-center justify-center text-gray-700 shadow-inner group-hover:border-appRed">
+<svg class="w-5 h-5 text-appRed" fill="currentColor" viewbox="0 0 24 24">
+<path d="M4 3h16a1 1 0 011 1v12a1 1 0 01-1 1H4a1 1 0 01-1-1V4a1 1 0 011-1zm6 3.5v7l6-3.5-6-3.5zM2 19h20v2H2v-2z"></path>
+</svg>
+</div>
+<span class="text-[11px] text-appText mt-1 text-center font-medium leading-tight">From<br/>Beginning</span>
+</button>
+<!-- Button: From Current Slide -->
+<button class="flex flex-col items-center group px-1 py-0.5 rounded hover:bg-gray-50 focus:outline-none">
+<div class="w-8 h-8 rounded border border-gray-400 bg-gray-50 flex items-center justify-center text-gray-700 shadow-inner group-hover:border-appRed">
+<svg class="w-5 h-5 text-gray-700 group-hover:text-appRed" fill="none" stroke="currentColor" stroke-width="1.8" viewbox="0 0 24 24">
+<rect height="13" rx="1.5" width="18" x="3" y="3"></rect>
+<path d="M7 19h10M12 16v3"></path>
+<polygon fill="currentColor" points="10 7 10 12 14.5 9.5"></polygon>
+</svg>
+</div>
+<span class="text-[11px] text-appText mt-1 text-center font-medium leading-tight">From Current<br/>Slide</span>
+</button>
+<!-- Button: Custom Slide Show -->
+<button class="flex flex-col items-center group px-1 py-0.5 rounded hover:bg-gray-50 focus:outline-none">
+<div class="w-8 h-8 rounded border border-gray-400 bg-gray-50 flex items-center justify-center text-gray-700 shadow-inner group-hover:border-appRed">
+<svg class="w-5 h-5 text-gray-700 group-hover:text-appRed" fill="none" stroke="currentColor" stroke-width="1.8" viewbox="0 0 24 24">
+<rect height="13" rx="1.5" width="18" x="3" y="3"></rect>
+<path d="M8 8h3m-3 3h5" stroke-linecap="round"></path>
+<polygon fill="#F59E0B" points="15 7 16 9 18 9 16.5 10.2 17 12 15 11 13 12 13.5 10.2 12 9 14 9" stroke="none"></polygon>
+<path d="M5 19h14M12 16v3"></path>
+</svg>
+</div>
+<div class="flex items-center space-x-0.5 mt-1">
+<span class="text-[11px] text-appText text-center font-medium leading-tight">Custom Show</span>
+<svg class="w-2.5 h-2.5 text-gray-500" fill="currentColor" viewbox="0 0 20 20"><path d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z"></path></svg>
+</div>
+</button>
+</div>
+<span class="text-[10px] text-gray-500 font-medium tracking-tight">Start Slide Show</span>
+</div>
+<!-- Group 2: Set Up -->
+<div class="h-full bg-white border border-appBorder rounded-[6px] px-3.5 py-1.5 flex flex-col justify-between items-center shadow-xs">
+<div class="flex items-center space-x-4 flex-1">
+<!-- Big Left Icons -->
+<div class="flex items-center space-x-2">
+<button class="flex flex-col items-center px-1 py-0.5 rounded hover:bg-gray-50">
+<div class="w-8 h-8 rounded border border-gray-400 bg-gray-50 flex items-center justify-center text-gray-700">
+<svg class="w-5 h-5 text-gray-700" fill="none" stroke="currentColor" stroke-width="1.8" viewbox="0 0 24 24">
+<rect height="13" rx="1.5" width="18" x="3" y="3"></rect>
+<circle cx="10" cy="9.5" r="2.5"></circle>
+<path d="M14 8h2m-2 3h2M6 19h12M12 16v3"></path>
+</svg>
+</div>
+<span class="text-[11px] text-appText mt-1 text-center font-medium leading-tight">Set Up<br/>Slide Show</span>
+</button>
+<button class="flex flex-col items-center px-1 py-0.5 rounded hover:bg-gray-50">
+<div class="w-8 h-8 rounded border border-gray-400 bg-gray-50 flex items-center justify-center text-gray-700">
+<svg class="w-5 h-5 text-gray-700" fill="none" stroke="currentColor" stroke-width="1.8" viewbox="0 0 24 24">
+<rect height="13" rx="1.5" stroke-dasharray="2 2" width="18" x="3" y="4"></rect>
+<line stroke="#D32F2F" stroke-width="2" x1="4" x2="20" y1="4" y2="17"></line>
+<path d="M7 20h10M12 17v3"></path>
+</svg>
+</div>
+<span class="text-[11px] text-appText mt-1 text-center font-medium leading-tight">Hide<br/>Slide</span>
+</button>
+</div>
+<div class="w-[1px] h-12 bg-gray-200"></div>
+<!-- Middle stacked buttons & Checkbox -->
+<div class="flex flex-col justify-center space-y-1">
+<button class="flex items-center space-x-2 px-1.5 py-0.5 rounded hover:bg-gray-100 text-left">
+<svg class="w-3.5 h-3.5 text-appRed" fill="currentColor" viewbox="0 0 24 24">
+<circle cx="12" cy="12" r="7"></circle>
+</svg>
+<span class="text-[11px] font-medium text-gray-800">Record Narration</span>
+</button>
+<button class="flex items-center space-x-2 px-1.5 py-0.5 rounded hover:bg-gray-100 text-left">
+<svg class="w-3.5 h-3.5 text-gray-700" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24">
+<circle cx="12" cy="13" r="7"></circle>
+<path d="M12 9v4l2.5 1.5M10 3h4" stroke-linecap="round"></path>
+</svg>
+<span class="text-[11px] font-medium text-gray-800">Rehearse Timings</span>
+</button>
+<label class="flex items-center space-x-1.5 pt-0.5 cursor-pointer">
+<input checked="" class="w-3.5 h-3.5 rounded text-appRed focus:ring-appRed border-gray-400" type="checkbox"/>
+<span class="text-[11px] text-gray-800">Use Rehearsed Timings</span>
+</label>
+</div>
+</div>
+<span class="text-[10px] text-gray-500 font-medium tracking-tight">Set Up</span>
+</div>
+<!-- Group 3: Monitors -->
+<div class="h-full bg-white border border-appBorder rounded-[6px] px-3.5 py-1.5 flex flex-col justify-between items-center shadow-xs min-w-[280px]">
+<div class="w-full flex flex-col justify-center space-y-1 pt-0.5">
+<!-- Row 1: Resolution -->
+<div class="flex items-center justify-between text-[11px]">
+<span class="text-gray-700 font-medium w-28">Resolution:</span>
+<div class="relative flex-1">
+<select class="w-full bg-[#FAFAFA] border border-gray-300 rounded px-2 py-0.5 text-[11px] text-gray-800 pr-5 appearance-none focus:outline-none focus:border-appRed">
+<option selected="">1920x1080</option>
+<option>2560x1440</option>
+<option>3840x2160</option>
+<option>Auto-detect</option>
+</select>
+<svg class="w-3 h-3 text-gray-500 absolute right-1.5 top-1.5 pointer-events-none" fill="currentColor" viewbox="0 0 20 20">
+<path d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z"></path>
+</svg>
+</div>
+</div>
+<!-- Row 2: Show Presentation On -->
+<div class="flex items-center justify-between text-[11px]">
+<span class="text-gray-700 font-medium w-28 truncate" title="Show Presentation On:">Show Presentation:</span>
+<div class="relative flex-1">
+<select class="w-full bg-[#FAFAFA] border border-gray-300 rounded px-2 py-0.5 text-[11px] text-gray-800 pr-5 appearance-none focus:outline-none focus:border-appRed">
+<option selected="">Primary Monitor</option>
+<option>External Display (HDMI)</option>
+</select>
+<svg class="w-3 h-3 text-gray-500 absolute right-1.5 top-1.5 pointer-events-none" fill="currentColor" viewbox="0 0 20 20">
+<path d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z"></path>
+</svg>
+</div>
+</div>
+<!-- Row 3: Checkbox Use Presenter View -->
+<div class="flex items-center pt-0.5">
+<label class="flex items-center space-x-1.5 cursor-pointer">
+<input checked="" class="w-3.5 h-3.5 rounded text-appRed focus:ring-appRed border-gray-400" type="checkbox"/>
+<span class="text-[11px] text-gray-800 font-medium">Use Presenter View</span>
+</label>
+</div>
+</div>
+<span class="text-[10px] text-gray-500 font-medium tracking-tight">Monitors</span>
+</div>
+</section>
+<!-- END: RibbonCommandBar -->
+<!-- BEGIN: WorkspaceAndSidebar -->
+<!-- Middle Split: Left Slide List + Central Canvas -->
+<div class="flex-1 flex overflow-hidden bg-appCanvas">
+<!-- BEGIN: SlideThumbnailsSidebar -->
+<!-- Left Thumbnail Navigation Pane (300px) -->
+<aside class="w-[300px] bg-white border-r border-appBorder flex flex-col shrink-0">
+<!-- Pane Tab header -->
+<div class="h-9 border-b border-gray-200 px-3 flex items-center justify-between text-xs font-semibold text-gray-600 bg-gray-50">
+<div class="flex space-x-4">
+<span class="text-appRed border-b-2 border-appRed pb-1 font-bold">Slides</span>
+<span class="text-gray-500 hover:text-gray-800 cursor-pointer">Outline</span>
+</div>
+<button class="text-gray-400 hover:text-gray-600 text-sm">✕</button>
+</div>
+<!-- Thumbnail list container -->
+<div class="flex-1 p-4 overflow-y-auto space-y-4">
+<!-- Slide 1 Thumbnail Item -->
+<div class="flex items-start space-x-2.5">
+<!-- Index & Star transition badge -->
+<div class="flex flex-col items-center pt-1 text-xs text-gray-600 w-5">
+<span class="font-bold">1</span>
+<!-- Star icon representing slide transition -->
+<span class="text-yellow-500 text-[10px] mt-0.5" title="Transition applied">★</span>
+</div>
+<!-- Thumbnail Preview Card with Red Active Border -->
+<div class="flex-1 aspect-[16/9] bg-white border-2 border-appRed rounded shadow-sm p-2 flex flex-col justify-start relative ring-2 ring-red-100 overflow-hidden cursor-pointer">
+<!-- Miniature Slide Preview representation -->
+<div class="h-3 w-3/4 border-b border-gray-200 font-bold text-[8px] text-gray-900 leading-none">
+                Solar System
+              </div>
+<div class="mt-1 space-y-0.5 text-[6px] text-gray-700">
+<div class="flex items-center space-x-1">
+<span class="w-1 h-1 bg-appRed rounded-full"></span>
+<span>Sun</span>
+</div>
+<div class="flex items-center space-x-1">
+<span class="w-1 h-1 bg-appRed rounded-full"></span>
+<span>Planets</span>
+</div>
+<div class="flex items-center space-x-1">
+<span class="w-1 h-1 bg-appRed rounded-full"></span>
+<span>Moons</span>
+</div>
+</div>
+<span class="absolute bottom-1 right-1 text-[5px] text-gray-400 font-mono">16:9</span>
+</div>
+</div>
+<!-- Add New Slide Dotted Button -->
+<div class="pl-7">
+<button class="w-full py-2.5 border-2 border-dashed border-gray-300 rounded text-gray-500 text-xs font-medium hover:border-gray-400 hover:text-gray-700 flex items-center justify-center space-x-1 transition">
+<span>+</span>
+<span>New Slide</span>
+</button>
+</div>
+</div>
+</aside>
+<!-- END: SlideThumbnailsSidebar -->
+<!-- BEGIN: SlideEditorCanvas -->
+<!-- Center Main Workspace Canvas -->
+<main class="flex-1 flex flex-col items-center justify-center p-8 overflow-auto relative">
+<!-- 16:9 Widescreen Slide Container -->
+<div class="relative w-[1120px] aspect-[16/9] bg-white shadow-xl rounded-sm p-12 flex flex-col justify-between border border-gray-200">
+<!-- Slide Content Layer -->
+<div class="w-full h-full flex flex-col space-y-6">
+<!-- Title Placeholder Frame -->
+<div class="slide-placeholder-frame rounded p-4 relative group cursor-text transition-all">
+<h1 class="text-4xl font-bold text-black tracking-tight font-sans">
+                Solar System
+              </h1>
+</div>
+<!-- Bullet Content Frame -->
+<div class="slide-placeholder-frame rounded p-6 flex-1 relative group cursor-text transition-all">
+<ul class="space-y-4 text-2xl font-normal text-black list-none">
+<li class="flex items-center space-x-3.5">
+<span class="w-2.5 h-2.5 rounded-full bg-appRed shrink-0"></span>
+<span>Sun</span>
+</li>
+<li class="flex items-center space-x-3.5">
+<span class="w-2.5 h-2.5 rounded-full bg-appRed shrink-0"></span>
+<span>Planets</span>
+</li>
+<li class="flex items-center space-x-3.5">
+<span class="w-2.5 h-2.5 rounded-full bg-appRed shrink-0"></span>
+<span>Moons</span>
+</li>
+</ul>
+</div>
+</div>
+<!-- Bottom Right Slide Watermark -->
+<div class="absolute bottom-3 right-5 pointer-events-none">
+<span class="text-[10px] tracking-widest text-gray-400 uppercase font-mono">16:9 Standard Widescreen</span>
+</div>
+</div>
+</main>
+<!-- END: SlideEditorCanvas -->
+</div>
+<!-- END: WorkspaceAndSidebar -->
+<!-- BEGIN: BottomStatusBarArea -->
+<!-- Speaker Notes & Window Status Bar Container -->
+<div class="shrink-0 flex flex-col select-none border-t border-appBorder">
+<!-- Collapsible Speaker Notes Strip -->
+<div class="h-6 bg-white border-b border-gray-200 px-4 flex items-center justify-between text-xs text-gray-600">
+<button class="hover:text-black font-medium flex items-center space-x-1.5 focus:outline-none">
+<svg class="w-3.5 h-3.5 text-gray-500" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+<path d="M19 9l-7 7-7-7" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+</svg>
+<span>Click to add notes</span>
+</button>
+<button class="hover:text-black font-medium text-[11px] text-gray-500">
+          Comments (0)
+        </button>
+</div>
+<!-- Main Desktop Status Bar -->
+<footer class="h-7 bg-[#F3F4F6] px-3 flex items-center justify-between text-[11px] text-gray-700">
+<!-- Left status metrics -->
+<div class="flex items-center space-x-4">
+<span class="font-medium">Slide 1 of 1</span>
+<span>•</span>
+<span>Office Theme</span>
+<span>•</span>
+<div class="flex items-center space-x-1">
+<span>English (United States)</span>
+<!-- Spell check checkmark -->
+<svg class="w-3 h-3 text-emerald-600 inline" fill="none" stroke="currentColor" stroke-width="2.5" viewbox="0 0 24 24">
+<path d="M5 13l4 4L19 7" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+</div>
+</div>
+<!-- Right view modes and zoom slider -->
+<div class="flex items-center space-x-3">
+<!-- View Modes -->
+<div class="flex items-center space-x-0.5 border-r border-gray-300 pr-3">
+<!-- Normal View (Active) -->
+<button class="p-1 rounded bg-appRedTint text-appRed" title="Normal">
+<svg class="w-3.5 h-3.5" fill="currentColor" viewbox="0 0 16 16">
+<path d="M1 2.5A1.5 1.5 0 0 1 2.5 1h11A1.5 1.5 0 0 1 15 2.5v11a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 1 13.5v-11zM2.5 2a.5.5 0 0 0-.5.5v11a.5.5 0 0 0 .5.5H5v-12H2.5zM6 14h7.5a.5.5 0 0 0 .5-.5v-11a.5.5 0 0 0-.5-.5H6v12z"></path>
+</svg>
+</button>
+<!-- Slide Sorter -->
+<button class="p-1 rounded hover:bg-gray-200 text-gray-600" title="Slide Sorter">
+<svg class="w-3.5 h-3.5" fill="currentColor" viewbox="0 0 16 16">
+<path d="M1 2.5A1.5 1.5 0 0 1 2.5 1h3A1.5 1.5 0 0 1 7 2.5v3A1.5 1.5 0 0 1 5.5 7h-3A1.5 1.5 0 0 1 1 5.5v-3zm8 0A1.5 1.5 0 0 1 10.5 1h3A1.5 1.5 0 0 1 15 2.5v3A1.5 1.5 0 0 1 13.5 7h-3A1.5 1.5 0 0 1 9 5.5v-3zm-8 8A1.5 1.5 0 0 1 2.5 9h3A1.5 1.5 0 0 1 7 10.5v3A1.5 1.5 0 0 1 5.5 15h-3A1.5 1.5 0 0 1 1 13.5v-3zm8 0A1.5 1.5 0 0 1 10.5 9h3a1.5 1.5 0 0 1 1.5 1.5v3a1.5 1.5 0 0 1-1.5 1.5h-3A1.5 1.5 0 0 1 9 13.5v-3z"></path>
+</svg>
+</button>
+<!-- Reading View -->
+<button class="p-1 rounded hover:bg-gray-200 text-gray-600" title="Reading View">
+<svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24">
+<path d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+</button>
+<!-- Slide Show direct presentation trigger -->
+<button class="p-1 rounded hover:bg-gray-200 text-gray-600" title="Slide Show">
+<svg class="w-3.5 h-3.5" fill="currentColor" viewbox="0 0 20 20">
+<path clip-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM9.555 7.168A1 1 0 008 8v4a1 1 0 001.555.832l3-2a1 1 0 000-1.664l-3-2z" fill-rule="evenodd"></path>
+</svg>
+</button>
+</div>
+<!-- Zoom Slider -->
+<div class="flex items-center space-x-2">
+<button class="text-xs font-bold text-gray-600 hover:text-black">－</button>
+<input class="w-20 h-1 bg-gray-300 rounded appearance-none cursor-pointer accent-appRed" max="200" min="10" type="range" value="66"/>
+<button class="text-xs font-bold text-gray-600 hover:text-black">＋</button>
+<span class="w-8 text-right font-medium text-[11px]">66%</span>
+<button class="p-1 hover:bg-gray-200 rounded text-gray-600" title="Fit slide to current window">
+<svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24">
+<path d="M4 8V4m0 0h4M4 4l5 5m11-5h-4m4 0v4m0-4l-5 5M4 16v4m0 0h4m-4 0l5-5m11 5l-5-5m5 5v-4m0 4h-4" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+</button>
+</div>
+</div>
+</footer>
+</div>
+<!-- END: BottomStatusBarArea -->
+</div>
+<!-- END: ApplicationWindowContainer -->

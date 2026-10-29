@@ -1,0 +1,609 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>23 Remote Pairing - ISPC POWER POINT</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      margin: 0;
+      padding: 0;
+      background-color: #121212;
+      color: #1e293b;
+      overflow: hidden;
+      user-select: none;
+    }
+    .mono {
+      font-family: 'JetBrains Mono', monospace;
+    }
+    @keyframes pulseSlow {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.5; transform: scale(0.96); }
+    }
+    .pulsing-dot {
+      animation: pulseSlow 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+    }
+    @keyframes subtlePing {
+      75%, 100% {
+        transform: scale(1.6);
+        opacity: 0;
+      }
+    }
+    .ping-ring {
+      animation: subtlePing 2s cubic-bezier(0, 0, 0.2, 1) infinite;
+    }
+    .backdrop-blur-overlay {
+      background: rgba(15, 23, 42, 0.72);
+      backdrop-filter: blur(8px);
+    }
+  </style>
+</head>
+<body class="w-[1920px] h-[1080px] flex flex-col justify-between relative bg-[#EBECEF]">
+
+  <!-- TOP TITLE ABOVE FRAME (Window environment indicator consistent with project) -->
+  <header class="w-full h-[36px] bg-[#1E1E1E] text-[#D1D5DB] flex items-center justify-between px-4 text-xs font-medium border-b border-[#2C2C2C] shrink-0 z-30">
+    <div class="flex items-center space-x-3">
+      <span class="inline-flex items-center px-2 py-0.5 rounded text-[11px] font-semibold bg-[#D32F2F] text-white tracking-wide">
+        23 Remote Pairing
+      </span>
+      <span class="text-[#9CA3AF]">|</span>
+      <span class="text-white font-medium">ISPC POWER POINT Desktop Environment (1920×1080)</span>
+      <span class="text-[#6B7280]">•</span>
+      <span class="text-[#9CA3AF]">Wireless Presentation Bridge v4.6</span>
+    </div>
+    <div class="flex items-center space-x-4">
+      <div class="flex items-center space-x-1.5 text-[11px] text-[#A7F3D0] bg-[#064E3B]/60 px-2.5 py-0.5 rounded border border-[#059669]/40">
+        <span class="w-2 h-2 rounded-full bg-[#10B981] pulsing-dot"></span>
+        <span class="font-mono">Listening on WebSocket Port 8089</span>
+      </div>
+      <span class="text-[#6B7280]">Alex M. (Host)</span>
+      <div class="flex items-center space-x-2 text-[#9CA3AF] pl-2">
+        <span class="cursor-pointer hover:text-white">─</span>
+        <span class="cursor-pointer hover:text-white">▢</span>
+        <span class="cursor-pointer hover:text-[#EF4444]">✕</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- POWER POINT TOP CHROME & RIBBON (Underlying Desktop UI) -->
+  <div class="w-full flex flex-col shrink-0 bg-[#F3F4F6] border-b border-[#D1D5DB] select-none">
+    <!-- App Title Bar -->
+    <div class="h-[42px] bg-[#FFFFFF] flex items-center justify-between px-4 border-b border-[#E5E7EB]">
+      <div class="flex items-center space-x-3">
+        <!-- Brand logo P -->
+        <div class="w-7 h-7 bg-[#D32F2F] text-white rounded flex items-center justify-center font-bold text-sm shadow-sm">
+          P
+        </div>
+        <!-- Quick Access icons -->
+        <div class="flex items-center space-x-2 text-[#6B7280] text-sm border-r border-[#E5E7EB] pr-3">
+          <button class="p-1 hover:bg-[#F3F4F6] rounded" title="Save (Ctrl+S)">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7H5a2 2 0 00-2 2v9a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-3m-1 4l-3 3m0 0l-3-3m3 3V4"/></svg>
+          </button>
+          <button class="p-1 hover:bg-[#F3F4F6] rounded" title="Undo">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 10h10a8 8 0 018 8v2M3 10l6 6m-6-6l6-6"/></svg>
+          </button>
+          <button class="p-1 hover:bg-[#F3F4F6] rounded" title="Redo">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 10H11a8 8 0 00-8 8v2m18-10l-6 6m6-6l-6-6"/></svg>
+          </button>
+        </div>
+        <div class="flex items-center space-x-2 text-xs">
+          <span class="font-semibold text-[#111827]">Presentation1 - ISPC POWER POINT</span>
+          <span class="px-1.5 py-0.5 rounded-full text-[10px] bg-[#ECFDF5] text-[#059669] font-medium border border-[#A7F3D0]">● Synced</span>
+        </div>
+      </div>
+
+      <!-- Search / Command Box -->
+      <div class="w-[340px] h-[28px] bg-[#F3F4F6] rounded-md border border-[#D1D5DB] px-2.5 flex items-center text-xs text-[#6B7280]">
+        <svg class="w-3.5 h-3.5 mr-2 text-[#9CA3AF]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+        <span>Search for tools, slides, or pairing (Ctrl+K)</span>
+      </div>
+
+      <div class="flex items-center space-x-3 text-xs">
+        <div class="flex items-center space-x-2">
+          <div class="w-6 h-6 rounded-full bg-[#EA580C] text-white flex items-center justify-center font-bold text-[10px]">AM</div>
+          <span class="text-[#374151] font-medium">Alex M.</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Ribbon Tabs -->
+    <div class="h-[34px] bg-[#F9FAFB] flex items-center px-4 space-x-5 text-xs border-b border-[#E5E7EB] text-[#4B5563]">
+      <span class="cursor-pointer hover:text-[#111827]">File</span>
+      <span class="cursor-pointer hover:text-[#111827]">Home</span>
+      <span class="cursor-pointer hover:text-[#111827]">Insert</span>
+      <span class="cursor-pointer hover:text-[#111827]">Design</span>
+      <span class="cursor-pointer hover:text-[#111827]">Animations</span>
+      <span class="cursor-pointer font-bold text-[#D32F2F] border-b-2 border-[#D32F2F] pb-[7px] pt-[7px]">Slide Show</span>
+      <span class="cursor-pointer hover:text-[#111827]">Review</span>
+      <span class="cursor-pointer hover:text-[#111827]">View</span>
+      <span class="cursor-pointer hover:text-[#111827]">Live Poll & Q&A</span>
+    </div>
+
+    <!-- Ribbon Action Bar (120px height consistent with spec) -->
+    <div class="h-[105px] bg-[#FAFAFA] flex items-stretch px-4 py-1.5 space-x-3 border-b border-[#D1D5DB]">
+      <!-- Group 1: Start Slide Show -->
+      <div class="flex flex-col justify-between border-r border-[#E5E7EB] pr-3">
+        <div class="flex space-x-2">
+          <button class="flex flex-col items-center justify-center w-[58px] h-[66px] rounded hover:bg-[#F3F4F6] text-[#374151]">
+            <svg class="w-6 h-6 text-[#D32F2F]" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+            <span class="text-[10px] mt-1 text-center font-medium leading-tight">From<br>Beginning</span>
+          </button>
+          <button class="flex flex-col items-center justify-center w-[58px] h-[66px] rounded hover:bg-[#F3F4F6] text-[#374151]">
+            <svg class="w-6 h-6 text-[#4B5563]" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+            <span class="text-[10px] mt-1 text-center font-medium leading-tight">From Current<br>Slide</span>
+          </button>
+          <button class="flex flex-col items-center justify-center w-[64px] h-[66px] rounded hover:bg-[#F3F4F6] text-[#374151]">
+            <svg class="w-6 h-6 text-[#4B5563]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+            <span class="text-[10px] mt-1 text-center font-medium leading-tight">Rehearse<br>Timings</span>
+          </button>
+        </div>
+        <div class="text-[10px] text-center font-medium text-[#6B7280]">Start Slide Show</div>
+      </div>
+
+      <!-- Group 2: Presenter Remote (Active highlighted) -->
+      <div class="flex flex-col justify-between border-r border-[#E5E7EB] pr-3">
+        <div class="flex space-x-2">
+          <button class="flex flex-col items-center justify-center w-[74px] h-[66px] rounded bg-[#FEE2E2] border border-[#F87171] text-[#991B1B]">
+            <div class="relative">
+              <svg class="w-6 h-6 text-[#D32F2F]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z"/></svg>
+              <span class="absolute -top-1 -right-1 w-2.5 h-2.5 rounded-full bg-[#10B981] border-2 border-white"></span>
+            </div>
+            <span class="text-[10px] mt-1 text-center font-bold leading-tight">Pair Remote</span>
+          </button>
+          <button class="flex flex-col items-center justify-center w-[64px] h-[66px] rounded hover:bg-[#F3F4F6] text-[#374151]">
+            <svg class="w-6 h-6 text-[#4B5563]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+            <span class="text-[10px] mt-1 text-center font-medium leading-tight">Presenter<br>View</span>
+          </button>
+        </div>
+        <div class="text-[10px] text-center font-medium text-[#D32F2F] font-semibold">Mobile Remote & Cockpit</div>
+      </div>
+
+      <!-- Group 3: Monitors & Options -->
+      <div class="flex flex-col justify-between">
+        <div class="flex items-center space-x-4 pt-1 text-xs text-[#374151]">
+          <label class="flex items-center space-x-1.5 cursor-pointer">
+            <input type="checkbox" checked class="rounded text-[#D32F2F] focus:ring-0">
+            <span>Use Presenter View</span>
+          </label>
+          <label class="flex items-center space-x-1.5 cursor-pointer">
+            <input type="checkbox" checked class="rounded text-[#D32F2F] focus:ring-0">
+            <span>Enable Haptic Feedback</span>
+          </label>
+          <label class="flex items-center space-x-1.5 cursor-pointer">
+            <input type="checkbox" checked class="rounded text-[#D32F2F] focus:ring-0">
+            <span>Sync Speaker Notes</span>
+          </label>
+        </div>
+        <div class="text-[10px] font-medium text-[#6B7280]">Monitors & Synchronization</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MAIN WORKSPACE: LEFT THUMBNAILS + CANVAS SLIDE (Dimmed behind modal) -->
+  <main class="flex-1 flex overflow-hidden relative">
+    <!-- Left Slide Thumbnails -->
+    <aside class="w-[260px] bg-[#F1F3F5] border-r border-[#D1D5DB] p-3 flex flex-col space-y-3 shrink-0">
+      <div class="flex items-center justify-between text-xs font-semibold text-[#4B5563] px-1">
+        <span>Slides (12)</span>
+        <span class="text-[11px] text-[#9CA3AF]">Slide 3 of 12</span>
+      </div>
+
+      <!-- Thumbnail 1 -->
+      <div class="p-2 rounded bg-white border border-[#E5E7EB] shadow-sm flex space-x-2 items-center opacity-70">
+        <span class="text-xs font-bold text-[#9CA3AF]">1</span>
+        <div class="flex-1 h-14 bg-[#1E293B] rounded p-1 flex flex-col justify-center">
+          <div class="text-[9px] text-white font-bold truncate">Solar System Overview</div>
+          <div class="text-[7px] text-[#94A3B8]">ISPC Exploration Series</div>
+        </div>
+      </div>
+
+      <!-- Thumbnail 2 -->
+      <div class="p-2 rounded bg-white border border-[#E5E7EB] shadow-sm flex space-x-2 items-center opacity-70">
+        <span class="text-xs font-bold text-[#9CA3AF]">2</span>
+        <div class="flex-1 h-14 bg-white border border-[#CBD5E1] rounded p-1 flex flex-col justify-center">
+          <div class="text-[9px] text-[#0F172A] font-bold truncate">Planetary Classification</div>
+          <div class="text-[7px] text-[#64748B]">Terrestrial vs Gas Giants</div>
+        </div>
+      </div>
+
+      <!-- Thumbnail 3 (Selected) -->
+      <div class="p-2 rounded bg-[#FEF2F2] border-2 border-[#D32F2F] shadow-sm flex space-x-2 items-center">
+        <span class="text-xs font-bold text-[#D32F2F]">3 ★</span>
+        <div class="flex-1 h-14 bg-white rounded p-1 border border-[#FCA5A5] flex flex-col justify-center">
+          <div class="text-[9px] text-[#D32F2F] font-bold truncate">The Inner Planets</div>
+          <div class="text-[7px] text-[#475569]">Mercury, Venus, Earth, Mars</div>
+        </div>
+      </div>
+
+      <!-- Thumbnail 4 -->
+      <div class="p-2 rounded bg-white border border-[#E5E7EB] shadow-sm flex space-x-2 items-center opacity-70">
+        <span class="text-xs font-bold text-[#9CA3AF]">4</span>
+        <div class="flex-1 h-14 bg-white border border-[#CBD5E1] rounded p-1 flex flex-col justify-center">
+          <div class="text-[9px] text-[#0F172A] font-bold truncate">Atmospheric Density</div>
+          <div class="text-[7px] text-[#64748B]">Barometric Pressure Models</div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Center Canvas Workspace (Underneath modal overlay) -->
+    <div class="flex-1 bg-[#DCE0E6] flex items-center justify-center p-8 overflow-hidden relative">
+      <!-- 16:9 Presentation Canvas preview -->
+      <div class="w-[1280px] h-[720px] bg-white rounded-lg shadow-xl border border-[#CBD5E1] p-10 flex flex-col justify-between relative opacity-40">
+        <div>
+          <div class="text-xs font-bold tracking-widest text-[#D32F2F] uppercase mb-1">Solar System Exploration • Phase II</div>
+          <h1 class="text-4xl font-extrabold text-[#0F172A]">Solar System — The Inner Planets</h1>
+          <p class="text-sm text-[#475569] mt-2 max-w-2xl">
+            The four terrestrial planets are dense, rocky worlds with few or no natural moons, formed within the frost line where volatile compounds could not condense.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-4 gap-4 my-6">
+          <div class="p-4 rounded-lg bg-[#F8FAFC] border border-[#E2E8F0]">
+            <div class="text-xs font-bold text-[#64748B]">Mercury</div>
+            <div class="text-lg font-bold text-[#0F172A]">0.39 AU</div>
+          </div>
+          <div class="p-4 rounded-lg bg-[#F8FAFC] border border-[#E2E8F0]">
+            <div class="text-xs font-bold text-[#64748B]">Venus</div>
+            <div class="text-lg font-bold text-[#0F172A]">0.72 AU</div>
+          </div>
+          <div class="p-4 rounded-lg bg-[#F8FAFC] border border-[#E2E8F0]">
+            <div class="text-xs font-bold text-[#64748B]">Earth</div>
+            <div class="text-lg font-bold text-[#0F172A]">1.00 AU</div>
+          </div>
+          <div class="p-4 rounded-lg bg-[#FEF2F2] border-2 border-[#D32F2F]">
+            <div class="text-xs font-bold text-[#D32F2F]">Mars (Active Target)</div>
+            <div class="text-lg font-bold text-[#B91C1C]">1.52 AU</div>
+          </div>
+        </div>
+
+        <div class="flex justify-between items-center text-xs text-[#94A3B8] border-t border-[#F1F5F9] pt-4">
+          <span>ISPC POWER POINT • Space Exploration Module</span>
+          <span>Slide 3 of 12</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- ======================================================== -->
+    <!-- DIALOG OVERLAY: Centered Modal Window "Pair Mobile Presenter Remote" -->
+    <!-- ======================================================== -->
+    <div class="absolute inset-0 backdrop-blur-overlay flex items-center justify-center z-50 p-6">
+
+      <!-- Modal Container (High visual fidelity, authentic Windows desktop dialog styling) -->
+      <div class="w-[960px] bg-[#FFFFFF] rounded-2xl shadow-2xl border border-[#CBD5E1] overflow-hidden flex flex-col animate-in fade-in zoom-in-95 duration-200">
+
+        <!-- Modal Header / Title Bar -->
+        <div class="h-[54px] bg-[#F8FAFC] px-6 border-b border-[#E2E8F0] flex items-center justify-between">
+          <div class="flex items-center space-x-3">
+            <div class="w-8 h-8 rounded-lg bg-[#FEE2E2] text-[#D32F2F] flex items-center justify-center font-bold">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z"/></svg>
+            </div>
+            <div>
+              <h2 class="text-base font-bold text-[#0F172A] leading-tight">Pair Mobile Presenter Remote</h2>
+              <p class="text-[11px] text-[#64748B]">Control slides, laser pointer, and notes wirelessly from iOS or Android</p>
+            </div>
+          </div>
+
+          <button class="w-8 h-8 rounded-full text-[#64748B] hover:text-[#0F172A] hover:bg-[#E2E8F0] flex items-center justify-center transition-colors">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+          </button>
+        </div>
+
+        <!-- Modal Body: Split 2-Column Workspace -->
+        <div class="p-8 grid grid-cols-12 gap-8 items-center bg-[#FFFFFF]">
+
+          <!-- LEFT SIDE: Large QR Code & 6-Digit Pairing Code (7 cols) -->
+          <div class="col-span-7 flex flex-col items-center text-center pr-4 border-r border-[#E2E8F0]">
+
+            <!-- Subtitle instruction -->
+            <div class="mb-4">
+              <span class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-semibold bg-[#FEF2F2] text-[#B91C1C] border border-[#FECACA] mb-2">
+                Fast Connect • No App Download Required
+              </span>
+              <p class="text-xs text-[#475569]">
+                Open your phone's camera to scan or navigate to <span class="font-semibold text-[#0F172A] mono">ispc.link/remote</span>
+              </p>
+            </div>
+
+            <!-- Large QR Code Box with scanning frame -->
+            <div class="relative p-4 bg-white rounded-2xl border-2 border-[#E2E8F0] shadow-sm hover:border-[#D32F2F] transition-all duration-200">
+              <!-- Corner accents -->
+              <div class="absolute -top-1 -left-1 w-4 h-4 border-t-2 border-l-2 border-[#D32F2F] rounded-tl"></div>
+              <div class="absolute -top-1 -right-1 w-4 h-4 border-t-2 border-r-2 border-[#D32F2F] rounded-tr"></div>
+              <div class="absolute -bottom-1 -left-1 w-4 h-4 border-b-2 border-l-2 border-[#D32F2F] rounded-bl"></div>
+              <div class="absolute -bottom-1 -right-1 w-4 h-4 border-b-2 border-r-2 border-[#D32F2F] rounded-br"></div>
+
+              <!-- High-Fidelity SVG QR Code Representation -->
+              <svg class="w-48 h-48" viewBox="0 0 220 220" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <!-- White QR background -->
+                <rect width="220" height="220" fill="white"/>
+
+                <!-- Top Left Locator Position Detection Pattern -->
+                <rect x="15" y="15" width="55" height="55" rx="6" stroke="#1E293B" stroke-width="8" fill="white"/>
+                <rect x="27" y="27" width="31" height="31" rx="3" fill="#D32F2F"/>
+
+                <!-- Top Right Locator -->
+                <rect x="150" y="15" width="55" height="55" rx="6" stroke="#1E293B" stroke-width="8" fill="white"/>
+                <rect x="162" y="27" width="31" height="31" rx="3" fill="#D32F2F"/>
+
+                <!-- Bottom Left Locator -->
+                <rect x="15" y="150" width="55" height="55" rx="6" stroke="#1E293B" stroke-width="8" fill="white"/>
+                <rect x="27" y="162" width="31" height="31" rx="3" fill="#D32F2F"/>
+
+                <!-- Timing Patterns -->
+                <rect x="76" y="22" width="8" height="8" fill="#1E293B"/>
+                <rect x="92" y="22" width="8" height="8" fill="#1E293B"/>
+                <rect x="108" y="22" width="8" height="8" fill="#1E293B"/>
+                <rect x="124" y="22" width="8" height="8" fill="#1E293B"/>
+                <rect x="136" y="22" width="8" height="8" fill="#1E293B"/>
+
+                <rect x="22" y="76" width="8" height="8" fill="#1E293B"/>
+                <rect x="22" y="92" width="8" height="8" fill="#1E293B"/>
+                <rect x="22" y="108" width="8" height="8" fill="#1E293B"/>
+                <rect x="22" y="124" width="8" height="8" fill="#1E293B"/>
+                <rect x="22" y="136" width="8" height="8" fill="#1E293B"/>
+
+                <!-- Center Modules / Data Grid simulated with high accuracy -->
+                <rect x="78" y="52" width="10" height="10" fill="#1E293B"/>
+                <rect x="94" y="44" width="10" height="10" fill="#1E293B"/>
+                <rect x="110" y="58" width="10" height="10" fill="#1E293B"/>
+                <rect x="128" y="48" width="10" height="10" fill="#1E293B"/>
+
+                <rect x="76" y="76" width="12" height="12" fill="#D32F2F"/>
+                <rect x="94" y="80" width="10" height="10" fill="#1E293B"/>
+                <rect x="110" y="74" width="10" height="10" fill="#1E293B"/>
+                <rect x="126" y="82" width="10" height="10" fill="#1E293B"/>
+                <rect x="142" y="76" width="10" height="10" fill="#1E293B"/>
+                <rect x="160" y="80" width="10" height="10" fill="#1E293B"/>
+                <rect x="180" y="74" width="10" height="10" fill="#1E293B"/>
+
+                <rect x="78" y="96" width="12" height="12" fill="#1E293B"/>
+                <rect x="98" y="98" width="8" height="8" fill="#D32F2F"/>
+                <rect x="112" y="96" width="10" height="10" fill="#1E293B"/>
+                <rect x="128" y="98" width="10" height="10" fill="#1E293B"/>
+                <rect x="144" y="96" width="10" height="10" fill="#1E293B"/>
+                <rect x="168" y="98" width="10" height="10" fill="#1E293B"/>
+                <rect x="188" y="94" width="10" height="10" fill="#1E293B"/>
+
+                <rect x="76" y="116" width="10" height="10" fill="#1E293B"/>
+                <rect x="92" y="116" width="12" height="12" fill="#1E293B"/>
+                <rect x="112" y="114" width="10" height="10" fill="#D32F2F"/>
+                <rect x="130" y="118" width="10" height="10" fill="#1E293B"/>
+                <rect x="150" y="116" width="10" height="10" fill="#1E293B"/>
+                <rect x="172" y="114" width="12" height="12" fill="#1E293B"/>
+
+                <rect x="78" y="136" width="10" height="10" fill="#1E293B"/>
+                <rect x="96" y="134" width="10" height="10" fill="#1E293B"/>
+                <rect x="114" y="136" width="10" height="10" fill="#1E293B"/>
+                <rect x="132" y="134" width="12" height="12" fill="#1E293B"/>
+                <rect x="154" y="136" width="10" height="10" fill="#1E293B"/>
+                <rect x="184" y="136" width="10" height="10" fill="#1E293B"/>
+
+                <!-- Bottom Right Quadrant modules -->
+                <rect x="76" y="154" width="10" height="10" fill="#1E293B"/>
+                <rect x="96" y="156" width="10" height="10" fill="#1E293B"/>
+                <rect x="114" y="152" width="12" height="12" fill="#1E293B"/>
+                <rect x="134" y="156" width="10" height="10" fill="#D32F2F"/>
+                <rect x="152" y="154" width="10" height="10" fill="#1E293B"/>
+                <rect x="170" y="156" width="10" height="10" fill="#1E293B"/>
+                <rect x="188" y="152" width="10" height="10" fill="#1E293B"/>
+
+                <rect x="76" y="174" width="10" height="10" fill="#1E293B"/>
+                <rect x="94" y="176" width="12" height="12" fill="#1E293B"/>
+                <rect x="116" y="174" width="10" height="10" fill="#1E293B"/>
+                <rect x="134" y="174" width="10" height="10" fill="#1E293B"/>
+                <rect x="154" y="178" width="12" height="12" fill="#1E293B"/>
+                <rect x="176" y="174" width="10" height="10" fill="#1E293B"/>
+                <rect x="192" y="176" width="10" height="10" fill="#1E293B"/>
+
+                <!-- Mini Logo Center Badge -->
+                <rect x="96" y="96" width="28" height="28" rx="6" fill="#D32F2F"/>
+                <path d="M106 103H112C114.2 103 116 104.8 116 107C116 109.2 114.2 111 112 111H106V117H103V103H106ZM106 108.5H111.5C112.3 108.5 113 107.8 113 107C113 106.2 112.3 105.5 111.5 105.5H106V108.5Z" fill="white"/>
+              </svg>
+            </div>
+
+            <!-- Manual Pairing Code Option -->
+            <div class="mt-5 w-full max-w-sm">
+              <div class="text-[11px] uppercase tracking-wider text-[#64748B] font-bold mb-1.5">
+                Or enter 6-digit numeric pairing code:
+              </div>
+
+              <!-- 6-digit passcode display ("849-204") -->
+              <div class="flex items-center justify-center space-x-2 py-2 px-4 bg-[#F8FAFC] rounded-xl border-2 border-[#CBD5E1] shadow-inner">
+                <span class="mono text-3xl font-extrabold tracking-widest text-[#0F172A]">849</span>
+                <span class="mono text-2xl font-bold text-[#94A3B8]">—</span>
+                <span class="mono text-3xl font-extrabold tracking-widest text-[#D32F2F]">204</span>
+                <button class="ml-3 p-1.5 hover:bg-[#E2E8F0] rounded text-[#64748B] transition-colors" title="Copy code">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
+                </button>
+              </div>
+            </div>
+
+            <!-- Status Indicator: "Waiting for phone connection..." -->
+            <div class="mt-5 flex items-center justify-center space-x-2.5 px-4 py-2 rounded-full bg-[#FFFBEB] border border-[#FDE68A] text-[#92400E]">
+              <div class="relative flex items-center justify-center">
+                <span class="w-2.5 h-2.5 rounded-full bg-[#F59E0B] pulsing-dot"></span>
+                <span class="absolute w-5 h-5 rounded-full border border-[#F59E0B] ping-ring"></span>
+              </div>
+              <span class="text-xs font-semibold">Waiting for phone connection...</span>
+            </div>
+
+            <div class="mt-2 text-[11px] text-[#94A3B8]">
+              Both devices must be on network <strong class="text-[#64748B]">"ISPC-Corp-5G"</strong> or use cellular cloud relay
+            </div>
+
+          </div>
+
+          <!-- RIGHT SIDE: Graphic Preview of Smartphone Screen Showing Virtual Remote (5 cols) -->
+          <div class="col-span-5 flex flex-col items-center justify-center pl-2">
+            <div class="text-[11px] font-bold text-[#64748B] uppercase tracking-wider mb-3 flex items-center space-x-1.5">
+              <span>Mobile Remote Preview</span>
+              <span class="w-1.5 h-1.5 rounded-full bg-[#10B981]"></span>
+            </div>
+
+            <!-- Realistic Smartphone Frame Graphic -->
+            <div class="w-[240px] h-[480px] bg-[#1E293B] rounded-[36px] p-2.5 shadow-2xl border-4 border-[#0F172A] relative flex flex-col">
+              <!-- Phone Speaker & Camera Notch -->
+              <div class="absolute top-4 left-1/2 -translate-x-1/2 w-20 h-4 bg-[#0F172A] rounded-full flex items-center justify-center z-10 space-x-2">
+                <span class="w-2 h-2 rounded-full bg-[#1E293B]"></span>
+                <span class="w-8 h-1 rounded-full bg-[#334155]"></span>
+              </div>
+
+              <!-- Phone Inner Screen -->
+              <div class="flex-1 bg-[#0F172A] rounded-[28px] overflow-hidden flex flex-col pt-7 px-3 pb-3 text-white border border-[#334155]/40 justify-between">
+
+                <!-- Phone App Header -->
+                <div class="border-b border-[#334155] pb-2">
+                  <div class="flex justify-between items-center text-[9px] text-[#94A3B8] mb-1">
+                    <span class="mono font-semibold">ISPC REMOTE</span>
+                    <span class="text-[#34D399] font-medium flex items-center space-x-1">
+                      <span class="w-1.5 h-1.5 rounded-full bg-[#10B981]"></span>
+                      <span>Connected</span>
+                    </span>
+                  </div>
+                  <div class="text-xs font-bold truncate">Slide 3: Inner Planets</div>
+                  <div class="flex justify-between items-center text-[10px] text-[#CBD5E1] mt-0.5">
+                    <span class="mono text-[#F87171] font-bold">12:30 elapsed</span>
+                    <span class="text-[#94A3B8]">03 / 12</span>
+                  </div>
+                </div>
+
+                <!-- Slide Mini Preview inside Phone -->
+                <div class="h-16 bg-[#1E293B] rounded-lg border border-[#334155] p-1.5 flex flex-col justify-between my-1">
+                  <div class="text-[8px] font-bold text-[#E2E8F0] truncate">The Inner Planets: Mercury, Venus, Earth, Mars</div>
+                  <div class="flex items-center justify-between text-[7px] text-[#94A3B8]">
+                    <span>Next: Atmospheric Pressure</span>
+                    <span class="px-1 py-0.5 bg-[#D32F2F] text-white rounded font-mono font-bold">LIVE</span>
+                  </div>
+                </div>
+
+                <!-- Phone Controller Buttons: Next, Previous, Notes, Timer -->
+                <div class="flex flex-col space-y-2 mt-1">
+
+                  <!-- Large Primary Navigation Buttons (Previous & Next) -->
+                  <div class="grid grid-cols-2 gap-2">
+                    <!-- Previous Button -->
+                    <button class="h-16 bg-[#1E293B] active:bg-[#334155] hover:bg-[#283548] rounded-xl border border-[#475569] flex flex-col items-center justify-center text-white transition-all">
+                      <svg class="w-5 h-5 text-[#94A3B8]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M15 19l-7-7 7-7"/></svg>
+                      <span class="text-[10px] font-bold mt-1 text-[#CBD5E1]">PREV</span>
+                    </button>
+
+                    <!-- Next Button (Solid Red Accent for high importance) -->
+                    <button class="h-16 bg-[#D32F2F] active:bg-[#B91C1C] rounded-xl border border-[#EF4444] shadow-lg shadow-[#D32F2F]/30 flex flex-col items-center justify-center text-white transition-all">
+                      <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7"/></svg>
+                      <span class="text-[11px] font-extrabold mt-0.5 tracking-wide">NEXT</span>
+                    </button>
+                  </div>
+
+                  <!-- Secondary Action Buttons: Notes & Timer -->
+                  <div class="grid grid-cols-2 gap-2">
+                    <!-- Notes Button -->
+                    <button class="h-11 bg-[#1E293B] hover:bg-[#283548] rounded-lg border border-[#334155] flex items-center justify-center space-x-1.5 text-xs text-[#E2E8F0]">
+                      <svg class="w-3.5 h-3.5 text-[#38BDF8]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+                      <span class="text-[10px] font-semibold">Notes</span>
+                    </button>
+
+                    <!-- Timer Button -->
+                    <button class="h-11 bg-[#1E293B] hover:bg-[#283548] rounded-lg border border-[#334155] flex items-center justify-center space-x-1.5 text-xs text-[#E2E8F0]">
+                      <svg class="w-3.5 h-3.5 text-[#FBBF24]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                      <span class="text-[10px] font-semibold">Timer</span>
+                    </button>
+                  </div>
+
+                  <!-- Extra Utility Tools: Virtual Laser Pointer & Black Screen -->
+                  <div class="grid grid-cols-2 gap-2 pt-0.5">
+                    <div class="h-9 bg-[#1E293B]/80 rounded-md border border-[#334155]/60 flex items-center justify-center space-x-1 text-[9px] text-[#F87171]">
+                      <span class="w-2 h-2 rounded-full bg-[#EF4444] pulsing-dot"></span>
+                      <span>Laser Dot</span>
+                    </div>
+                    <div class="h-9 bg-[#1E293B]/80 rounded-md border border-[#334155]/60 flex items-center justify-center space-x-1 text-[9px] text-[#94A3B8]">
+                      <span>Black (B)</span>
+                    </div>
+                  </div>
+
+                </div>
+
+                <!-- Bottom Home Bar on phone -->
+                <div class="w-24 h-1 bg-[#475569] rounded-full mx-auto mt-2 shrink-0"></div>
+              </div>
+            </div>
+
+            <div class="mt-2 text-[10px] text-[#64748B] flex items-center space-x-1">
+              <svg class="w-3 h-3 text-[#10B981]" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
+              <span>Instant haptic tap response enabled</span>
+            </div>
+
+          </div>
+
+        </div>
+
+        <!-- Modal Footer: Required "Close" button (#FFFFFF with border) -->
+        <div class="h-[64px] bg-[#F8FAFC] px-8 border-t border-[#E2E8F0] flex items-center justify-between">
+          <div class="flex items-center space-x-2 text-xs text-[#64748B]">
+            <svg class="w-4 h-4 text-[#94A3B8]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+            <span>Need troubleshooting? Press <strong>F1</strong> or verify Wi-Fi subnet settings.</span>
+          </div>
+
+          <!-- Bottom Button: "Close" (#FFFFFF with border as explicitly requested) -->
+          <div class="flex items-center space-x-3">
+            <button class="px-7 py-2.5 rounded-lg bg-[#FFFFFF] border border-[#CBD5E1] text-[#1E293B] text-sm font-semibold hover:bg-[#F1F5F9] active:bg-[#E2E8F0] shadow-sm transition-colors cursor-pointer focus:outline-none focus:ring-2 focus:ring-[#94A3B8]">
+              Close
+            </button>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+
+  </main>
+
+  <!-- DESKTOP STATUS BAR (Windows application bottom bar) -->
+  <footer class="w-full h-[32px] bg-[#F3F4F6] border-t border-[#D1D5DB] flex items-center justify-between px-4 text-xs text-[#4B5563] shrink-0 z-30">
+    <div class="flex items-center space-x-4">
+      <span class="hover:text-[#111827] cursor-pointer">Slide 3 of 12</span>
+      <span class="text-[#9CA3AF]">|</span>
+      <span class="hover:text-[#111827] cursor-pointer">Office Theme</span>
+      <span class="text-[#9CA3AF]">|</span>
+      <span class="flex items-center space-x-1.5 text-[#047857]">
+        <span class="w-2 h-2 rounded-full bg-[#10B981]"></span>
+        <span>Mobile Bridge Service Ready</span>
+      </span>
+    </div>
+
+    <div class="flex items-center space-x-5">
+      <!-- View modes -->
+      <div class="flex items-center space-x-2 text-[#6B7280]">
+        <button class="p-1 hover:bg-[#E5E7EB] rounded" title="Normal">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
+        <button class="p-1 hover:bg-[#E5E7EB] rounded" title="Slide Sorter">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"/></svg>
+        </button>
+        <button class="p-1 bg-[#FEE2E2] text-[#D32F2F] rounded" title="Slide Show">
+          <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </button>
+      </div>
+
+      <!-- Zoom Slider calibrated to 66% with fit button -->
+      <div class="flex items-center space-x-2">
+        <span class="text-[11px] text-[#6B7280]">─</span>
+        <div class="w-24 h-1.5 bg-[#D1D5DB] rounded-full relative">
+          <div class="w-[66%] h-full bg-[#D32F2F] rounded-full"></div>
+          <div class="absolute top-1/2 left-[66%] -translate-y-1/2 -translate-x-1/2 w-3 h-3 bg-white border-2 border-[#D32F2F] rounded-full shadow cursor-pointer"></div>
+        </div>
+        <span class="text-[11px] text-[#6B7280]">＋</span>
+        <span class="font-mono text-[11px] font-semibold text-[#111827] w-8">66%</span>
+        <button class="p-1 hover:bg-[#E5E7EB] rounded text-[#6B7280]" title="Fit slide to current window">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 8V4m0 0h4M4 4l5 5m11-5h-4m4 0v4m0-4l-5 5M4 16v4m0 0h4m-4 0l5-5m11 5l-5-5m5 5v-4m0 4h-4"/></svg>
+        </button>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>

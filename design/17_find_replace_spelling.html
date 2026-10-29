@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>18 Find Replace Spelling | ISPC POWER POINT Desktop Environment</title>
+<!-- Load Tailwind CSS v3 with forms and container queries -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<!-- BEGIN: Custom Typography and Base Styling -->
+<style data-purpose="typography">
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+      overflow: hidden;
+      user-select: none;
+      -webkit-font-smoothing: antialiased;
+    }
+    .wavy-underline {
+      text-decoration: underline wavy #D32F2F 2px;
+      text-underline-offset: 4px;
+    }
+  </style>
+<!-- END: Custom Typography and Base Styling -->
+<!-- BEGIN: Layout and Chrome Utility Styles -->
+<style data-purpose="ui-chrome">
+    .ribbon-group-box {
+      background-color: #FFFFFF;
+      border: 1px solid #C4CAD3;
+      border-radius: 8px;
+      height: 98px;
+      position: relative;
+      padding: 8px 12px 22px 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .ribbon-group-title {
+      position: absolute;
+      bottom: 2px;
+      left: 0;
+      right: 0;
+      height: 18px;
+      line-height: 18px;
+      font-size: 11px;
+      font-weight: 500;
+      color: #1F1F1F;
+      text-align: center;
+      pointer-events: none;
+    }
+    .modal-shadow {
+      box-shadow: 0 12px 32px -4px rgba(0, 0, 0, 0.22), 0 4px 12px -2px rgba(0, 0, 0, 0.12);
+    }
+    .panel-shadow {
+      box-shadow: -2px 0 8px rgba(0, 0, 0, 0.04);
+    }
+  </style>
+<!-- END: Layout and Chrome Utility Styles -->
+</head>
+<body class="bg-[#1C2025] text-[#1F1F1F] flex flex-col items-center justify-start min-h-screen">
+<!-- BEGIN: Outer OS Framing Header -->
+<header class="w-full max-w-[1920px] h-[30px] bg-[#1A1F26] text-white flex items-center justify-between px-4 text-xs font-medium select-none z-50">
+<div class="flex items-center space-x-2">
+<span class="w-2.5 h-2.5 rounded-full bg-[#E53935] inline-block"></span>
+<span class="font-semibold text-slate-200">18 Find Replace Spelling</span>
+<span class="text-slate-400">|</span>
+<span class="text-slate-400">ISPC POWER POINT Desktop Environment (1920×1080)</span>
+</div>
+<div class="flex items-center space-x-3 text-[11px]">
+<span class="text-slate-300">Build 2026.1 Windows Edition</span>
+<span class="inline-flex items-center px-1.5 py-0.5 rounded text-[10px] font-semibold bg-emerald-950 text-emerald-400 border border-emerald-700/50">
+<span class="w-1.5 h-1.5 rounded-full bg-emerald-400 mr-1 animate-pulse"></span> Ready
+      </span>
+</div>
+</header>
+<!-- END: Outer OS Framing Header -->
+<!-- BEGIN: Application Container (1920x1050 viewport scale) -->
+<div class="w-full max-w-[1920px] h-[1050px] bg-[#F3F4F6] flex flex-col overflow-hidden relative shadow-2xl border-x border-b border-[#2C323B]">
+<!-- BEGIN: Top Title Bar -->
+<header class="w-full h-[40px] bg-white border-b border-[#C4CAD3] flex items-center justify-between px-3 shrink-0" data-purpose="titlebar">
+<!-- Left: Logo & Quick Access -->
+<div class="flex items-center space-x-2">
+<div class="w-6 h-6 rounded-full bg-[#D32F2F] text-white font-bold flex items-center justify-center text-xs shadow-sm">
+          P
+        </div>
+<div class="flex items-center space-x-1 pl-1 border-l border-slate-200 ml-1">
+<!-- Save Icon -->
+<button class="p-1 hover:bg-slate-100 rounded text-slate-600" title="Save (Ctrl+S)">
+<svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M8 7H5a2 2 0 00-2 2v9a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-3m-1 4l-3 3m0 0l-3-3m3 3V4" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+</button>
+<!-- Undo Icon -->
+<button class="p-1 hover:bg-slate-100 rounded text-slate-600" title="Undo (Ctrl+Z)">
+<svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M3 10h10a5 5 0 015 5v2m-15-7l4-4m-4 4l4 4" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+</button>
+<!-- Redo Icon -->
+<button class="p-1 hover:bg-slate-100 rounded text-slate-400" title="Redo (Ctrl+Y)">
+<svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M21 10H11a5 5 0 00-5 5v2m15-7l-4-4m4 4l-4 4" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+</button>
+</div>
+</div>
+<!-- Center: Presentation Title & Sync Status -->
+<div class="flex items-center space-x-2">
+<span class="text-xs font-semibold text-slate-800">Presentation1 - ISPC POWER POINT</span>
+<span class="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-medium bg-emerald-50 text-emerald-700 border border-emerald-200">
+<span class="w-1.5 h-1.5 rounded-full bg-emerald-500 mr-1.5"></span> Synced
+        </span>
+</div>
+<!-- Right: Search, User Profile, Window Controls -->
+<div class="flex items-center space-x-3">
+<!-- Omni Search -->
+<div class="relative w-64">
+<input class="w-full h-6 pl-7 pr-3 text-[11px] bg-slate-100 hover:bg-slate-50 focus:bg-white border border-slate-300 rounded focus:ring-1 focus:ring-[#D32F2F] focus:border-[#D32F2F] text-slate-700 placeholder-slate-400 transition" placeholder="Search for a command (Ctrl+K)" type="text"/>
+<svg class="w-3.5 h-3.5 text-slate-400 absolute left-2 top-1.5" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+</div>
+<!-- User Avatar -->
+<div class="flex items-center space-x-1.5 cursor-pointer hover:bg-slate-100 px-1.5 py-0.5 rounded transition">
+<div class="w-5 h-5 rounded-full bg-amber-600 text-white text-[10px] font-bold flex items-center justify-center">
+            AM
+          </div>
+<span class="text-xs font-medium text-slate-700">Alex M.</span>
+<svg class="w-3 h-3 text-slate-500" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M19 9l-7 7-7-7" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+</div>
+<!-- Windows Controls -->
+<div class="flex items-center border-l border-slate-200 pl-2 space-x-0.5">
+<button class="w-8 h-7 flex items-center justify-center hover:bg-slate-100 text-slate-600 transition" title="Minimize">
+<svg class="w-3 h-3" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M20 12H4" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+</button>
+<button class="w-8 h-7 flex items-center justify-center hover:bg-slate-100 text-slate-600 transition" title="Maximize">
+<svg class="w-3 h-3" fill="none" stroke="currentColor" viewbox="0 0 24 24"><rect height="14" rx="1" stroke-width="2" width="14" x="5" y="5"></rect></svg>
+</button>
+<button class="w-8 h-7 flex items-center justify-center hover:bg-[#E81123] hover:text-white text-slate-600 transition" title="Close">
+<svg class="w-3 h-3" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M6 18L18 6M6 6l12 12" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+</button>
+</div>
+</div>
+</header>
+<!-- END: Top Title Bar -->
+<!-- BEGIN: Ribbon Bar (Exact 120px Container) -->
+<section class="w-full h-[120px] bg-[#F8FAFC] border-b border-[#C4CAD3] flex flex-col shrink-0 select-none" data-purpose="ribbon-bar">
+<!-- Tab Strip Header -->
+<nav class="h-[28px] px-3 flex items-end space-x-1 border-b border-[#E2E8F0] text-xs font-medium text-slate-600">
+<button class="px-2.5 py-1 hover:text-slate-900 transition">File</button>
+<button class="px-2.5 py-1 hover:text-slate-900 transition">Home</button>
+<button class="px-2.5 py-1 hover:text-slate-900 transition">Insert</button>
+<button class="px-2.5 py-1 hover:text-slate-900 transition">Design</button>
+<button class="px-2.5 py-1 hover:text-slate-900 transition">Animations</button>
+<button class="px-2.5 py-1 hover:text-slate-900 transition">Slide Show</button>
+<!-- Active Tab: Review -->
+<button class="px-2.5 py-1 text-[#D32F2F] font-semibold border-b-2 border-[#D32F2F] bg-white rounded-t transition">
+          Review
+        </button>
+<button class="px-2.5 py-1 hover:text-slate-900 transition">View</button>
+</nav>
+<!-- Ribbon Button Groups Content (92px usable height) -->
+<div class="h-[92px] px-3 py-1 flex items-center space-x-2 overflow-x-auto">
+<!-- Group 1: Proofing (Highlighted Active Group) -->
+<div class="ribbon-group-box">
+<!-- Large Tool: Spelling & Grammar (Active State) -->
+<button class="h-[64px] px-2.5 flex flex-col items-center justify-center rounded bg-[#FDECEA] border border-[#D32F2F] text-[#D32F2F] shadow-xs hover:bg-[#FCD8D8] transition">
+<div class="relative">
+<span class="text-sm font-bold tracking-tighter">ABC</span>
+<svg class="w-3.5 h-3.5 text-[#D32F2F] absolute -bottom-1 -right-2" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M5 13l4 4L19 7" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"></path></svg>
+</div>
+<span class="text-[10px] font-semibold mt-1 leading-tight text-center">Spelling &amp;<br/>Grammar</span>
+</button>
+<!-- Stacked Small Tools: Thesaurus, Translate, Language -->
+<div class="flex flex-col justify-between h-[64px] py-0.5">
+<button class="flex items-center space-x-1.5 px-1.5 py-0.5 hover:bg-slate-100 rounded text-slate-700 transition">
+<svg class="w-3.5 h-3.5 text-slate-600" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+<span class="text-[10.5px]">Thesaurus</span>
+</button>
+<button class="flex items-center space-x-1.5 px-1.5 py-0.5 hover:bg-slate-100 rounded text-slate-700 transition">
+<svg class="w-3.5 h-3.5 text-slate-600" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M3 5h12M9 3v2m1.048 9.5A18.022 18.022 0 016.412 9m6.088 9h7M11 21l5-10 5 10M12.751 5C11.783 10.77 8.07 15.61 3 18.129" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+<span class="text-[10.5px]">Translate</span>
+</button>
+<button class="flex items-center space-x-1.5 px-1.5 py-0.5 hover:bg-slate-100 rounded text-slate-700 transition">
+<svg class="w-3.5 h-3.5 text-slate-600" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9m-9 9a9 9 0 019-9" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+<span class="text-[10.5px]">Language</span>
+</button>
+</div>
+<span class="ribbon-group-title">Proofing</span>
+</div>
+<!-- Group 2: Comments -->
+<div class="ribbon-group-box">
+<button class="h-[64px] px-2 flex flex-col items-center justify-center rounded hover:bg-slate-100 text-slate-700 transition">
+<svg class="w-5 h-5 text-amber-500 mb-1" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+<span class="text-[10px] leading-tight text-center">New<br/>Comment</span>
+</button>
+<div class="flex flex-col justify-between h-[64px] py-0.5">
+<button class="flex items-center space-x-1.5 px-1.5 py-0.5 hover:bg-slate-100 rounded text-slate-700 transition">
+<svg class="w-3.5 h-3.5 text-slate-500" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+<span class="text-[10.5px]">Delete</span>
+</button>
+<button class="flex items-center space-x-1.5 px-1.5 py-0.5 hover:bg-slate-100 rounded text-slate-700 transition">
+<svg class="w-3.5 h-3.5 text-slate-500" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M15 19l-7-7 7-7" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+<span class="text-[10.5px]">Previous</span>
+</button>
+<button class="flex items-center space-x-1.5 px-1.5 py-0.5 hover:bg-slate-100 rounded text-slate-700 transition">
+<svg class="w-3.5 h-3.5 text-slate-500" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M9 5l7 7-7 7" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+<span class="text-[10.5px]">Next</span>
+</button>
+</div>
+<span class="ribbon-group-title">Comments</span>
+</div>
+<!-- Group 3: Protect -->
+<div class="ribbon-group-box">
+<div class="flex flex-col justify-center space-y-2 h-[64px]">
+<button class="flex items-center space-x-1.5 px-2 py-1 hover:bg-slate-100 rounded text-slate-700 transition">
+<svg class="w-4 h-4 text-slate-600" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+<span class="text-[10.5px]">Restrict Access</span>
+</button>
+<button class="flex items-center space-x-1.5 px-2 py-1 hover:bg-slate-100 rounded text-slate-700 transition">
+<svg class="w-4 h-4 text-slate-600" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M15 7a2 2 0 012 2m4 0a6 6 0 01-7.743 5.743L11 17H9v2H7v2H4a1 1 0 01-1-1v-2.586a1 1 0 01.293-.707l5.964-5.964A6 6 0 1121 9z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+<span class="text-[10.5px]">Encrypt with Password</span>
+</button>
+</div>
+<span class="ribbon-group-title">Protect</span>
+</div>
+<!-- Group 4: Ink -->
+<div class="ribbon-group-box">
+<button class="h-[64px] px-2 flex flex-col items-center justify-center rounded hover:bg-slate-100 text-slate-700 transition">
+<svg class="w-5 h-5 text-indigo-600 mb-1" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+<span class="text-[10px] leading-tight text-center">Start<br/>Inking</span>
+</button>
+<button class="h-[64px] px-2 flex flex-col items-center justify-center rounded hover:bg-slate-100 text-slate-700 transition">
+<svg class="w-5 h-5 text-slate-500 mb-1" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M13.875 18.825A10.05 10.05 0 0112 19c-4.478 0-8.268-2.943-9.543-7a9.97 9.97 0 011.563-3.029m5.858.908a3 3 0 114.243 4.243M9.878 9.878l4.242 4.242M9.88 9.88l-3.29-3.29m7.532 7.532l3.29 3.29M3 3l18 18" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+<span class="text-[10px] leading-tight text-center">Hide<br/>Ink</span>
+</button>
+<span class="ribbon-group-title">Ink</span>
+</div>
+</div>
+</section>
+<!-- END: Ribbon Bar -->
+<!-- BEGIN: Main Work Area (Left Sidebar + Center Canvas Workspace + Right Docked Panel) -->
+<main class="flex-1 flex overflow-hidden relative">
+<!-- BEGIN: Left Slide Thumbnail Sidebar (300px wide) -->
+<aside class="w-[300px] bg-white border-r border-[#C4CAD3] flex flex-col shrink-0 select-none" data-purpose="slide-thumbnails-sidebar">
+<!-- Sidebar Navigation Tabs -->
+<div class="h-9 border-b border-slate-200 flex items-center justify-between px-3">
+<div class="flex space-x-4 text-xs font-semibold">
+<span class="text-[#D32F2F] border-b-2 border-[#D32F2F] pb-1 cursor-pointer">Slides</span>
+<span class="text-slate-500 hover:text-slate-800 cursor-pointer">Outline</span>
+</div>
+<button class="text-slate-400 hover:text-slate-600" title="Collapse sidebar">
+<svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M6 18L18 6M6 6l12 12" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+</button>
+</div>
+<!-- Slide Thumbnails Container -->
+<div class="flex-1 overflow-y-auto p-4 space-x-0 space-y-4">
+<!-- Thumbnail Item 1 (Active) -->
+<div class="flex items-start space-x-2">
+<div class="flex items-center space-x-0.5 text-xs font-bold text-slate-700 w-5 pt-1">
+<span>1</span>
+<span class="text-[#D32F2F] text-[10px]">★</span>
+</div>
+<div class="flex-1 rounded-md border-2 border-[#D32F2F] bg-white p-2 shadow-sm relative group cursor-pointer aspect-[16/9] flex flex-col justify-start overflow-hidden">
+<span class="text-[9px] font-bold text-slate-800 truncate mb-1">Solar System</span>
+<div class="text-[6.5px] text-slate-500 leading-tight space-y-0.5">
+<div>• Sun</div>
+<div>• Plannet</div>
+<div>• Moons</div>
+</div>
+<!-- Checkmark badge in active thumbnail -->
+<div class="absolute top-1.5 right-1.5 bg-[#D32F2F] text-white rounded-full p-0.5">
+<svg class="w-2.5 h-2.5" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M5 13l4 4L19 7" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"></path></svg>
+</div>
+</div>
+</div>
+<!-- New Slide Button -->
+<div class="pl-7">
+<button class="w-full py-2.5 px-3 rounded border border-dashed border-[#C4CAD3] hover:border-[#D32F2F] hover:bg-red-50/50 text-xs font-medium text-slate-600 hover:text-[#D32F2F] flex items-center justify-center space-x-1.5 transition">
+<svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M12 4v16m8-8H4" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+<span>New Slide</span>
+</button>
+</div>
+</div>
+</aside>
+<!-- END: Left Slide Thumbnail Sidebar -->
+<!-- BEGIN: Center Canvas Workspace -->
+<section class="flex-1 bg-[#E9ECF0] overflow-hidden relative flex items-center justify-center p-8" data-purpose="slide-canvas-workspace">
+<!-- The Active 16:9 Presentation Slide -->
+<article class="w-[960px] h-[540px] bg-white rounded-sm shadow-xl relative p-14 flex flex-col justify-between" data-purpose="presentation-slide">
+<!-- Slide Upper Body: Title & Content -->
+<div>
+<!-- Title with Active Outline Box -->
+<div class="relative border border-dashed border-blue-400 p-2 -ml-2 mb-8">
+<!-- Corner & Edge Resize Handles -->
+<span class="w-2 h-2 bg-white border border-blue-600 absolute -top-1 -left-1"></span>
+<span class="w-2 h-2 bg-white border border-blue-600 absolute -top-1 left-1/2 -translate-x-1/2"></span>
+<span class="w-2 h-2 bg-white border border-blue-600 absolute -top-1 -right-1"></span>
+<span class="w-2 h-2 bg-white border border-blue-600 absolute top-1/2 -translate-y-1/2 -left-1"></span>
+<span class="w-2 h-2 bg-white border border-blue-600 absolute top-1/2 -translate-y-1/2 -right-1"></span>
+<span class="w-2 h-2 bg-white border border-blue-600 absolute -bottom-1 -left-1"></span>
+<span class="w-2 h-2 bg-white border border-blue-600 absolute -bottom-1 left-1/2 -translate-x-1/2"></span>
+<span class="w-2 h-2 bg-white border border-blue-600 absolute -bottom-1 -right-1"></span>
+<h1 class="text-4xl font-extrabold text-[#111111] tracking-tight">Solar System</h1>
+</div>
+<!-- Bullet List with Typo -->
+<ul class="text-3xl font-medium text-[#1F1F1F] space-y-5 ml-4">
+<li class="flex items-center space-x-3">
+<span class="w-2 h-2 rounded-full bg-[#D32F2F]"></span>
+<span>Sun</span>
+</li>
+<li class="flex items-center space-x-3">
+<span class="w-2 h-2 rounded-full bg-[#D32F2F]"></span>
+<!-- Word with Typo and Red Squiggly Underline -->
+<span class="wavy-underline cursor-pointer" title="Spelling error: Plannet">Plannet</span>
+</li>
+<li class="flex items-center space-x-3">
+<span class="w-2 h-2 rounded-full bg-[#D32F2F]"></span>
+<span>Moons</span>
+</li>
+</ul>
+</div>
+<!-- Slide Meta Label -->
+<footer class="text-right text-[10px] font-semibold tracking-wider text-slate-300 uppercase">
+            16:9 STANDARD WIDESCREEN
+          </footer>
+</article>
+<!-- BEGIN: Floating Modal Dialog: "Replace" -->
+<div class="absolute left-1/3 top-28 w-[400px] bg-white border border-[#A0AEC0] rounded-lg modal-shadow z-40 select-none" data-purpose="floating-replace-modal">
+<!-- Modal Window Header Bar -->
+<div class="h-9 bg-slate-100 rounded-t-lg border-b border-slate-200 px-3 flex items-center justify-between cursor-move">
+<span class="text-xs font-semibold text-slate-800 flex items-center space-x-1.5">
+<svg class="w-3.5 h-3.5 text-slate-600" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+<span>Replace</span>
+</span>
+<button class="text-slate-400 hover:text-slate-700 hover:bg-slate-200 rounded p-1 transition">
+<svg class="w-3 h-3" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M6 18L18 6M6 6l12 12" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+</button>
+</div>
+<!-- Modal Body -->
+<div class="p-4 space-y-3.5">
+<!-- Find What Field -->
+<div class="flex items-center text-xs">
+<label class="w-24 text-slate-700 font-medium shrink-0" for="find-what-input">Find what:</label>
+<input class="flex-1 h-7 text-xs border border-slate-300 rounded px-2.5 py-1 focus:ring-1 focus:ring-[#D32F2F] focus:border-[#D32F2F] bg-slate-50 font-medium text-slate-900" id="find-what-input" type="text" value="Plannet"/>
+</div>
+<!-- Replace With Field -->
+<div class="flex items-center text-xs">
+<label class="w-24 text-slate-700 font-medium shrink-0" for="replace-with-input">Replace with:</label>
+<input class="flex-1 h-7 text-xs border border-slate-300 rounded px-2.5 py-1 focus:ring-1 focus:ring-[#D32F2F] focus:border-[#D32F2F] bg-white font-medium text-slate-900" id="replace-with-input" type="text" value="Planet"/>
+</div>
+<!-- Options Checkboxes -->
+<div class="pt-1 pl-24 space-y-1.5 text-xs text-slate-600">
+<label class="flex items-center space-x-2 cursor-pointer">
+<input class="rounded text-[#D32F2F] focus:ring-[#D32F2F] h-3.5 w-3.5 border-slate-300" type="checkbox"/>
+<span>Match case</span>
+</label>
+<label class="flex items-center space-x-2 cursor-pointer">
+<input checked="" class="rounded text-[#D32F2F] focus:ring-[#D32F2F] h-3.5 w-3.5 border-slate-300" type="checkbox"/>
+<span>Find whole words only</span>
+</label>
+</div>
+<!-- Action Buttons Row -->
+<div class="pt-2 flex items-center justify-end space-x-2">
+<button class="h-7 px-3 text-xs font-medium border border-slate-300 bg-slate-50 hover:bg-slate-100 rounded text-slate-700 shadow-xs transition">
+                Find Next
+              </button>
+<button class="h-7 px-3 text-xs font-semibold border border-[#D32F2F] bg-red-50 text-[#D32F2F] hover:bg-red-100 rounded shadow-xs transition">
+                Replace
+              </button>
+<button class="h-7 px-3 text-xs font-medium border border-slate-300 bg-slate-50 hover:bg-slate-100 rounded text-slate-700 shadow-xs transition">
+                Replace All
+              </button>
+<button class="h-7 px-3 text-xs font-medium border border-slate-300 bg-white hover:bg-slate-100 rounded text-slate-600 shadow-xs transition">
+                Close
+              </button>
+</div>
+</div>
+</div>
+<!-- END: Floating Modal Dialog: "Replace" -->
+</section>
+<!-- END: Center Canvas Workspace -->
+<!-- BEGIN: Right Docked Pane ("Spelling", 320px wide) -->
+<aside class="w-[320px] bg-white border-l border-[#C4CAD3] flex flex-col shrink-0 panel-shadow select-none" data-purpose="docked-spelling-panel">
+<!-- Pane Header -->
+<div class="h-10 px-4 border-b border-slate-200 flex items-center justify-between">
+<div class="flex items-center space-x-2">
+<svg class="w-4 h-4 text-[#D32F2F]" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+<h2 class="text-xs font-bold text-slate-800">Spelling</h2>
+</div>
+<div class="flex items-center space-x-1">
+<button class="p-1 hover:bg-slate-100 rounded text-slate-400 hover:text-slate-600" title="Pin / Collapse">
+<svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M19 9l-7 7-7-7" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+</button>
+<button class="p-1 hover:bg-slate-100 rounded text-slate-400 hover:text-slate-600" title="Close Panel">
+<svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M6 18L18 6M6 6l12 12" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+</button>
+</div>
+</div>
+<!-- Pane Content Area -->
+<div class="flex-1 overflow-y-auto p-4 space-y-5 text-xs">
+<!-- Section 1: Misspelled Word Card -->
+<div class="space-y-1.5">
+<div class="flex items-center justify-between text-[11px] font-semibold text-slate-500">
+<span>Not in Dictionary</span>
+<span class="px-1.5 py-0.2 bg-red-100 text-[#D32F2F] text-[10px] rounded font-bold">Typo</span>
+</div>
+<div class="bg-red-50/60 border border-red-200 rounded p-2.5">
+<p class="text-sm font-bold text-[#D32F2F] tracking-wide mb-1">Plannet</p>
+<p class="text-[11px] text-slate-600 leading-normal">
+                Context: “• <span class="font-bold underline decoration-[#D32F2F]">Plannet</span>”
+              </p>
+</div>
+</div>
+<!-- Section 2: Suggestions List -->
+<div class="space-y-1.5">
+<label class="block text-[11px] font-semibold text-slate-600">Suggestions:</label>
+<div class="border border-slate-200 rounded overflow-hidden divide-y divide-slate-100 bg-white shadow-xs">
+<!-- Item 1: Selected Suggestion -->
+<div class="px-3 py-2 bg-blue-50 border-l-4 border-l-[#D32F2F] flex items-center justify-between cursor-pointer">
+<span class="font-bold text-slate-900">Planet</span>
+<span class="text-[10px] font-medium text-slate-500 bg-white border border-slate-200 px-1.5 py-0.5 rounded">Primary</span>
+</div>
+<!-- Item 2 -->
+<div class="px-3 py-2 hover:bg-slate-50 flex items-center justify-between cursor-pointer text-slate-700">
+<span>Planes</span>
+</div>
+<!-- Item 3 -->
+<div class="px-3 py-2 hover:bg-slate-50 flex items-center justify-between cursor-pointer text-slate-700">
+<span>Planets</span>
+</div>
+</div>
+</div>
+<!-- Section 3: Action Buttons Stack -->
+<div class="space-y-2 pt-1">
+<div class="grid grid-cols-2 gap-2">
+<button class="h-8 bg-[#D32F2F] hover:bg-red-700 text-white font-semibold rounded text-xs shadow-xs transition flex items-center justify-center">
+                Change
+              </button>
+<button class="h-8 border border-slate-300 hover:bg-slate-50 text-slate-700 font-medium rounded text-xs transition flex items-center justify-center">
+                Change All
+              </button>
+</div>
+<div class="grid grid-cols-2 gap-2">
+<button class="h-8 border border-slate-300 hover:bg-slate-50 text-slate-700 font-medium rounded text-xs transition flex items-center justify-center">
+                Ignore
+              </button>
+<button class="h-8 border border-slate-300 hover:bg-slate-50 text-slate-700 font-medium rounded text-xs transition flex items-center justify-center">
+                Ignore All
+              </button>
+</div>
+<button class="w-full h-8 mt-1 border border-dashed border-slate-300 hover:border-slate-400 text-slate-700 hover:bg-slate-50 rounded text-xs font-medium transition flex items-center justify-center space-x-1.5">
+<svg class="w-3.5 h-3.5 text-slate-500" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M12 6v6m0 0v6m0-6h6m-6 0H6" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+<span>Add to Dictionary</span>
+</button>
+</div>
+<!-- Section 4: Options -->
+<div class="pt-4 border-t border-slate-200">
+<label class="flex items-center space-x-2 cursor-pointer text-xs text-slate-600">
+<input checked="" class="rounded text-[#D32F2F] focus:ring-[#D32F2F] h-3.5 w-3.5 border-slate-300" type="checkbox"/>
+<span>Check grammar with spelling</span>
+</label>
+</div>
+</div>
+<!-- Pane Footer Action -->
+<div class="p-3 border-t border-slate-200 bg-slate-50 text-[11px] text-slate-500 flex justify-between items-center">
+<button class="hover:underline text-slate-600">Reset Options</button>
+<span>Auto-applied</span>
+</div>
+</aside>
+<!-- END: Right Docked Pane ("Spelling") -->
+</main>
+<!-- END: Main Work Area -->
+<!-- BEGIN: Notes Drawer Collapse Bar -->
+<div class="h-6 bg-slate-100 border-t border-[#C4CAD3] px-3 flex items-center justify-between text-[11px] text-slate-600 select-none">
+<div class="flex items-center space-x-1.5 cursor-pointer hover:text-slate-900">
+<svg class="w-3 h-3 text-slate-500" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M19 9l-7 7-7-7" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+<span>Click to add notes</span>
+</div>
+<div class="hover:text-slate-900 cursor-pointer">
+        Comments (0)
+      </div>
+</div>
+<!-- END: Notes Drawer Collapse Bar -->
+<!-- BEGIN: Application Status Bar -->
+<footer class="h-[28px] bg-[#F1F3F5] border-t border-[#C4CAD3] px-3 flex items-center justify-between text-[11px] text-slate-600 select-none shrink-0" data-purpose="app-statusbar">
+<!-- Left Metadata & Proofing Indicators -->
+<div class="flex items-center space-x-4">
+<span class="hover:text-slate-900 cursor-pointer">Slide 1 of 1</span>
+<span class="text-slate-300">|</span>
+<span class="hover:text-slate-900 cursor-pointer">Office Theme</span>
+<span class="text-slate-300">|</span>
+<span class="hover:text-slate-900 cursor-pointer">English (United States)</span>
+<span class="text-slate-300">|</span>
+<div class="flex items-center space-x-1 text-[#D32F2F] font-medium" title="Proofing errors found">
+<svg class="w-3.5 h-3.5 text-[#D32F2F]" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+<span>Proofing error detected</span>
+</div>
+</div>
+<!-- Right Zoom & View Controls -->
+<div class="flex items-center space-x-3">
+<!-- View Layout Buttons -->
+<div class="flex items-center space-x-1 text-slate-500 mr-2">
+<!-- Normal View (Active) -->
+<button class="p-1 rounded bg-slate-200 text-slate-800" title="Normal">
+<svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewbox="0 0 24 24"><rect height="18" rx="1" stroke-width="2" width="18" x="3" y="3"></rect><path d="M3 9h18M9 21V9" stroke-width="2"></path></svg>
+</button>
+<!-- Slide Sorter -->
+<button class="p-1 rounded hover:bg-slate-200 text-slate-600" title="Slide Sorter">
+<svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewbox="0 0 24 24"><rect height="7" rx="1" stroke-width="2" width="7" x="3" y="3"></rect><rect height="7" rx="1" stroke-width="2" width="7" x="14" y="3"></rect><rect height="7" rx="1" stroke-width="2" width="7" x="14" y="14"></rect><rect height="7" rx="1" stroke-width="2" width="7" x="3" y="14"></rect></svg>
+</button>
+<!-- Reading View -->
+<button class="p-1 rounded hover:bg-slate-200 text-slate-600" title="Reading View">
+<svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewbox="0 0 24 24"><rect height="14" rx="1" stroke-width="2" width="18" x="3" y="5"></rect></svg>
+</button>
+<!-- Slide Show -->
+<button class="p-1 rounded hover:bg-slate-200 text-slate-600" title="Slide Show">
+<svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+</button>
+</div>
+<!-- Zoom Controls -->
+<button class="text-xs font-bold text-slate-500 hover:text-slate-800" title="Zoom Out">-</button>
+<div class="w-24 relative flex items-center">
+<input class="w-full h-1 bg-slate-300 rounded-lg appearance-none cursor-pointer accent-[#D32F2F]" max="200" min="20" type="range" value="66"/>
+</div>
+<button class="text-xs font-bold text-slate-500 hover:text-slate-800" title="Zoom In">+</button>
+<span class="w-8 text-right font-medium text-slate-700">66%</span>
+<!-- Fit Slide to Current Window Button -->
+<button class="p-0.5 hover:bg-slate-200 rounded text-slate-600 ml-1" title="Fit slide to current window">
+<svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M4 8V4m0 0h4M4 4l5 5m11-5h-4m4 0v4m0 0l-5-5m-5 11l-5 5m0 0h4m-4 0v-4m16 4v-4m0 4l-5-5" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+</button>
+</div>
+</footer>
+<!-- END: Application Status Bar -->
+</div>
+<!-- END: Application Container -->
+</body></html>

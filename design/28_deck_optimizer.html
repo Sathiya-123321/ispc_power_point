@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+
+<html class="h-full" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Presentation1 - ISPC POWER POINT - Deck Optimizer</title>
+<!-- Tailwind CSS CDN -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Tailwind Configuration -->
+<script id="tailwind-config">
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            ppt: {
+              50: '#FDF2F2',
+              100: '#FDE8E8',
+              500: '#E02424',
+              600: '#D32F2F',
+              700: '#B71C1C',
+              800: '#9B1C1C',
+              900: '#771D1D'
+            },
+            win: {
+              bg: '#F3F4F6',
+              border: '#E5E7EB',
+              panel: '#FAFAFA',
+              dark: '#1E1E24'
+            }
+          },
+          fontFamily: {
+            sans: ['Segoe UI', 'system-ui', '-apple-system', 'sans-serif'],
+            mono: ['Cascadia Code', 'Consolas', 'monospace']
+          }
+        }
+      }
+    }
+  </script>
+<!-- Custom UI Styles -->
+<style data-purpose="desktop-styling">
+    /* Custom scrollbar for desktop app aesthetic */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #CBD5E1;
+      border-radius: 3px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #94A3B8;
+    }
+    .slide-canvas-shadow {
+      box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.12), 0 8px 10px -6px rgba(0, 0, 0, 0.08);
+    }
+    .comment-pin-pulse {
+      animation: pin-pulse 2.2s infinite ease-in-out;
+    }
+    @keyframes pin-pulse {
+      0%, 100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(211, 47, 47, 0.45); }
+      50% { transform: scale(1.08); box-shadow: 0 0 0 6px rgba(211, 47, 47, 0); }
+    }
+  </style>
+<meta content="web_dashboard" name="shell-type"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/></head>
+<body class="h-screen w-screen overflow-hidden bg-[#F3F4F6] text-slate-800 flex flex-col font-sans select-none text-[13px] antialiased">
+<!-- BEGIN: WindowFrameTitleBar -->
+<header class="bg-[#18191B] text-slate-300 h-9 flex items-center justify-between px-2 shrink-0 border-b border-zinc-800 text-xs"><div class="flex items-center space-x-2"><span class="bg-ppt-600 text-white font-bold px-1.5 py-0.5 rounded text-[10px] tracking-wide uppercase mr-1">28 DECK OPTIMIZER</span><span class="text-zinc-400 text-[11px] border-r border-zinc-700 pr-2">ISPC POWER POINT Desktop Environment (1920×1080) • Deck Compression &amp; Asset Optimization Engine</span><div class="w-5 h-5 bg-ppt-600 rounded flex items-center justify-center font-black text-white text-[11px] shadow-sm ml-1">P</div><div class="flex items-center space-x-1 pl-1 text-zinc-400"><button class="p-1 hover:text-white hover:bg-zinc-800 rounded transition-colors" title="Save (Ctrl+S)"><svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M8 7H5a2 2 0 00-2 2v9a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-3m-1 4l-3 3m0 0l-3-3m3 3V4" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg></button><button class="p-1 hover:text-white hover:bg-zinc-800 rounded transition-colors" title="Undo (Ctrl+Z)"><svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M3 10h10a5 5 0 015 5v2M3 10l6-6M3 10l6 6" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg></button><button class="p-1 hover:text-white hover:bg-zinc-800 rounded transition-colors" title="Redo (Ctrl+Y)"><svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M21 10H11a5 5 0 00-5 5v2m15-7l-6-6m6 6l-6 6" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg></button></div><div class="flex items-center space-x-2 ml-2 pl-2 border-l border-zinc-700"><span class="text-zinc-200 font-semibold text-[11px]">Presentation1 - ISPC POWER POINT</span><div class="flex items-center text-[10px] bg-emerald-950/70 border border-emerald-600/40 text-emerald-400 px-2 py-0.5 rounded-full font-mono"><span class="w-1.5 h-1.5 rounded-full bg-emerald-400 mr-1.5 animate-pulse"></span>Analysis Complete: 42 MB Deck Size</div></div></div><div class="w-96 max-w-md"><div class="relative flex items-center"><svg class="w-3.5 h-3.5 absolute left-2.5 text-zinc-400 pointer-events-none" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg><input class="w-full bg-zinc-800/90 border border-zinc-700/80 text-zinc-200 pl-8 pr-3 py-1 text-xs rounded focus:outline-none focus:border-ppt-500 focus:ring-1 focus:ring-ppt-500 placeholder-zinc-400" placeholder="Search for tools, slides, or export formats (Ctrl+K)" type="text"/></div></div><div class="flex items-center space-x-3"><div class="hidden xl:flex items-center text-[11px] text-zinc-300 bg-zinc-800/70 border border-zinc-700/60 px-2.5 py-0.5 rounded"><span class="w-2 h-2 rounded-full bg-emerald-500 mr-1.5"></span><span>Cloud Relay: Synced</span></div><div class="flex items-center -space-x-1.5"><div class="w-6 h-6 rounded-full bg-indigo-600 text-white text-[10px] font-semibold flex items-center justify-center ring-2 ring-zinc-900 shadow" title="Sarah K. (Design Lead)">SK</div><div class="w-6 h-6 rounded-full bg-amber-600 text-white text-[10px] font-semibold flex items-center justify-center ring-2 ring-zinc-900 shadow" title="Alex M. (Host)">AM</div></div><button class="bg-ppt-600 hover:bg-ppt-700 text-white px-2.5 py-1 rounded flex items-center space-x-1.5 text-xs font-medium shadow-sm transition"><svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg><span>Share</span></button><div class="flex items-center pl-2 border-l border-zinc-700 space-x-1 text-zinc-400"><button class="w-7 h-6 flex items-center justify-center hover:bg-zinc-800 hover:text-white rounded transition"><span class="w-2.5 h-[1.5px] bg-current"></span></button><button class="w-7 h-6 flex items-center justify-center hover:bg-zinc-800 hover:text-white rounded transition"><span class="w-2.5 h-2.5 border border-current"></span></button><button class="w-7 h-6 flex items-center justify-center hover:bg-red-600 hover:text-white rounded transition"><svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M6 18L18 6M6 6l12 12" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg></button></div></div></header>
+<!-- END: WindowFrameTitleBar -->
+<!-- BEGIN: RibbonMenuAndToolbar -->
+<section class="bg-white border-b border-slate-200 shrink-0 shadow-sm" data-purpose="office-ribbon"><nav class="flex items-center space-x-1 px-3 pt-1 border-b border-slate-100 text-[12px] font-medium text-slate-600"><button class="px-3 py-1 bg-ppt-600 text-white font-semibold rounded-t shadow-xs flex items-center space-x-1"><span>File</span><span class="text-[9px] bg-ppt-700 px-1 py-0.2 rounded font-mono">Optimizer</span></button><button class="px-3 py-1 hover:text-slate-900 hover:bg-slate-100 rounded-t">Home</button><button class="px-3 py-1 hover:text-slate-900 hover:bg-slate-100 rounded-t">Insert</button><button class="px-3 py-1 hover:text-slate-900 hover:bg-slate-100 rounded-t">Design</button><button class="px-3 py-1 hover:text-slate-900 hover:bg-slate-100 rounded-t">Animations</button><button class="px-3 py-1 hover:text-slate-900 hover:bg-slate-100 rounded-t">Slide Show</button><button class="px-3 py-1 hover:text-slate-900 hover:bg-slate-100 rounded-t">Review &amp; Accessibility</button><button class="px-3 py-1 hover:text-slate-900 hover:bg-slate-100 rounded-t">View</button><button class="px-3 py-1 hover:text-slate-900 hover:bg-slate-100 rounded-t text-slate-500">Live Poll &amp; Q&amp;A</button></nav><div class="h-16 px-4 py-1.5 flex items-center space-x-4 overflow-x-auto text-[11px] text-slate-700 bg-gradient-to-b from-white to-slate-50/70"><div class="flex items-center space-x-2 pr-3 border-r border-slate-200"><button class="flex flex-col items-center justify-center px-2.5 py-1 rounded bg-ppt-50 text-ppt-700 border border-ppt-300 font-semibold shadow-xs"><div class="relative flex items-center justify-center"><svg class="w-5 h-5 text-ppt-600" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg><span class="absolute -top-1 -right-2 bg-amber-500 text-white font-bold text-[9px] px-1 rounded-full">4</span></div><span class="text-[10px] mt-0.5">Check Accessibility</span></button><button class="flex flex-col items-center justify-center p-1 rounded hover:bg-slate-100 text-slate-700 w-16 text-center group"><svg class="w-5 h-5 text-slate-600 group-hover:text-ppt-600" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg><span class="text-[10px] mt-0.5 leading-tight">Inspect Deck</span></button></div><div class="flex items-center space-x-2 pr-3 border-r border-slate-200"><button class="flex flex-col items-center justify-center p-1 rounded hover:bg-slate-100 text-slate-700 w-16 text-center group"><svg class="w-5 h-5 text-slate-600 group-hover:text-ppt-600" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg><span class="text-[10px] mt-0.5 leading-tight">Alt Text Pane</span></button><button class="flex flex-col items-center justify-center p-1 rounded hover:bg-slate-100 text-slate-700 w-16 text-center group"><svg class="w-5 h-5 text-slate-600 group-hover:text-ppt-600" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M4 6h16M4 10h16M4 14h16M4 18h16" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg><span class="text-[10px] mt-0.5 leading-tight">Reading Order</span></button><button class="flex flex-col items-center justify-center p-1 rounded hover:bg-slate-100 text-slate-700 w-20 text-center group"><svg class="w-5 h-5 text-slate-600 group-hover:text-ppt-600" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path><path d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg><span class="text-[10px] mt-0.5 leading-tight">Contrast Ratio</span></button></div><div class="flex items-center space-x-2"><button class="flex flex-col items-center justify-center p-1 rounded hover:bg-slate-100 text-slate-700 w-16 text-center group"><svg class="w-5 h-5 text-slate-600 group-hover:text-ppt-600" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg><span class="text-[10px] mt-0.5 leading-tight">Export Report</span></button></div></div></section>
+<!-- END: RibbonMenuAndToolbar -->
+<!-- BEGIN: MainThreeColumnWorkspace -->
+<main class="flex-1 flex overflow-hidden bg-slate-200/80 relative"><div class="flex flex-col w-full h-full relative overflow-hidden select-none font-sans">
+<!-- DIMMED BACKGROUND DESKTOP CANVAS (Slide Editor Context behind modal) -->
+<div class="absolute inset-0 flex flex-row pointer-events-none opacity-45 filter blur-[1.5px] scale-[0.998] transition-all">
+<!-- Left Slide Thumbnail Rail -->
+<div class="w-64 bg-slate-100 flex flex-col p-3 space-y-3 shrink-0">
+<div class="flex items-center justify-between pb-2 text-[11px] text-slate-500 font-medium">
+<span>SLIDES (12)</span>
+<span>OUTLINE</span>
+</div>
+<!-- Thumb 1 -->
+<div class="bg-white rounded-lg p-2.5 shadow-sm space-y-1.5 opacity-80">
+<div class="flex items-center justify-between text-[10px] text-slate-400">
+<span class="font-bold">1</span>
+<span>Title Deck</span>
+</div>
+<div class="h-20 bg-slate-900 rounded flex flex-col justify-center items-center text-white p-2 text-center">
+<div class="h-2 w-16 bg-white/80 rounded mb-1"></div>
+<div class="h-1.5 w-24 bg-white/40 rounded"></div>
+</div>
+</div>
+<!-- Thumb 2 -->
+<div class="bg-white rounded-lg p-2.5 shadow-sm space-y-1.5 opacity-80">
+<div class="flex items-center justify-between text-[10px] text-slate-400">
+<span class="font-bold">2</span>
+<span>Mission Parameters</span>
+</div>
+<div class="h-20 bg-slate-800 rounded p-2 flex flex-col justify-between">
+<div class="h-2 w-12 bg-white/80 rounded"></div>
+<div class="space-y-1">
+<div class="h-1 w-full bg-white/30 rounded"></div>
+<div class="h-1 w-4/5 bg-white/30 rounded"></div>
+</div>
+</div>
+</div>
+<!-- Thumb 3 (Active) -->
+<div class="bg-white rounded-lg p-2.5 shadow-md ring-2 ring-red-500 space-y-1.5">
+<div class="flex items-center justify-between text-[10px] text-red-600 font-semibold">
+<span class="font-bold">3</span>
+<span>Active: Solar Trajectory</span>
+</div>
+<div class="h-20 bg-gradient-to-br from-slate-950 via-indigo-950 to-slate-900 rounded p-2 relative overflow-hidden flex flex-col justify-between">
+<div class="h-2 w-20 bg-amber-300/90 rounded"></div>
+<div class="w-10 h-10 rounded-full border border-amber-400/40 absolute -right-2 -bottom-2 flex items-center justify-center">
+<div class="w-4 h-4 rounded-full bg-amber-400"></div>
+</div>
+</div>
+</div>
+<!-- Thumb 4 -->
+<div class="bg-white rounded-lg p-2.5 shadow-sm space-y-1.5 opacity-80">
+<div class="flex items-center justify-between text-[10px] text-slate-400">
+<span class="font-bold">4</span>
+<span>Payload Allocation</span>
+</div>
+<div class="h-20 bg-slate-800 rounded p-2 flex flex-col justify-between">
+<div class="h-2 w-14 bg-white/80 rounded"></div>
+<div class="h-4 w-full bg-white/20 rounded"></div>
+</div>
+</div>
+</div>
+<!-- Center Canvas Area -->
+<div class="flex-1 bg-slate-200/90 p-8 flex items-center justify-center">
+<div class="w-[840px] aspect-[16/9] bg-gradient-to-br from-slate-950 via-slate-900 to-indigo-950 rounded-xl shadow-2xl p-10 flex flex-col justify-between text-white relative">
+<div class="flex justify-between items-start">
+<div>
+<span class="text-xs uppercase tracking-widest text-amber-400 font-mono">ISPC Deep Space Exploration</span>
+<h1 class="text-3xl font-extrabold tracking-tight mt-1 text-slate-100">Planetary Trajectory &amp; Solar Ingestion</h1>
+</div>
+<span class="text-xs px-2.5 py-1 rounded bg-white/10 font-mono text-slate-300">Slide 03 // 12</span>
+</div>
+<div class="grid grid-cols-3 gap-6 my-auto">
+<div class="bg-white/5 p-4 rounded-lg backdrop-blur">
+<span class="text-[11px] text-slate-400">Perihelion Dist.</span>
+<p class="text-xl font-bold text-amber-300 mt-1">0.42 AU</p>
+</div>
+<div class="bg-white/5 p-4 rounded-lg backdrop-blur">
+<span class="text-[11px] text-slate-400">Telemetry Drift</span>
+<p class="text-xl font-bold text-emerald-300 mt-1">±0.0028°</p>
+</div>
+<div class="bg-white/5 p-4 rounded-lg backdrop-blur">
+<span class="text-[11px] text-slate-400">Scan Delta</span>
+<p class="text-xl font-bold text-sky-300 mt-1">4.2 GHz</p>
+</div>
+</div>
+<div class="flex items-center justify-between text-xs text-slate-400">
+<span>Flight Vector: Venus Grav-Assist v2</span>
+<span>Target Window: Q3 2028</span>
+</div>
+</div>
+</div>
+</div>
+<!-- SCRIM OVERLAY -->
+<div class="absolute inset-0 bg-slate-950/45 backdrop-blur-[2px] z-10 flex items-center justify-center p-4">
+<!-- WINDOW DIALOG (Modal: Import & Insert Content) -->
+<div class="w-[1040px] max-h-[92vh] bg-white rounded-xl shadow-2xl flex flex-col overflow-hidden text-slate-800 animate-in fade-in zoom-in-95 duration-200">
+<!-- MODAL TITLEBAR -->
+<div class="bg-slate-50 px-5 py-3.5 flex items-center justify-between shrink-0">
+<div class="flex items-center space-x-3">
+<div class="w-8 h-8 rounded-lg bg-red-600 text-white flex items-center justify-center shadow-md">
+<span class="material-symbols-outlined text-[19px]">file_download</span>
+</div>
+<div>
+<div class="flex items-center space-x-2">
+<h2 class="text-sm font-bold tracking-tight text-slate-900">Import &amp; Insert Content</h2>
+<span class="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-red-100 text-red-700">Multi-Source</span>
+</div>
+<p class="text-[11px] text-slate-500">Ingest files, convert structured outlines into formatted slides, or fetch mobile scan pages</p>
+</div>
+</div>
+<div class="flex items-center space-x-2">
+<button class="p-1.5 rounded-md hover:bg-slate-200 text-slate-400 hover:text-slate-700 transition" title="Help &amp; Documentation">
+<span class="material-symbols-outlined text-[18px]">help_outline</span>
+</button>
+<button class="p-1.5 rounded-md hover:bg-red-50 text-slate-400 hover:text-red-600 transition" title="Close Window (Esc)">
+<span class="material-symbols-outlined text-[18px]">close</span>
+</button>
+</div>
+</div>
+<!-- MODAL BODY CONTAINER -->
+<div class="flex-1 overflow-y-auto px-6 py-4 space-y-4">
+<!-- 1. TOP SECTION: Drop Zone -->
+<div class="rounded-xl p-5 bg-slate-50/80 hover:bg-red-50/30 transition-colors flex flex-col items-center justify-center text-center relative group">
+<div class="w-12 h-12 rounded-full bg-white shadow-sm flex items-center justify-center text-red-600 mb-2 group-hover:scale-105 transition-transform">
+<span class="material-symbols-outlined text-2xl">cloud_upload</span>
+</div>
+<p class="text-sm font-semibold text-slate-800">
+            Drop <span class="text-red-700 font-bold">.pptx</span>, PDF, Word or images here to import
+          </p>
+<p class="text-[11px] text-slate-500 mt-0.5">Supports drag and drop up to 250 MB per file • Automatically preserves master layouts</p>
+<div class="flex items-center space-x-3 mt-3">
+<button class="px-3.5 py-1.5 bg-white hover:bg-slate-100 text-slate-700 rounded-lg shadow-sm text-xs font-semibold flex items-center space-x-1.5 transition">
+<span class="material-symbols-outlined text-sm text-slate-500">folder_open</span>
+<span>Browse Files</span>
+</button>
+<div class="flex items-center space-x-1.5">
+<span class="text-[10px] font-mono font-medium px-2 py-0.5 rounded bg-white text-slate-600 shadow-xs">.pptx</span>
+<span class="text-[10px] font-mono font-medium px-2 py-0.5 rounded bg-white text-slate-600 shadow-xs">.pdf</span>
+<span class="text-[10px] font-mono font-medium px-2 py-0.5 rounded bg-white text-slate-600 shadow-xs">.docx</span>
+<span class="text-[10px] font-mono font-medium px-2 py-0.5 rounded bg-white text-slate-600 shadow-xs">.png / .jpg</span>
+<span class="text-[10px] font-mono font-medium px-2 py-0.5 rounded bg-white text-slate-600 shadow-xs">.md</span>
+</div>
+</div>
+</div>
+<!-- 2. TWO-COLUMN SPLIT SECTION -->
+<div class="grid grid-cols-12 gap-4">
+<!-- COLUMN 1: Outline to Slides (Auto-Generate) [Col 1-6] -->
+<div class="col-span-6 bg-slate-50/70 rounded-xl p-4 flex flex-col justify-between space-y-3">
+<div>
+<div class="flex items-center justify-between">
+<div class="flex items-center space-x-1.5">
+<span class="material-symbols-outlined text-red-600 text-[18px]">format_list_bulleted</span>
+<h3 class="text-xs font-bold text-slate-900 tracking-tight">Outline to Slides (Auto-Generate)</h3>
+</div>
+<span class="text-[10px] px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 font-semibold font-mono flex items-center space-x-1">
+<span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-ping"></span>
+<span>Live Parser</span>
+</span>
+</div>
+<p class="text-[11px] text-slate-500 mt-0.5">Type or paste markdown/text lines. Indented bullets become slide bullet points.</p>
+</div>
+<!-- Outline Editor + Miniature Live Slide Preview -->
+<div class="grid grid-cols-12 gap-3 items-stretch">
+<!-- Text Area Input -->
+<div class="col-span-7 flex flex-col">
+<textarea class="w-full h-44 bg-white rounded-lg p-2.5 font-mono text-[11px] text-slate-700 leading-relaxed shadow-sm resize-none focus:outline-none focus:ring-1 focus:ring-red-500" spellcheck="false"># Mission Objectives
+  - Deep space telemetry mapping
+  - Atmospheric probe deployment
+# Planetary Composition
+  - Core density and magnetic field
+  - Atmospheric scale height
+# Flight Trajectory
+  - Gravity assist vector at Venus
+  - Orbital insertion window 2028</textarea>
+<div class="flex items-center justify-between mt-1.5 px-1">
+<span class="text-[10px] font-medium text-emerald-700 flex items-center space-x-1">
+<span class="material-symbols-outlined text-[12px]">check_circle</span>
+<span>3 slides will be created from outline</span>
+</span>
+<span class="text-[10px] text-slate-400 font-mono">35 words</span>
+</div>
+</div>
+<!-- Miniature Live Preview Strip -->
+<div class="col-span-5 bg-white rounded-lg p-2 shadow-sm flex flex-col justify-between space-y-2">
+<span class="text-[10px] font-bold text-slate-500 uppercase tracking-wider">Instant Preview</span>
+<div class="space-y-1.5 overflow-y-auto max-h-[140px] pr-1">
+<!-- Generated Slide 1 -->
+<div class="bg-slate-900 text-white rounded p-1.5 text-[9px] shadow-xs">
+<div class="font-bold text-amber-300 truncate">1. Mission Objectives</div>
+<div class="mt-0.5 text-slate-300 text-[8px] space-y-0.5 pl-1.5">
+<div class="truncate">• Deep space telemetry mapping</div>
+<div class="truncate">• Atmospheric probe deploy...</div>
+</div>
+</div>
+<!-- Generated Slide 2 -->
+<div class="bg-slate-800 text-white rounded p-1.5 text-[9px] shadow-xs">
+<div class="font-bold text-sky-300 truncate">2. Planetary Composition</div>
+<div class="mt-0.5 text-slate-300 text-[8px] space-y-0.5 pl-1.5">
+<div class="truncate">• Core density &amp; magnetic...</div>
+<div class="truncate">• Atmospheric scale height</div>
+</div>
+</div>
+<!-- Generated Slide 3 -->
+<div class="bg-indigo-950 text-white rounded p-1.5 text-[9px] shadow-xs">
+<div class="font-bold text-emerald-300 truncate">3. Flight Trajectory</div>
+<div class="mt-0.5 text-slate-300 text-[8px] space-y-0.5 pl-1.5">
+<div class="truncate">• Gravity assist vector Venus</div>
+<div class="truncate">• Orbital insertion 2028</div>
+</div>
+</div>
+</div>
+<div class="text-[9px] text-center text-slate-400 bg-slate-50 py-1 rounded">
+                  Theme: Office Default (Dark Deck)
+                </div>
+</div>
+</div>
+<!-- Outline helper buttons -->
+<div class="flex items-center justify-between text-[11px] pt-1">
+<div class="flex items-center space-x-2">
+<button class="text-xs text-red-600 hover:text-red-700 font-medium">Load Template Outline</button>
+<span class="text-slate-300">•</span>
+<button class="text-xs text-slate-500 hover:text-slate-700">Clear</button>
+</div>
+<span class="text-[10px] text-slate-400">Tab / 2 Spaces = Sub-bullet</span>
+</div>
+</div>
+<!-- COLUMN 2: Insert from Scanner App (Mobile Bridge) [Col 7-12] -->
+<div class="col-span-6 bg-slate-50/70 rounded-xl p-4 flex flex-col justify-between space-y-3">
+<div>
+<div class="flex items-center justify-between">
+<div class="flex items-center space-x-1.5">
+<span class="material-symbols-outlined text-red-600 text-[18px]">document_scanner</span>
+<h3 class="text-xs font-bold text-slate-900 tracking-tight">Insert from Scanner App (Mobile Bridge)</h3>
+</div>
+<span class="text-[10px] px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-700 font-semibold font-mono flex items-center space-x-1">
+<span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+<span>4 Pages Available</span>
+</span>
+</div>
+<p class="text-[11px] text-slate-500 mt-0.5">Directly synced from paired mobile device <span class="font-medium text-slate-700">"iPhone 15 Pro — Sarah's Scanner"</span></p>
+</div>
+<!-- List of Scanned Document Pages -->
+<div class="space-y-2 h-44 overflow-y-auto pr-1">
+<!-- Item 1 [Checked] -->
+<label class="flex items-center justify-between p-2 rounded-lg bg-white hover:bg-slate-100/80 shadow-xs cursor-pointer transition">
+<div class="flex items-center space-x-2.5 min-w-0">
+<input checked="" class="w-4 h-4 rounded text-red-600 focus:ring-0 focus:ring-offset-0 cursor-pointer" type="checkbox"/>
+<div class="w-8 h-8 rounded bg-slate-100 overflow-hidden shrink-0 flex items-center justify-center">
+<img class="w-full h-full object-cover" data-alt="High contrast black and white scanned whiteboard sketch of space telemetry network architecture and data transmission relays" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD-mHyDwWtTjtsgabzyjV0qGEaBR4O0AnnLr31qcf1rjkhp9uYAk3g6N3as7r7_bEcN2-DOaZRi9iAROoyMEBfOP6ujFLiZEFFDB1YXM8ejy5xTMaz6apC2Z7s1Z8L4joy8yX6MdrVcnrJaLmVb8NOSA4Rp4Zt9ddNomXJmEw16qEQYPYHZOWkS_HPS1eq1zVb77N8cMsiyw0f9WI_rVwPzofY8uKrjziF7oTPi41iGJFFlmPRnAq0tpg"/>
+</div>
+<div class="min-w-0">
+<div class="text-[11px] font-semibold text-slate-800 truncate">Page 1 - Whiteboard_Telemetry_Notes.pdf</div>
+<div class="text-[10px] text-slate-400 flex items-center space-x-1.5">
+<span>1.4 MB</span>
+<span>•</span>
+<span>Scanned 5m ago</span>
+</div>
+</div>
+</div>
+<span class="px-2 py-0.5 rounded text-[9px] font-medium bg-slate-100 text-slate-600 shrink-0">Vector OCR</span>
+</label>
+<!-- Item 2 [Checked] -->
+<label class="flex items-center justify-between p-2 rounded-lg bg-white hover:bg-slate-100/80 shadow-xs cursor-pointer transition">
+<div class="flex items-center space-x-2.5 min-w-0">
+<input checked="" class="w-4 h-4 rounded text-red-600 focus:ring-0 focus:ring-offset-0 cursor-pointer" type="checkbox"/>
+<div class="w-8 h-8 rounded bg-slate-100 overflow-hidden shrink-0 flex items-center justify-center">
+<img class="w-full h-full object-cover" data-alt="Scanned technical handdrawn diagram of orbital trajectory and gravitational ellipse curves on lined engineering paper" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB5jT_cT9N8GFif6RUJ1dBlIertzsP58vW1HSXfKdXNzwlmzlWD7ls4-qsT0W7R3BPZwpl8zbvhWyT8TDBoMzp6p9IBETAKeqUzd5DmqnA6SH3Zctb2f0_uAQGRGoSzKnQFc5t3eivVqSd1584Qj6rMsv4zrhBrVX6lHSXTftu-6WGxiS203wojH6UkBvP1IKpTES82iEhWdYK-xmQZCDtSzWiIYXR47HkZNAzGrjniAKEzhrYhLTslmQ"/>
+</div>
+<div class="min-w-0">
+<div class="text-[11px] font-semibold text-slate-800 truncate">Page 2 - Handdrawn_Orbit_Trajectory.png</div>
+<div class="text-[10px] text-slate-400 flex items-center space-x-1.5">
+<span>2.1 MB</span>
+<span>•</span>
+<span>Scanned 8m ago</span>
+</div>
+</div>
+</div>
+<span class="px-2 py-0.5 rounded text-[9px] font-medium bg-slate-100 text-slate-600 shrink-0">Diagram</span>
+</label>
+<!-- Item 3 [Checked] -->
+<label class="flex items-center justify-between p-2 rounded-lg bg-white hover:bg-slate-100/80 shadow-xs cursor-pointer transition">
+<div class="flex items-center space-x-2.5 min-w-0">
+<input checked="" class="w-4 h-4 rounded text-red-600 focus:ring-0 focus:ring-offset-0 cursor-pointer" type="checkbox"/>
+<div class="w-8 h-8 rounded bg-slate-100 overflow-hidden shrink-0 flex items-center justify-center">
+<img class="w-full h-full object-cover" data-alt="Scanned spectrophotometry printout sheet with wavelength line graphs and atmospheric absorption spikes" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDV81wB5lpMdbF3nGCwpkyQOCBaSK7xwT00paCOl6Fu8UfrmD3X3AMYpWN7mEihZEfaB2pO8erCC1A8W6I0El0t6T6hVq-nnVNputbU5LhKVbZK--DFcjTqr3uEX24F88kvMXMwH-60tOseUA6h750MOQRP4Hxl-j3zuN-9rORySgLv8V1--CClZEho5QAOvKoty7cs55RogAgMSv_bvknW4goy9wk5mUe-1kYGQFZdQXsaCnKwXJ9sGw"/>
+</div>
+<div class="min-w-0">
+<div class="text-[11px] font-semibold text-slate-800 truncate">Page 3 - Spectrometry_Printout_Scan.pdf</div>
+<div class="text-[10px] text-slate-400 flex items-center space-x-1.5">
+<span>940 KB</span>
+<span>•</span>
+<span>Scanned 12m ago</span>
+</div>
+</div>
+</div>
+<span class="px-2 py-0.5 rounded text-[9px] font-medium bg-slate-100 text-slate-600 shrink-0">Raw Chart</span>
+</label>
+<!-- Item 4 [Unchecked] -->
+<label class="flex items-center justify-between p-2 rounded-lg bg-white/70 hover:bg-slate-100/80 shadow-xs cursor-pointer opacity-70 transition">
+<div class="flex items-center space-x-2.5 min-w-0">
+<input class="w-4 h-4 rounded text-red-600 focus:ring-0 focus:ring-offset-0 cursor-pointer" type="checkbox"/>
+<div class="w-8 h-8 rounded bg-slate-100 overflow-hidden shrink-0 flex items-center justify-center">
+<img class="w-full h-full object-cover" data-alt="Scanned text meeting agenda document with typed list of discussion points and attendee signatures" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA2W2R0Ty85Jv8HdN5I2ey_fh6TflwbJFDVR7wQPX7aU7QYtjZl0QUNZ2_IDNBSWXUaRHYGVktRPowJMESU6GKt27SyCwzA-DCgPs0y5LyThpb1N2wSXpmFx040Mqg7thABWwJgtyjrCN9EFRlZs5NkIn-ho3HRykxh0jpYQw9VORYAYLmpnxGDJ_HlHodNSdNkPxXNradsOBwQK97Ku71yHraLFNEQL9O7PmWas18owTYXGCJwm1HK7g"/>
+</div>
+<div class="min-w-0">
+<div class="text-[11px] font-semibold text-slate-700 truncate">Page 4 - Meeting_Agenda_Rough_Scan.pdf</div>
+<div class="text-[10px] text-slate-400 flex items-center space-x-1.5">
+<span>620 KB</span>
+<span>•</span>
+<span>Scanned 25m ago</span>
+</div>
+</div>
+</div>
+<span class="px-2 py-0.5 rounded text-[9px] font-medium bg-slate-100 text-slate-400 shrink-0">Draft Text</span>
+</label>
+</div>
+<!-- Mobile Quick Sync Footer Link -->
+<div class="flex items-center justify-between pt-1">
+<button class="text-xs text-red-600 hover:text-red-700 font-medium flex items-center space-x-1 group">
+<span class="material-symbols-outlined text-sm group-hover:rotate-180 transition-transform">sync</span>
+<span>+ Rescan with mobile phone</span>
+</button>
+<div class="flex items-center space-x-1.5 bg-white px-2 py-0.5 rounded shadow-xs text-[10px] text-slate-500">
+<span class="material-symbols-outlined text-[13px] text-slate-400">qr_code_scanner</span>
+<span>Relay Code: <span class="font-mono font-bold text-slate-700">892-PL</span></span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- MODAL FOOTER & ACTION BAR -->
+<div class="bg-slate-50 px-6 py-3.5 flex items-center justify-between shrink-0">
+<!-- Destination Options -->
+<div class="flex items-center space-x-4">
+<div class="flex items-center space-x-2 text-xs">
+<span class="text-slate-500 font-medium">Insert destination:</span>
+<select class="bg-white text-xs font-semibold text-slate-800 rounded-md shadow-xs py-1 px-2.5 focus:outline-none focus:ring-1 focus:ring-red-500">
+<option>After Slide 3 (Active Selection)</option>
+<option>At the Beginning (Slide 1)</option>
+<option>At End of Presentation (Slide 13+)</option>
+<option>In New Section: "Imported Payload"</option>
+</select>
+</div>
+<label class="flex items-center space-x-1.5 text-xs text-slate-600 cursor-pointer">
+<input checked="" class="w-3.5 h-3.5 rounded text-red-600 focus:ring-0 focus:ring-offset-0 cursor-pointer" type="checkbox"/>
+<span>Apply current <strong class="text-slate-800 font-semibold">'Office Theme'</strong> styling to new slides</span>
+</label>
+</div>
+<!-- Action Buttons -->
+<div class="flex items-center space-x-2.5">
+<button class="px-4 py-1.5 bg-white hover:bg-slate-100 text-slate-700 rounded-lg shadow-sm text-xs font-semibold transition">
+            Cancel
+          </button>
+<button class="px-5 py-1.5 bg-red-600 hover:bg-red-700 text-white rounded-lg shadow-md text-xs font-bold flex items-center space-x-2 transition transform active:scale-95">
+<span class="material-symbols-outlined text-[16px]">add_to_photos</span>
+<span>Import to Presentation</span>
+<span class="bg-red-800 text-white text-[10px] font-mono px-2 py-0.5 rounded-full font-medium ml-1">
+              6 items: 3 outline + 3 scans
+            </span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</div></main>
+<!-- END: MainThreeColumnWorkspace -->
+<!-- BEGIN: BottomStatusBar -->
+<footer class="bg-white border-t border-slate-300 h-6 px-3 flex items-center justify-between text-xs text-slate-600 shrink-0 font-sans" data-purpose="app-status-bar">
+<!-- Left: Status Indicators -->
+<div class="flex items-center space-x-4">
+<span class="font-medium text-slate-800">Slide 3 of 12</span>
+<span class="text-slate-300">|</span>
+<span>Office Theme</span>
+<span class="text-slate-300">|</span>
+<!-- Comments open badge -->
+<div class="flex items-center space-x-1.5 text-amber-700 font-medium"><span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span><span class="text-slate-700 font-medium text-[11px]">Optimizer Ready: 27.2 MB Potential Savings</span></div>
+<span class="text-slate-300">|</span>
+<div class="flex items-center space-x-1 text-emerald-600">
+<span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+<span class="text-[11px]">Mobile Bridge Service Ready</span>
+</div>
+</div>
+<!-- Right: View Modes & Zoom Controls -->
+<div class="flex items-center space-x-3">
+<!-- View Modes -->
+<div class="flex items-center space-x-1 text-slate-500">
+<!-- Normal View (Active Red Tint) -->
+<button class="p-1 rounded bg-red-100 text-ppt-700" title="Normal View">
+<svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h7" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+</button>
+<!-- Slide Sorter -->
+<button class="p-1 rounded hover:bg-slate-100" title="Slide Sorter">
+<svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+</button>
+<!-- Reading View -->
+<button class="p-1 rounded hover:bg-slate-100" title="Reading View">
+<svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+</button>
+<!-- Slide Show Full Screen -->
+<button class="p-1 rounded hover:bg-slate-100 text-ppt-600" title="Start Slide Show">
+<svg class="w-3.5 h-3.5" fill="currentColor" viewbox="0 0 20 20"><path clip-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM9.555 7.168A1 1 0 008 8v4a1 1 0 001.555.832l3-2a1 1 0 000-1.664l-3-2z" fill-rule="evenodd"></path></svg>
+</button>
+</div>
+<span class="text-slate-300">|</span>
+<!-- Zoom Slider and Fit Window -->
+<div class="flex items-center space-x-1.5">
+<button class="text-slate-500 hover:text-slate-800 text-sm font-bold leading-none px-1" title="Zoom Out">−</button>
+<div class="w-20 bg-slate-200 h-1.5 rounded-full overflow-hidden relative cursor-pointer">
+<div class="bg-ppt-600 h-full w-[66%]"></div>
+</div>
+<button class="text-slate-500 hover:text-slate-800 text-sm font-bold leading-none px-1" title="Zoom In">+</button>
+<span class="w-8 text-right font-mono text-[11px] text-slate-700">66%</span>
+<button class="p-1 text-slate-500 hover:text-slate-800 rounded" title="Fit slide to current window">
+<svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M4 8V4m0 0h4M4 4l5 5m11-1V4m0 0h-4m4 0l-5 5M4 16v4m0 0h4m-4 0l5-5m11 5l-5-5m5 5v-4m0 4h-4" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+</button>
+</div>
+</div>
+</footer>
+<!-- END: BottomStatusBar -->
+</body></html>

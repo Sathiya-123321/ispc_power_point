@@ -1,0 +1,919 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>30 Brand Kit - ISPC POWER POINT</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600&family=Courier+Prime&family=DM+Sans:ital,wght@0,400;0,600;0,700;1,400&family=Fira+Code&family=Inter:wght@300;400;500;600;700&family=Merriweather:ital,wght@0,400;0,700;1,400&family=Montserrat:wght@500;700;800&family=Playfair+Display:ital,wght@0,600;0,800;1,400&family=Roboto+Mono:wght@400;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      user-select: none;
+      background-color: #0b0f19;
+      color: #1e293b;
+      overflow: hidden;
+    }
+    .custom-scrollbar::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    .custom-scrollbar::-webkit-scrollbar-track {
+      background: #f1f5f9;
+    }
+    .custom-scrollbar::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 4px;
+    }
+    .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+      background: #94a3b8;
+    }
+    .win-titlebar-btn:hover {
+      background-color: rgba(255, 255, 255, 0.12);
+    }
+    .win-close-btn:hover {
+      background-color: #e81123 !important;
+      color: white !important;
+    }
+    .ribbon-tab {
+      position: relative;
+      transition: all 0.15s ease;
+    }
+    .ribbon-tab.active::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background-color: #D32F2F;
+    }
+  </style>
+</head>
+<body class="w-[1920px] h-[1080px] flex flex-col bg-[#111827] text-slate-800">
+
+  <!-- TOP WORKSPACE TITLE & ENVIRONMENT HEADER (Frame Title Bar) -->
+  <div class="h-[36px] bg-[#0c121e] text-slate-300 px-4 flex items-center justify-between text-xs border-b border-slate-800 select-none z-50">
+    <div class="flex items-center space-x-3">
+      <span class="bg-[#D32F2F] text-white text-[11px] font-bold px-2.5 py-0.5 rounded uppercase tracking-wider shadow-sm flex items-center gap-1.5">
+        <i class="fa-solid fa-swatchbook text-[10px]"></i> 30 BRAND KIT
+      </span>
+      <span class="text-slate-400 font-medium">ISPC POWER POINT Desktop Environment (1920×1080) • Corporate Visual Identity & Typography Engine v4.2</span>
+    </div>
+    <div class="flex items-center space-x-4">
+      <div class="flex items-center gap-2 px-2.5 py-0.5 rounded bg-emerald-950/60 border border-emerald-500/30 text-emerald-300 text-[11px]">
+        <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+        <span class="font-medium">Brand Identity System: Active & Linked to Presentation1</span>
+      </div>
+      <div class="text-slate-400 text-[11px]">Cloud Asset Vault: <span class="text-slate-200 font-semibold">Synced</span></div>
+      <div class="flex items-center space-x-2 text-slate-400 text-[11px]">
+        <i class="fa-regular fa-hard-drive"></i>
+        <span>Local Cache: 1.4 MB</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- APPLICATION TITLEBAR (Classic Office Style) -->
+  <div class="h-[44px] bg-[#1e293b] text-white flex items-center justify-between px-3 select-none border-b border-slate-700/80">
+    <!-- Left: App Icon & Quick Access Toolbar -->
+    <div class="flex items-center space-x-2">
+      <div class="w-7 h-7 bg-[#D32F2F] rounded flex items-center justify-center text-white font-black text-sm shadow-sm tracking-tighter">
+        P
+      </div>
+      <div class="h-4 w-px bg-slate-600 mx-1"></div>
+      <button class="w-7 h-7 hover:bg-slate-700 rounded flex items-center justify-center text-slate-300 text-xs transition" title="Save (Ctrl+S)">
+        <i class="fa-regular fa-floppy-disk"></i>
+      </button>
+      <button class="w-7 h-7 hover:bg-slate-700 rounded flex items-center justify-center text-slate-300 text-xs transition" title="Undo (Ctrl+Z)">
+        <i class="fa-solid fa-rotate-left"></i>
+      </button>
+      <button class="w-7 h-7 hover:bg-slate-700 rounded flex items-center justify-center text-slate-300 text-xs transition" title="Redo (Ctrl+Y)">
+        <i class="fa-solid fa-rotate-right"></i>
+      </button>
+      <div class="h-4 w-px bg-slate-600 mx-1"></div>
+      <span class="text-xs font-semibold text-slate-200">Presentation1 - ISPC POWER POINT</span>
+      <span class="text-[10px] bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 px-1.5 py-0.5 rounded font-medium flex items-center gap-1">
+        <i class="fa-solid fa-cloud text-[8px]"></i> Brand Synced
+      </span>
+    </div>
+
+    <!-- Center: Search Command Bar -->
+    <div class="w-[480px]">
+      <div class="relative">
+        <i class="fa-solid fa-magnifying-glass absolute left-3 top-2.5 text-slate-400 text-xs"></i>
+        <input type="text" placeholder="Search brand assets, font families, theme colors (Ctrl+K)" 
+          class="w-full bg-slate-800/90 text-slate-100 placeholder-slate-400 text-xs pl-8 pr-12 py-1.5 rounded border border-slate-700 focus:outline-none focus:border-[#D32F2F] transition">
+        <span class="absolute right-2.5 top-2 text-[10px] text-slate-400 bg-slate-700/80 px-1.5 py-0.2 rounded font-mono">Alt+Q</span>
+      </div>
+    </div>
+
+    <!-- Right: Cloud status, User, Window Controls -->
+    <div class="flex items-center space-x-3">
+      <div class="flex items-center gap-2">
+        <div class="w-6 h-6 rounded-full bg-amber-600 text-white flex items-center justify-center text-[10px] font-bold ring-1 ring-white/30" title="Sarah K. (Editor)">
+          SK
+        </div>
+        <div class="w-6 h-6 rounded-full bg-blue-600 text-white flex items-center justify-center text-[10px] font-bold ring-1 ring-white/30" title="Alex M. (Brand Owner)">
+          AM
+        </div>
+      </div>
+      <button class="bg-[#D32F2F] hover:bg-red-700 text-white px-3 py-1 rounded text-xs font-semibold flex items-center gap-1.5 transition shadow-sm">
+        <i class="fa-solid fa-share-nodes text-[11px]"></i> Share Kit
+      </button>
+      <div class="h-4 w-px bg-slate-600 mx-0.5"></div>
+      <div class="flex items-center">
+        <button class="win-titlebar-btn w-9 h-7 flex items-center justify-center text-slate-300 text-xs transition"><i class="fa-solid fa-minus"></i></button>
+        <button class="win-titlebar-btn w-9 h-7 flex items-center justify-center text-slate-300 text-xs transition"><i class="fa-regular fa-window-maximize"></i></button>
+        <button class="win-titlebar-btn win-close-btn w-9 h-7 flex items-center justify-center text-slate-300 text-xs transition"><i class="fa-solid fa-xmark text-sm"></i></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- OFFICE RIBBON TABS -->
+  <div class="bg-white border-b border-slate-200 px-3 flex items-center space-x-1 text-xs select-none">
+    <button class="px-4 py-2 font-bold text-white bg-[#D32F2F] rounded-t-sm uppercase tracking-wide hover:bg-red-700 transition">
+      File
+    </button>
+    <button class="ribbon-tab px-3.5 py-2 text-slate-700 hover:text-slate-900 font-medium">Home</button>
+    <button class="ribbon-tab px-3.5 py-2 text-slate-700 hover:text-slate-900 font-medium">Insert</button>
+    <button class="ribbon-tab active px-3.5 py-2 text-[#D32F2F] font-bold">Design & Brand Kit</button>
+    <button class="ribbon-tab px-3.5 py-2 text-slate-700 hover:text-slate-900 font-medium">Transitions</button>
+    <button class="ribbon-tab px-3.5 py-2 text-slate-700 hover:text-slate-900 font-medium">Animations</button>
+    <button class="ribbon-tab px-3.5 py-2 text-slate-700 hover:text-slate-900 font-medium">Slide Show</button>
+    <button class="ribbon-tab px-3.5 py-2 text-slate-700 hover:text-slate-900 font-medium">Review & Accessibility</button>
+    <button class="ribbon-tab px-3.5 py-2 text-slate-700 hover:text-slate-900 font-medium">View</button>
+    <div class="ml-auto flex items-center gap-2 text-slate-500 text-[11px] pr-2">
+      <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+      <span>Corporate Styleguide v2024.1</span>
+    </div>
+  </div>
+
+  <!-- RIBBON QUICK COMMANDS BAR (Contextual to Brand Kit) -->
+  <div class="h-[80px] bg-[#f8fafc] border-b border-slate-300 px-4 flex items-center space-x-6 text-xs select-none">
+    <!-- Group 1: Manage Preset -->
+    <div class="flex items-center space-x-2 border-r border-slate-300 pr-5">
+      <button class="flex flex-col items-center justify-center p-1.5 rounded hover:bg-slate-200/80 text-slate-700 transition">
+        <i class="fa-solid fa-floppy-disk text-[#D32F2F] text-base mb-1"></i>
+        <span class="text-[11px] font-medium leading-tight">Save As Brand</span>
+      </button>
+      <button class="flex flex-col items-center justify-center p-1.5 rounded hover:bg-slate-200/80 text-slate-700 transition">
+        <i class="fa-solid fa-file-import text-blue-600 text-base mb-1"></i>
+        <span class="text-[11px] font-medium leading-tight">Import .thmx</span>
+      </button>
+      <button class="flex flex-col items-center justify-center p-1.5 rounded hover:bg-slate-200/80 text-slate-700 transition">
+        <i class="fa-solid fa-arrow-rotate-right text-slate-600 text-base mb-1"></i>
+        <span class="text-[11px] font-medium leading-tight">Reset Defaults</span>
+      </button>
+      <div class="text-[10px] text-slate-400 self-end -mb-1 ml-1 font-semibold uppercase tracking-wider">Presets</div>
+    </div>
+
+    <!-- Group 2: Quick Palette Tools -->
+    <div class="flex items-center space-x-3 border-r border-slate-300 pr-5">
+      <div class="flex flex-col justify-center gap-1">
+        <div class="flex items-center gap-2">
+          <span class="text-[11px] font-semibold text-slate-700">Theme Rule:</span>
+          <select class="bg-white border border-slate-300 text-slate-700 text-[11px] px-2 py-0.5 rounded focus:outline-none focus:border-[#D32F2F]">
+            <option>Corporate Crimson & Slate</option>
+            <option>Minimalist Monochrome</option>
+            <option>Deep Navy Scientific</option>
+          </select>
+        </div>
+        <div class="flex items-center gap-2">
+          <span class="text-[11px] font-semibold text-slate-700">Contrast Mode:</span>
+          <span class="text-[10px] bg-emerald-100 text-emerald-800 font-semibold px-2 py-0.5 rounded border border-emerald-300">
+            <i class="fa-solid fa-circle-check text-[9px] text-emerald-600 mr-1"></i> WCAG AA 4.5:1 Compliant
+          </span>
+        </div>
+      </div>
+      <div class="text-[10px] text-slate-400 self-end -mb-1 ml-1 font-semibold uppercase tracking-wider">Color Harmony</div>
+    </div>
+
+    <!-- Group 3: Font Deployment -->
+    <div class="flex items-center space-x-4 border-r border-slate-300 pr-5">
+      <button class="flex items-center gap-2 px-3 py-2 bg-white border border-slate-300 rounded shadow-xs hover:bg-slate-50 transition text-slate-700">
+        <i class="fa-solid fa-wand-magic-sparkles text-amber-500 text-sm"></i>
+        <div class="text-left">
+          <div class="text-[11px] font-bold leading-tight">Apply to Entire Deck</div>
+          <div class="text-[9px] text-slate-500">Sync all 12 slides instantaneously</div>
+        </div>
+      </button>
+      <div class="text-[10px] text-slate-400 self-end -mb-1 ml-1 font-semibold uppercase tracking-wider">Deployment</div>
+    </div>
+
+    <!-- Right Status Pill -->
+    <div class="ml-auto flex items-center gap-3">
+      <div class="text-right">
+        <div class="text-[11px] font-bold text-slate-800">Master Brand Profile: "ISPC Global 2024"</div>
+        <div class="text-[10px] text-slate-500">Last updated today at 14:38 by Alex M.</div>
+      </div>
+      <div class="w-8 h-8 rounded bg-red-50 border border-red-200 flex items-center justify-center text-[#D32F2F]">
+        <i class="fa-solid fa-shield-halved text-sm"></i>
+      </div>
+    </div>
+  </div>
+
+  <!-- MAIN BRAND KIT FULL PAGE WORKSPACE (Split 2-Column Responsive Layout) -->
+  <div class="flex-1 flex overflow-hidden bg-[#eef2f6]">
+
+    <!-- LEFT COLUMN: Brand Assets, Logo Upload, Color Palette, and Typography Controls (w-[720px]) -->
+    <div class="w-[740px] flex flex-col border-r border-slate-300 bg-white overflow-y-auto custom-scrollbar p-6 space-y-6">
+      
+      <!-- Section Header -->
+      <div class="flex items-center justify-between pb-3 border-b border-slate-200">
+        <div>
+          <h1 class="text-xl font-bold text-slate-900 tracking-tight flex items-center gap-2">
+            <i class="fa-solid fa-palette text-[#D32F2F]"></i> Brand Identity & Theme Settings
+          </h1>
+          <p class="text-xs text-slate-500 mt-0.5">Configure organization logos, color schemes, and typographical rules for presentation slides.</p>
+        </div>
+        <span class="text-[11px] bg-red-50 text-[#D32F2F] font-bold px-2.5 py-1 rounded-full border border-red-200 flex items-center gap-1.5">
+          <span class="w-2 h-2 rounded-full bg-[#D32F2F]"></span> Master Kit
+        </span>
+      </div>
+
+      <!-- 1. LOGO UPLOAD CONTAINER BOX -->
+      <div class="bg-slate-50 rounded-xl border border-slate-200 p-5 shadow-xs">
+        <div class="flex items-center justify-between mb-3">
+          <div class="flex items-center gap-2">
+            <div class="w-6 h-6 rounded bg-[#D32F2F]/10 text-[#D32F2F] flex items-center justify-center text-xs font-bold">1</div>
+            <h2 class="text-sm font-bold text-slate-800">Corporate Logo & Wordmark</h2>
+          </div>
+          <span class="text-[11px] text-slate-500">Supports SVG, PNG, EPS (Transparent recommended)</span>
+        </div>
+
+        <div class="grid grid-cols-12 gap-4 items-center">
+          <!-- Logo Drag-and-Drop Ingestion Area -->
+          <div class="col-span-8 border-2 border-dashed border-slate-300 hover:border-[#D32F2F] bg-white rounded-lg p-5 flex flex-col items-center justify-center text-center cursor-pointer transition group">
+            <div class="w-12 h-12 rounded-full bg-red-50 group-hover:bg-red-100 flex items-center justify-center text-[#D32F2F] text-xl mb-2 transition">
+              <i class="fa-solid fa-cloud-arrow-up"></i>
+            </div>
+            <div class="text-xs font-bold text-slate-800">Drop company logo here or <span class="text-[#D32F2F] hover:underline">browse files</span></div>
+            <div class="text-[10px] text-slate-400 mt-1">Recommended size: 800×300px • Max file size: 15 MB</div>
+            <div class="mt-3 flex items-center gap-2">
+              <button class="px-3 py-1 bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold rounded border border-slate-300 transition">
+                <i class="fa-solid fa-folder-open mr-1 text-slate-500"></i> Choose File
+              </button>
+              <button class="px-2.5 py-1 text-xs text-slate-500 hover:text-slate-700 font-medium">
+                Paste from Clipboard
+              </button>
+            </div>
+          </div>
+
+          <!-- Current Active Brand Logo Preview Card -->
+          <div class="col-span-4 bg-slate-900 rounded-lg p-3 text-white border border-slate-800 flex flex-col justify-between h-full min-h-[140px] shadow-sm relative overflow-hidden">
+            <div class="text-[9px] uppercase font-bold tracking-wider text-slate-400 flex items-center justify-between">
+              <span>Active Deck Logo</span>
+              <span class="text-emerald-400"><i class="fa-solid fa-check"></i> Primary</span>
+            </div>
+            
+            <!-- Graphic Vector Brand Emblem -->
+            <div class="my-2 flex items-center gap-2.5 bg-slate-800/80 p-2.5 rounded border border-slate-700/60">
+              <div class="w-9 h-9 rounded bg-[#D32F2F] flex items-center justify-center text-white font-black text-lg shadow-sm">
+                P
+              </div>
+              <div class="leading-none">
+                <div class="text-xs font-black tracking-tight text-white uppercase">ISPC POWER POINT</div>
+                <div class="text-[9px] text-slate-400 font-mono tracking-widest mt-0.5">ASTRONOMICAL LABS</div>
+              </div>
+            </div>
+
+            <div class="flex items-center justify-between text-[10px] text-slate-300 pt-1 border-t border-slate-800">
+              <span>logo_dark_vector.svg</span>
+              <button class="text-red-400 hover:text-red-300 font-medium" title="Remove logo"><i class="fa-regular fa-trash-can"></i></button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2. COLOR PALETTE BAR (6 EDITABLE COLOR SWATCHES, PRIMARY RED FIRST) -->
+      <div class="bg-slate-50 rounded-xl border border-slate-200 p-5 shadow-xs">
+        <div class="flex items-center justify-between mb-3">
+          <div class="flex items-center gap-2">
+            <div class="w-6 h-6 rounded bg-[#D32F2F]/10 text-[#D32F2F] flex items-center justify-center text-xs font-bold">2</div>
+            <h2 class="text-sm font-bold text-slate-800">Brand Color Palette</h2>
+          </div>
+          <div class="flex items-center gap-2 text-xs">
+            <span class="text-slate-500 font-medium">Click any swatch to customize hex values</span>
+            <button class="text-xs text-[#D32F2F] font-bold hover:underline flex items-center gap-1">
+              <i class="fa-solid fa-rotate text-[10px]"></i> Shuffle Roles
+            </button>
+          </div>
+        </div>
+
+        <!-- 6 EDITABLE SWATCHES GRID -->
+        <div class="grid grid-cols-6 gap-3">
+          
+          <!-- SWATCH 1: PRIMARY RED (#D32F2F) - FIRST AS REQUESTED -->
+          <div class="bg-white rounded-lg border-2 border-[#D32F2F] p-2.5 shadow-sm flex flex-col transition hover:shadow-md relative group">
+            <div class="absolute -top-2 left-2 bg-[#D32F2F] text-white text-[9px] font-bold px-1.5 py-0.2 rounded uppercase">
+              1. Primary
+            </div>
+            <div class="h-16 w-full rounded-md bg-[#D32F2F] shadow-inner mb-2.5 flex items-center justify-center text-white text-xs font-bold relative group-hover:scale-[1.02] transition">
+              <i class="fa-solid fa-droplet text-white/70 group-hover:hidden"></i>
+              <span class="hidden group-hover:inline text-[11px] bg-black/40 px-2 py-0.5 rounded backdrop-blur-xs">Edit</span>
+            </div>
+            <div class="text-[11px] font-bold text-slate-800 truncate">Power Red</div>
+            <div class="flex items-center justify-between mt-1">
+              <span class="font-mono text-[10px] font-semibold text-slate-600 bg-slate-100 px-1.5 py-0.5 rounded border border-slate-200">#D32F2F</span>
+              <button class="text-slate-400 hover:text-slate-700 text-xs"><i class="fa-solid fa-pen-to-square"></i></button>
+            </div>
+            <div class="text-[9px] text-slate-400 mt-1">Headers, CTAs, Accents</div>
+          </div>
+
+          <!-- SWATCH 2: DARK SLATE (#1E293B) -->
+          <div class="bg-white rounded-lg border border-slate-200 p-2.5 shadow-xs flex flex-col transition hover:border-slate-400 hover:shadow-sm group">
+            <div class="text-[9px] font-bold text-slate-400 uppercase mb-0.5">2. Secondary</div>
+            <div class="h-16 w-full rounded-md bg-[#1e293b] shadow-inner mb-2.5 flex items-center justify-center text-white text-xs font-bold relative group-hover:scale-[1.02] transition">
+              <i class="fa-solid fa-droplet text-white/50 group-hover:hidden"></i>
+              <span class="hidden group-hover:inline text-[11px] bg-black/40 px-2 py-0.5 rounded backdrop-blur-xs">Edit</span>
+            </div>
+            <div class="text-[11px] font-bold text-slate-800 truncate">Deep Slate</div>
+            <div class="flex items-center justify-between mt-1">
+              <span class="font-mono text-[10px] font-semibold text-slate-600 bg-slate-100 px-1.5 py-0.5 rounded border border-slate-200">#1E293B</span>
+              <button class="text-slate-400 hover:text-slate-700 text-xs"><i class="fa-solid fa-pen-to-square"></i></button>
+            </div>
+            <div class="text-[9px] text-slate-400 mt-1">Dark backgrounds & text</div>
+          </div>
+
+          <!-- SWATCH 3: CELESTIAL NAVY (#0B132B) -->
+          <div class="bg-white rounded-lg border border-slate-200 p-2.5 shadow-xs flex flex-col transition hover:border-slate-400 hover:shadow-sm group">
+            <div class="text-[9px] font-bold text-slate-400 uppercase mb-0.5">3. Canvas Dark</div>
+            <div class="h-16 w-full rounded-md bg-[#0b132b] shadow-inner mb-2.5 flex items-center justify-center text-white text-xs font-bold relative group-hover:scale-[1.02] transition">
+              <i class="fa-solid fa-droplet text-white/50 group-hover:hidden"></i>
+              <span class="hidden group-hover:inline text-[11px] bg-black/40 px-2 py-0.5 rounded backdrop-blur-xs">Edit</span>
+            </div>
+            <div class="text-[11px] font-bold text-slate-800 truncate">Celestial Dark</div>
+            <div class="flex items-center justify-between mt-1">
+              <span class="font-mono text-[10px] font-semibold text-slate-600 bg-slate-100 px-1.5 py-0.5 rounded border border-slate-200">#0B132B</span>
+              <button class="text-slate-400 hover:text-slate-700 text-xs"><i class="fa-solid fa-pen-to-square"></i></button>
+            </div>
+            <div class="text-[9px] text-slate-400 mt-1">Master slide backdrop</div>
+          </div>
+
+          <!-- SWATCH 4: SOLAR GOLD (#F59E0B) -->
+          <div class="bg-white rounded-lg border border-slate-200 p-2.5 shadow-xs flex flex-col transition hover:border-slate-400 hover:shadow-sm group">
+            <div class="text-[9px] font-bold text-slate-400 uppercase mb-0.5">4. Accent Gold</div>
+            <div class="h-16 w-full rounded-md bg-[#f59e0b] shadow-inner mb-2.5 flex items-center justify-center text-white text-xs font-bold relative group-hover:scale-[1.02] transition">
+              <i class="fa-solid fa-droplet text-white/70 group-hover:hidden"></i>
+              <span class="hidden group-hover:inline text-[11px] bg-black/40 px-2 py-0.5 rounded backdrop-blur-xs">Edit</span>
+            </div>
+            <div class="text-[11px] font-bold text-slate-800 truncate">Solar Amber</div>
+            <div class="flex items-center justify-between mt-1">
+              <span class="font-mono text-[10px] font-semibold text-slate-600 bg-slate-100 px-1.5 py-0.5 rounded border border-slate-200">#F59E0B</span>
+              <button class="text-slate-400 hover:text-slate-700 text-xs"><i class="fa-solid fa-pen-to-square"></i></button>
+            </div>
+            <div class="text-[9px] text-slate-400 mt-1">Metrics & highlights</div>
+          </div>
+
+          <!-- SWATCH 5: NEBULA TEAL (#0EA5E9) -->
+          <div class="bg-white rounded-lg border border-slate-200 p-2.5 shadow-xs flex flex-col transition hover:border-slate-400 hover:shadow-sm group">
+            <div class="text-[9px] font-bold text-slate-400 uppercase mb-0.5">5. Cyan Infographic</div>
+            <div class="h-16 w-full rounded-md bg-[#0ea5e9] shadow-inner mb-2.5 flex items-center justify-center text-white text-xs font-bold relative group-hover:scale-[1.02] transition">
+              <i class="fa-solid fa-droplet text-white/70 group-hover:hidden"></i>
+              <span class="hidden group-hover:inline text-[11px] bg-black/40 px-2 py-0.5 rounded backdrop-blur-xs">Edit</span>
+            </div>
+            <div class="text-[11px] font-bold text-slate-800 truncate">Nebula Cyan</div>
+            <div class="flex items-center justify-between mt-1">
+              <span class="font-mono text-[10px] font-semibold text-slate-600 bg-slate-100 px-1.5 py-0.5 rounded border border-slate-200">#0EA5E9</span>
+              <button class="text-slate-400 hover:text-slate-700 text-xs"><i class="fa-solid fa-pen-to-square"></i></button>
+            </div>
+            <div class="text-[9px] text-slate-400 mt-1">Charts, links, callouts</div>
+          </div>
+
+          <!-- SWATCH 6: SOFT SURFACE / TEXT LIGHT (#F8FAFC) -->
+          <div class="bg-white rounded-lg border border-slate-200 p-2.5 shadow-xs flex flex-col transition hover:border-slate-400 hover:shadow-sm group">
+            <div class="text-[9px] font-bold text-slate-400 uppercase mb-0.5">6. Light Surface</div>
+            <div class="h-16 w-full rounded-md bg-[#f8fafc] border border-slate-300 shadow-inner mb-2.5 flex items-center justify-center text-slate-700 text-xs font-bold relative group-hover:scale-[1.02] transition">
+              <i class="fa-solid fa-droplet text-slate-400 group-hover:hidden"></i>
+              <span class="hidden group-hover:inline text-[11px] bg-slate-900/60 text-white px-2 py-0.5 rounded backdrop-blur-xs">Edit</span>
+            </div>
+            <div class="text-[11px] font-bold text-slate-800 truncate">Crisp White</div>
+            <div class="flex items-center justify-between mt-1">
+              <span class="font-mono text-[10px] font-semibold text-slate-600 bg-slate-100 px-1.5 py-0.5 rounded border border-slate-200">#F8FAFC</span>
+              <button class="text-slate-400 hover:text-slate-700 text-xs"><i class="fa-solid fa-pen-to-square"></i></button>
+            </div>
+            <div class="text-[9px] text-slate-400 mt-1">Cards, light slides & fills</div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- 3. TYPOGRAPHY DROPDOWNS & FONT EMBEDDING SWITCH -->
+      <div class="bg-slate-50 rounded-xl border border-slate-200 p-5 shadow-xs">
+        <div class="flex items-center justify-between mb-4">
+          <div class="flex items-center gap-2">
+            <div class="w-6 h-6 rounded bg-[#D32F2F]/10 text-[#D32F2F] flex items-center justify-center text-xs font-bold">3</div>
+            <h2 class="text-sm font-bold text-slate-800">Primary Presentation Typography</h2>
+          </div>
+          <span class="text-[11px] text-slate-500">Pairing mode: Corporate Modern High-Legibility</span>
+        </div>
+
+        <div class="grid grid-cols-2 gap-5 mb-5">
+          <!-- HEADING FONT DROPDOWN -->
+          <div class="bg-white p-3.5 rounded-lg border border-slate-200 shadow-2xs">
+            <label class="block text-xs font-bold text-slate-800 mb-1.5 flex items-center justify-between">
+              <span class="flex items-center gap-1.5">
+                <i class="fa-solid fa-heading text-[#D32F2F] text-xs"></i> Heading Font
+              </span>
+              <span class="text-[10px] text-slate-400 font-normal">Used in Slide Titles & Subheadings</span>
+            </label>
+            <div class="relative">
+              <select class="w-full bg-slate-50 hover:bg-slate-100/80 border border-slate-300 rounded-md px-3 py-2 text-xs font-semibold text-slate-800 focus:outline-none focus:border-[#D32F2F] cursor-pointer appearance-none transition pr-8">
+                <option selected>Inter (SemiBold / Bold 700)</option>
+                <option>Segoe UI (Semibold / Bold)</option>
+                <option>Montserrat (Extra Bold 800)</option>
+                <option>Space Grotesk (Bold 700)</option>
+                <option>Playfair Display (Serif Title)</option>
+                <option>Arial Black (Heavy Impact)</option>
+              </select>
+              <i class="fa-solid fa-chevron-down absolute right-3 top-3 text-slate-400 pointer-events-none text-[10px]"></i>
+            </div>
+            <!-- Live Heading Spec Preview -->
+            <div class="mt-2.5 p-2 bg-slate-50 rounded border border-slate-200 text-slate-800">
+              <div class="text-[10px] text-slate-400 uppercase tracking-wider mb-0.5">Title Render Sample:</div>
+              <div style="font-family: 'Inter', sans-serif;" class="text-base font-extrabold tracking-tight text-slate-900 leading-tight">
+                The Solar System — Inner Planets
+              </div>
+            </div>
+          </div>
+
+          <!-- BODY FONT DROPDOWN -->
+          <div class="bg-white p-3.5 rounded-lg border border-slate-200 shadow-2xs">
+            <label class="block text-xs font-bold text-slate-800 mb-1.5 flex items-center justify-between">
+              <span class="flex items-center gap-1.5">
+                <i class="fa-solid fa-paragraph text-blue-600 text-xs"></i> Body Font
+              </span>
+              <span class="text-[10px] text-slate-400 font-normal">Used in Bullet Points, Cards, & Notes</span>
+            </label>
+            <div class="relative">
+              <select class="w-full bg-slate-50 hover:bg-slate-100/80 border border-slate-300 rounded-md px-3 py-2 text-xs font-semibold text-slate-800 focus:outline-none focus:border-[#D32F2F] cursor-pointer appearance-none transition pr-8">
+                <option selected>Segoe UI (Regular 400 / 14pt)</option>
+                <option>Inter (Regular 400)</option>
+                <option>DM Sans (Geometric Modern)</option>
+                <option>Calibri (Classic Office Standard)</option>
+                <option>Merriweather (Readable Serif)</option>
+                <option>Roboto Mono (Technical / Code Data)</option>
+              </select>
+              <i class="fa-solid fa-chevron-down absolute right-3 top-3 text-slate-400 pointer-events-none text-[10px]"></i>
+            </div>
+            <!-- Live Body Spec Preview -->
+            <div class="mt-2.5 p-2 bg-slate-50 rounded border border-slate-200 text-slate-700">
+              <div class="text-[10px] text-slate-400 uppercase tracking-wider mb-0.5">Body Render Sample:</div>
+              <div style="font-family: 'Segoe UI', sans-serif;" class="text-xs leading-relaxed text-slate-600">
+                Terrestrial bodies feature distinct solid silicate crusts and dynamic metallic iron cores.
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- SWITCH: "EMBED FONTS IN PRESENTATION FILE" -->
+        <div class="bg-white p-3.5 rounded-lg border border-slate-200 flex items-center justify-between shadow-2xs">
+          <div class="flex items-center gap-3">
+            <div class="w-8 h-8 rounded-full bg-amber-50 border border-amber-200 flex items-center justify-center text-amber-600">
+              <i class="fa-solid fa-shield-cat"></i>
+            </div>
+            <div>
+              <div class="text-xs font-bold text-slate-800 flex items-center gap-2">
+                <span>Embed fonts in presentation file</span>
+                <span class="text-[10px] bg-red-100 text-[#D32F2F] font-bold px-1.5 py-0.2 rounded uppercase">Recommended</span>
+              </div>
+              <div class="text-[11px] text-slate-500">
+                Packages TrueType (.ttf) and OpenType (.otf) glyphs directly into .pptx to preserve formatting across Macs, PCs, and Linux devices.
+              </div>
+            </div>
+          </div>
+
+          <!-- Interactive Active Switch Toggle -->
+          <label class="relative inline-flex items-center cursor-pointer">
+            <input type="checkbox" checked class="sr-only peer">
+            <div class="w-11 h-6 bg-slate-300 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-slate-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-[#D32F2F]"></div>
+          </label>
+        </div>
+      </div>
+
+      <!-- Action Button Group at Bottom of Configuration -->
+      <div class="pt-2 flex items-center justify-between">
+        <button class="px-4 py-2 border border-slate-300 rounded-md text-xs font-bold text-slate-700 hover:bg-slate-100 transition flex items-center gap-2">
+          <i class="fa-solid fa-arrow-rotate-left text-slate-400"></i> Discard Unsaved Changes
+        </button>
+        <div class="flex items-center gap-3">
+          <button class="px-4 py-2 bg-slate-800 hover:bg-slate-900 text-white rounded-md text-xs font-bold transition flex items-center gap-2">
+            <i class="fa-regular fa-eye"></i> Preview on Slide 3
+          </button>
+          <button class="px-5 py-2 bg-[#D32F2F] hover:bg-red-700 text-white rounded-md text-xs font-bold transition shadow-sm flex items-center gap-2">
+            <i class="fa-solid fa-check"></i> Apply Brand Kit to Presentation
+          </button>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- RIGHT COLUMN: INSTALLED SYSTEM FONTS CATALOG (EACH ROW RENDERED IN ITS ACTUAL TYPEFACE) (w-[1180px]) -->
+    <div class="flex-1 flex flex-col bg-[#f8fafc] overflow-hidden">
+      
+      <!-- System Fonts Header Bar -->
+      <div class="p-5 pb-3 border-b border-slate-200 bg-white">
+        <div class="flex items-center justify-between">
+          <div>
+            <div class="flex items-center gap-2">
+              <span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span>
+              <h2 class="text-base font-bold text-slate-900 tracking-tight">Installed System Fonts Library</h2>
+              <span class="text-xs bg-slate-100 text-slate-600 px-2 py-0.5 rounded font-mono font-semibold border border-slate-200">24 Fonts Ready</span>
+            </div>
+            <p class="text-xs text-slate-500 mt-0.5">Explore operating system typefaces rendered live in their authentic font rendering engine.</p>
+          </div>
+
+          <!-- Search & Filter Controls -->
+          <div class="flex items-center gap-3">
+            <div class="relative w-64">
+              <i class="fa-solid fa-magnifying-glass absolute left-2.5 top-2.5 text-slate-400 text-xs"></i>
+              <input type="text" placeholder="Filter installed font family..." 
+                class="w-full bg-slate-50 border border-slate-300 text-slate-700 text-xs pl-7 pr-3 py-1.5 rounded focus:outline-none focus:border-[#D32F2F]">
+            </div>
+            <div class="flex items-center border border-slate-300 rounded overflow-hidden bg-white text-xs">
+              <button class="px-2.5 py-1.5 bg-[#D32F2F] text-white font-bold">All</button>
+              <button class="px-2.5 py-1.5 text-slate-600 hover:bg-slate-100 font-medium">Sans Serif</button>
+              <button class="px-2.5 py-1.5 text-slate-600 hover:bg-slate-100 font-medium">Serif</button>
+              <button class="px-2.5 py-1.5 text-slate-600 hover:bg-slate-100 font-medium">Monospace</button>
+              <button class="px-2.5 py-1.5 text-slate-600 hover:bg-slate-100 font-medium">Display</button>
+            </div>
+            <button class="px-2.5 py-1.5 bg-white border border-slate-300 text-slate-700 rounded text-xs font-semibold hover:bg-slate-50 transition" title="Add font file">
+              <i class="fa-solid fa-plus text-[#D32F2F] mr-1"></i> Install Font
+            </button>
+          </div>
+        </div>
+
+        <!-- Table Column Spec Header -->
+        <div class="grid grid-cols-12 gap-4 mt-4 pt-2 text-[11px] font-bold text-slate-400 uppercase tracking-wider border-t border-slate-100">
+          <div class="col-span-3">Font Family & Format</div>
+          <div class="col-span-6">Live Typeface Specimen (Rendered in Native Font)</div>
+          <div class="col-span-2">Weights Available</div>
+          <div class="col-span-1 text-right">Quick Apply</div>
+        </div>
+      </div>
+
+      <!-- Scrollable Font Rows List (Each Row in Its Actual Native Font) -->
+      <div class="flex-1 overflow-y-auto custom-scrollbar p-5 space-y-2.5">
+
+        <!-- 1. Inter -->
+        <div class="bg-white border border-slate-200 hover:border-[#D32F2F] rounded-lg p-3.5 transition shadow-2xs hover:shadow-xs grid grid-cols-12 gap-4 items-center group">
+          <div class="col-span-3">
+            <div class="flex items-center gap-2">
+              <span class="text-xs font-bold text-slate-900 group-hover:text-[#D32F2F] transition">Inter</span>
+              <span class="text-[9px] bg-red-100 text-[#D32F2F] font-bold px-1.5 py-0.2 rounded">Headings</span>
+            </div>
+            <div class="text-[10px] text-slate-400 mt-0.5">Variable TTF • Clean Neo-Grotesque</div>
+          </div>
+          <div class="col-span-6">
+            <!-- Rendered in Inter -->
+            <div style="font-family: 'Inter', sans-serif;" class="text-lg text-slate-800 font-bold tracking-tight">
+              Sphinx of black quartz, judge my vow. 1234567890
+            </div>
+            <div style="font-family: 'Inter', sans-serif;" class="text-xs text-slate-500 font-normal">
+              High micro-typographic legibility for astronomical telemetry slides and data tables.
+            </div>
+          </div>
+          <div class="col-span-2">
+            <span class="text-[11px] text-slate-600 bg-slate-100 px-2 py-0.5 rounded font-mono">9 Weights (100-900)</span>
+          </div>
+          <div class="col-span-1 text-right">
+            <button class="px-2.5 py-1 text-xs bg-red-50 text-[#D32F2F] border border-red-200 rounded font-semibold hover:bg-[#D32F2F] hover:text-white transition">
+              Set Title
+            </button>
+          </div>
+        </div>
+
+        <!-- 2. Segoe UI -->
+        <div class="bg-white border border-slate-200 hover:border-[#D32F2F] rounded-lg p-3.5 transition shadow-2xs hover:shadow-xs grid grid-cols-12 gap-4 items-center group">
+          <div class="col-span-3">
+            <div class="flex items-center gap-2">
+              <span class="text-xs font-bold text-slate-900 group-hover:text-[#D32F2F] transition">Segoe UI</span>
+              <span class="text-[9px] bg-blue-100 text-blue-700 font-bold px-1.5 py-0.2 rounded">Body Standard</span>
+            </div>
+            <div class="text-[10px] text-slate-400 mt-0.5">Windows Native OpenType • Fluent Standard</div>
+          </div>
+          <div class="col-span-6">
+            <!-- Rendered in Segoe UI -->
+            <div style="font-family: 'Segoe UI', system-ui, sans-serif;" class="text-lg text-slate-800 font-semibold">
+              The quick brown fox jumps over the lazy dog. 1234567890
+            </div>
+            <div style="font-family: 'Segoe UI', system-ui, sans-serif;" class="text-xs text-slate-500 font-normal">
+              Flawless Windows desktop presentation consistency and native subpixel rendering.
+            </div>
+          </div>
+          <div class="col-span-2">
+            <span class="text-[11px] text-slate-600 bg-slate-100 px-2 py-0.5 rounded font-mono">6 Weights (Light–Bold)</span>
+          </div>
+          <div class="col-span-1 text-right">
+            <button class="px-2.5 py-1 text-xs bg-blue-50 text-blue-700 border border-blue-200 rounded font-semibold hover:bg-blue-600 hover:text-white transition">
+              Set Body
+            </button>
+          </div>
+        </div>
+
+        <!-- 3. Montserrat -->
+        <div class="bg-white border border-slate-200 hover:border-[#D32F2F] rounded-lg p-3.5 transition shadow-2xs hover:shadow-xs grid grid-cols-12 gap-4 items-center group">
+          <div class="col-span-3">
+            <div class="flex items-center gap-2">
+              <span class="text-xs font-bold text-slate-900 group-hover:text-[#D32F2F] transition">Montserrat</span>
+              <span class="text-[9px] bg-slate-100 text-slate-600 px-1.5 py-0.2 rounded font-medium">Geometric</span>
+            </div>
+            <div class="text-[10px] text-slate-400 mt-0.5">TrueType • Urban Poster Sans</div>
+          </div>
+          <div class="col-span-6">
+            <!-- Rendered in Montserrat -->
+            <div style="font-family: 'Montserrat', sans-serif;" class="text-lg text-slate-900 font-extrabold uppercase tracking-wide">
+              SOLAR SYSTEM EXPLORATION 2026
+            </div>
+            <div style="font-family: 'Montserrat', sans-serif;" class="text-xs text-slate-600 font-medium">
+              Bold, assertive geometric titles with distinctive capital architecture.
+            </div>
+          </div>
+          <div class="col-span-2">
+            <span class="text-[11px] text-slate-600 bg-slate-100 px-2 py-0.5 rounded font-mono">9 Weights + Italics</span>
+          </div>
+          <div class="col-span-1 text-right">
+            <button class="px-2.5 py-1 text-xs bg-slate-100 text-slate-700 border border-slate-200 rounded font-semibold hover:bg-[#D32F2F] hover:text-white hover:border-[#D32F2F] transition">
+              Use Font
+            </button>
+          </div>
+        </div>
+
+        <!-- 4. Playfair Display -->
+        <div class="bg-white border border-slate-200 hover:border-[#D32F2F] rounded-lg p-3.5 transition shadow-2xs hover:shadow-xs grid grid-cols-12 gap-4 items-center group">
+          <div class="col-span-3">
+            <div class="flex items-center gap-2">
+              <span class="text-xs font-bold text-slate-900 group-hover:text-[#D32F2F] transition">Playfair Display</span>
+              <span class="text-[9px] bg-purple-100 text-purple-700 px-1.5 py-0.2 rounded font-medium">Editorial Serif</span>
+            </div>
+            <div class="text-[10px] text-slate-400 mt-0.5">OpenType • High Contrast Editorial</div>
+          </div>
+          <div class="col-span-6">
+            <!-- Rendered in Playfair Display -->
+            <div style="font-family: 'Playfair Display', serif;" class="text-xl text-slate-900 font-bold italic">
+              Celestial Mechanics & Harmonic Trajectories
+            </div>
+            <div style="font-family: 'Playfair Display', serif;" class="text-xs text-slate-600">
+              Graceful editorial sophistication suitable for keynote conference addresses.
+            </div>
+          </div>
+          <div class="col-span-2">
+            <span class="text-[11px] text-slate-600 bg-slate-100 px-2 py-0.5 rounded font-mono">6 Weights + Italics</span>
+          </div>
+          <div class="col-span-1 text-right">
+            <button class="px-2.5 py-1 text-xs bg-slate-100 text-slate-700 border border-slate-200 rounded font-semibold hover:bg-[#D32F2F] hover:text-white hover:border-[#D32F2F] transition">
+              Use Font
+            </button>
+          </div>
+        </div>
+
+        <!-- 5. Space Grotesk -->
+        <div class="bg-white border border-slate-200 hover:border-[#D32F2F] rounded-lg p-3.5 transition shadow-2xs hover:shadow-xs grid grid-cols-12 gap-4 items-center group">
+          <div class="col-span-3">
+            <div class="flex items-center gap-2">
+              <span class="text-xs font-bold text-slate-900 group-hover:text-[#D32F2F] transition">Space Grotesk</span>
+              <span class="text-[9px] bg-emerald-100 text-emerald-700 px-1.5 py-0.2 rounded font-medium">Sci-Tech Sans</span>
+            </div>
+            <div class="text-[10px] text-slate-400 mt-0.5">TrueType • Space Exploration Aesthetic</div>
+          </div>
+          <div class="col-span-6">
+            <!-- Rendered in Space Grotesk -->
+            <div style="font-family: 'Space Grotesk', sans-serif;" class="text-lg text-slate-900 font-bold">
+              Orbital Velocity: 29.78 km/s • Heliocentric Frame
+            </div>
+            <div style="font-family: 'Space Grotesk', sans-serif;" class="text-xs text-slate-600">
+              Engineered proportions optimized for technical data and scientific presentations.
+            </div>
+          </div>
+          <div class="col-span-2">
+            <span class="text-[11px] text-slate-600 bg-slate-100 px-2 py-0.5 rounded font-mono">5 Weights (300-700)</span>
+          </div>
+          <div class="col-span-1 text-right">
+            <button class="px-2.5 py-1 text-xs bg-slate-100 text-slate-700 border border-slate-200 rounded font-semibold hover:bg-[#D32F2F] hover:text-white hover:border-[#D32F2F] transition">
+              Use Font
+            </button>
+          </div>
+        </div>
+
+        <!-- 6. DM Sans -->
+        <div class="bg-white border border-slate-200 hover:border-[#D32F2F] rounded-lg p-3.5 transition shadow-2xs hover:shadow-xs grid grid-cols-12 gap-4 items-center group">
+          <div class="col-span-3">
+            <div class="flex items-center gap-2">
+              <span class="text-xs font-bold text-slate-900 group-hover:text-[#D32F2F] transition">DM Sans</span>
+              <span class="text-[9px] bg-slate-100 text-slate-600 px-1.5 py-0.2 rounded font-medium">Modern Sans</span>
+            </div>
+            <div class="text-[10px] text-slate-400 mt-0.5">OpenType • Low-Contrast Geometric</div>
+          </div>
+          <div class="col-span-6">
+            <!-- Rendered in DM Sans -->
+            <div style="font-family: 'DM Sans', sans-serif;" class="text-lg text-slate-800 font-bold">
+              Pack my box with five dozen liquor jugs.
+            </div>
+            <div style="font-family: 'DM Sans', sans-serif;" class="text-xs text-slate-600">
+              Clean, neutral character shapes providing fatigue-free reading across 50+ slides.
+            </div>
+          </div>
+          <div class="col-span-2">
+            <span class="text-[11px] text-slate-600 bg-slate-100 px-2 py-0.5 rounded font-mono">3 Weights + Italics</span>
+          </div>
+          <div class="col-span-1 text-right">
+            <button class="px-2.5 py-1 text-xs bg-slate-100 text-slate-700 border border-slate-200 rounded font-semibold hover:bg-[#D32F2F] hover:text-white hover:border-[#D32F2F] transition">
+              Use Font
+            </button>
+          </div>
+        </div>
+
+        <!-- 7. Fira Code / Roboto Mono -->
+        <div class="bg-white border border-slate-200 hover:border-[#D32F2F] rounded-lg p-3.5 transition shadow-2xs hover:shadow-xs grid grid-cols-12 gap-4 items-center group">
+          <div class="col-span-3">
+            <div class="flex items-center gap-2">
+              <span class="text-xs font-bold text-slate-900 group-hover:text-[#D32F2F] transition">Fira Code</span>
+              <span class="text-[9px] bg-amber-100 text-amber-800 px-1.5 py-0.2 rounded font-medium">Monospace Ligatures</span>
+            </div>
+            <div class="text-[10px] text-slate-400 mt-0.5">TrueType • Code & Telemetry</div>
+          </div>
+          <div class="col-span-6">
+            <!-- Rendered in Fira Code -->
+            <div style="font-family: 'Fira Code', monospace;" class="text-base text-slate-900 font-semibold bg-slate-50 p-1 rounded border border-slate-200 inline-block">
+              const delta_v = Math.sqrt(2 * GM * (1/r - 1/a));
+            </div>
+            <div style="font-family: 'Fira Code', monospace;" class="text-xs text-slate-500 mt-1">
+              Fixed pitch width for tables, chemical formulas, and mathematical notation.
+            </div>
+          </div>
+          <div class="col-span-2">
+            <span class="text-[11px] text-slate-600 bg-slate-100 px-2 py-0.5 rounded font-mono">5 Weights + Ligatures</span>
+          </div>
+          <div class="col-span-1 text-right">
+            <button class="px-2.5 py-1 text-xs bg-slate-100 text-slate-700 border border-slate-200 rounded font-semibold hover:bg-[#D32F2F] hover:text-white hover:border-[#D32F2F] transition">
+              Use Font
+            </button>
+          </div>
+        </div>
+
+        <!-- 8. Merriweather -->
+        <div class="bg-white border border-slate-200 hover:border-[#D32F2F] rounded-lg p-3.5 transition shadow-2xs hover:shadow-xs grid grid-cols-12 gap-4 items-center group">
+          <div class="col-span-3">
+            <div class="flex items-center gap-2">
+              <span class="text-xs font-bold text-slate-900 group-hover:text-[#D32F2F] transition">Merriweather</span>
+              <span class="text-[9px] bg-slate-100 text-slate-600 px-1.5 py-0.2 rounded font-medium">Text Serif</span>
+            </div>
+            <div class="text-[10px] text-slate-400 mt-0.5">OpenType • Screen-Optimized Serif</div>
+          </div>
+          <div class="col-span-6">
+            <!-- Rendered in Merriweather -->
+            <div style="font-family: 'Merriweather', serif;" class="text-base text-slate-900 font-bold">
+              Astronomical Telemetry: Mission Ephemeris JPL DE440
+            </div>
+            <div style="font-family: 'Merriweather', serif;" class="text-xs text-slate-600 leading-relaxed">
+              Warm, pleasant serif letterforms engineered for long narrative slide notes.
+            </div>
+          </div>
+          <div class="col-span-2">
+            <span class="text-[11px] text-slate-600 bg-slate-100 px-2 py-0.5 rounded font-mono">4 Weights + Italics</span>
+          </div>
+          <div class="col-span-1 text-right">
+            <button class="px-2.5 py-1 text-xs bg-slate-100 text-slate-700 border border-slate-200 rounded font-semibold hover:bg-[#D32F2F] hover:text-white hover:border-[#D32F2F] transition">
+              Use Font
+            </button>
+          </div>
+        </div>
+
+        <!-- 9. Cinzel -->
+        <div class="bg-white border border-slate-200 hover:border-[#D32F2F] rounded-lg p-3.5 transition shadow-2xs hover:shadow-xs grid grid-cols-12 gap-4 items-center group">
+          <div class="col-span-3">
+            <div class="flex items-center gap-2">
+              <span class="text-xs font-bold text-slate-900 group-hover:text-[#D32F2F] transition">Cinzel</span>
+              <span class="text-[9px] bg-slate-100 text-slate-600 px-1.5 py-0.2 rounded font-medium">Classical Caps</span>
+            </div>
+            <div class="text-[10px] text-slate-400 mt-0.5">TrueType • Roman Inscriptional</div>
+          </div>
+          <div class="col-span-6">
+            <!-- Rendered in Cinzel -->
+            <div style="font-family: 'Cinzel', serif;" class="text-lg text-slate-900 font-semibold tracking-widest">
+              ISPC ACADEMIC SLIDE DECK 2026
+            </div>
+            <div style="font-family: 'Cinzel', serif;" class="text-xs text-slate-500">
+              Classical Roman proportions suited for executive certificate and award slides.
+            </div>
+          </div>
+          <div class="col-span-2">
+            <span class="text-[11px] text-slate-600 bg-slate-100 px-2 py-0.5 rounded font-mono">3 Weights (400-700)</span>
+          </div>
+          <div class="col-span-1 text-right">
+            <button class="px-2.5 py-1 text-xs bg-slate-100 text-slate-700 border border-slate-200 rounded font-semibold hover:bg-[#D32F2F] hover:text-white hover:border-[#D32F2F] transition">
+              Use Font
+            </button>
+          </div>
+        </div>
+
+        <!-- 10. Courier Prime -->
+        <div class="bg-white border border-slate-200 hover:border-[#D32F2F] rounded-lg p-3.5 transition shadow-2xs hover:shadow-xs grid grid-cols-12 gap-4 items-center group">
+          <div class="col-span-3">
+            <div class="flex items-center gap-2">
+              <span class="text-xs font-bold text-slate-900 group-hover:text-[#D32F2F] transition">Courier Prime</span>
+              <span class="text-[9px] bg-slate-100 text-slate-600 px-1.5 py-0.2 rounded font-medium">Typewriter Mono</span>
+            </div>
+            <div class="text-[10px] text-slate-400 mt-0.5">TrueType • Standard Screenplay Pitch</div>
+          </div>
+          <div class="col-span-6">
+            <!-- Rendered in Courier Prime -->
+            <div style="font-family: 'Courier Prime', monospace;" class="text-base text-slate-900 font-normal">
+              DOCUMENT: DOC-SS-2026-TERR [CONFIDENTIAL]
+            </div>
+            <div style="font-family: 'Courier Prime', monospace;" class="text-xs text-slate-500">
+              Classic mechanical typewriter aesthetic for classified archive presentation themes.
+            </div>
+          </div>
+          <div class="col-span-2">
+            <span class="text-[11px] text-slate-600 bg-slate-100 px-2 py-0.5 rounded font-mono">4 Weights + Italics</span>
+          </div>
+          <div class="col-span-1 text-right">
+            <button class="px-2.5 py-1 text-xs bg-slate-100 text-slate-700 border border-slate-200 rounded font-semibold hover:bg-[#D32F2F] hover:text-white hover:border-[#D32F2F] transition">
+              Use Font
+            </button>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Right Column Footer: Font Cache Telemetry -->
+      <div class="h-[42px] bg-white border-t border-slate-200 px-5 flex items-center justify-between text-xs text-slate-500">
+        <div class="flex items-center gap-4">
+          <span class="flex items-center gap-1.5">
+            <i class="fa-solid fa-hard-drive text-slate-400"></i> Embedded Font Cache: <strong class="text-slate-700">842 KB</strong>
+          </span>
+          <span class="h-3 w-px bg-slate-300"></span>
+          <span class="flex items-center gap-1.5">
+            <i class="fa-solid fa-circle-check text-emerald-500"></i> All 12 slides render without missing glyphs
+          </span>
+        </div>
+        <div class="flex items-center gap-3">
+          <button class="text-slate-600 hover:text-slate-900 font-medium flex items-center gap-1">
+            <i class="fa-solid fa-arrows-rotate"></i> Refresh System Fonts
+          </button>
+          <span class="h-3 w-px bg-slate-300"></span>
+          <button class="text-[#D32F2F] font-bold hover:underline">
+            Export Font Package (.zip)
+          </button>
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+
+  <!-- APPLICATION STATUS BAR (Bottom Edge) -->
+  <div class="h-[30px] bg-[#f1f5f9] border-t border-slate-300 px-4 flex items-center justify-between text-xs text-slate-600 select-none">
+    <div class="flex items-center space-x-4">
+      <span class="flex items-center gap-1.5 font-medium">
+        <i class="fa-solid fa-file-powerpoint text-[#D32F2F]"></i> Slide 3 of 12
+      </span>
+      <span class="h-3.5 w-px bg-slate-300"></span>
+      <span class="font-medium text-slate-700">Office Theme (Custom Brand Kit Active)</span>
+      <span class="h-3.5 w-px bg-slate-300"></span>
+      <span class="flex items-center gap-1.5 text-emerald-700 font-semibold">
+        <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+        Brand Kit Synced: 6 Swatches, 2 Typefaces, Embedded Fonts ON
+      </span>
+    </div>
+
+    <!-- Right Controls: View Switchers & Zoom Slider -->
+    <div class="flex items-center space-x-4">
+      <div class="flex items-center space-x-1 border-r border-slate-300 pr-3">
+        <button class="w-6 h-6 hover:bg-slate-200 rounded flex items-center justify-center text-slate-600" title="Normal View">
+          <i class="fa-solid fa-table-cells-large text-xs"></i>
+        </button>
+        <button class="w-6 h-6 hover:bg-slate-200 rounded flex items-center justify-center text-slate-600" title="Slide Sorter">
+          <i class="fa-solid fa-grip text-xs"></i>
+        </button>
+        <button class="w-6 h-6 hover:bg-slate-200 rounded flex items-center justify-center text-slate-600" title="Reading View">
+          <i class="fa-regular fa-book-open text-xs"></i>
+        </button>
+        <button class="w-6 h-6 hover:bg-slate-200 rounded flex items-center justify-center text-[#D32F2F]" title="Slide Show (F5)">
+          <i class="fa-solid fa-play text-xs"></i>
+        </button>
+      </div>
+
+      <!-- Zoom Slider calibrated to 66% -->
+      <div class="flex items-center space-x-2">
+        <button class="text-slate-500 hover:text-slate-800 text-xs"><i class="fa-solid fa-minus"></i></button>
+        <div class="w-24 h-1.5 bg-slate-300 rounded-full relative overflow-hidden flex items-center">
+          <div class="h-full bg-[#D32F2F] rounded-full" style="width: 66%;"></div>
+        </div>
+        <button class="text-slate-500 hover:text-slate-800 text-xs"><i class="fa-solid fa-plus"></i></button>
+        <span class="font-mono text-xs font-semibold text-slate-700 w-8 text-right">66%</span>
+        <button class="ml-1 px-1.5 py-0.5 hover:bg-slate-200 rounded text-slate-700 text-xs font-medium" title="Fit slide to current window">
+          <i class="fa-solid fa-expand text-[10px]"></i>
+        </button>
+      </div>
+    </div>
+  </div>
+
+</body>
+</html>

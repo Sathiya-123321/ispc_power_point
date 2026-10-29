@@ -1,0 +1,734 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=1920, height=1080, initial-scale=1.0">
+  <title>13 Text Formatting - ISPC POWER POINT</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      box-sizing: border-box;
+      user-select: none;
+    }
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      margin: 0;
+      padding: 0;
+      width: 1920px;
+      height: 1080px;
+      overflow: hidden;
+      background-color: #E9ECF0;
+      color: #111111;
+      font-size: 13px;
+    }
+    .ribbon-btn {
+      transition: background-color 0.1s ease, border-color 0.1s ease;
+    }
+    .ribbon-btn:hover {
+      background-color: #E5E7EB;
+    }
+    .ribbon-btn-active {
+      background-color: #FDECEA !important;
+      border: 1px solid #D32F2F !important;
+      color: #D32F2F !important;
+    }
+    /* Group box styling */
+    .ribbon-group {
+      position: relative;
+      background: #FFFFFF;
+      border: 1px solid #C4CAD3;
+      border-radius: 6px;
+      height: 106px;
+      padding: 10px 12px 24px 12px;
+      display: flex;
+      align-items: center;
+    }
+    .ribbon-group-title {
+      position: absolute;
+      bottom: 6px;
+      left: 0;
+      right: 0;
+      text-align: center;
+      font-size: 11px;
+      font-weight: 500;
+      color: #1F1F1F;
+      line-height: 1;
+      pointer-events: none;
+    }
+    /* Custom scrollbars */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #F3F4F6;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #CBD5E1;
+      border-radius: 3px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #94A3B8;
+    }
+  </style>
+</head>
+<body class="flex flex-col h-screen select-none bg-[#E9ECF0]">
+
+  <!-- Top System / Environment Header Bar -->
+  <div class="h-[28px] bg-[#1E293B] text-white px-4 flex items-center justify-between text-[11px] font-medium border-b border-slate-700 z-50">
+    <div class="flex items-center gap-2">
+      <span class="inline-block w-2 h-2 rounded-full bg-[#D32F2F]"></span>
+      <span class="font-bold tracking-wide">13 Text Formatting</span>
+      <span class="text-slate-400">|</span>
+      <span class="text-slate-300">ISPC POWER POINT Desktop Environment (1920×1080)</span>
+    </div>
+    <div class="flex items-center gap-4 text-slate-400">
+      <span>Build 2026.1 Windows Edition</span>
+      <div class="flex items-center gap-1.5 text-emerald-400">
+        <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
+        <span>Ready</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- PowerPoint Title Bar -->
+  <header class="h-[42px] bg-[#F3F4F6] border-b border-[#C4CAD3] px-3 flex items-center justify-between select-none shrink-0">
+    <!-- Left: App Icon & Quick Access Tools -->
+    <div class="flex items-center gap-2">
+      <div class="w-6 h-6 rounded-full bg-[#D32F2F] text-white flex items-center justify-center font-bold text-xs shadow-sm">
+        P
+      </div>
+      <div class="flex items-center text-[#4B5563] ml-1">
+        <!-- Save -->
+        <button class="w-7 h-7 flex items-center justify-center rounded hover:bg-[#E5E7EB] hover:text-[#111111]" title="Save (Ctrl+S)">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M8 7H5a2 2 0 00-2 2v9a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-3m-1 4l-3 3m0 0l-3-3m3 3V4"/>
+          </svg>
+        </button>
+        <!-- Undo -->
+        <button class="w-7 h-7 flex items-center justify-center rounded hover:bg-[#E5E7EB] hover:text-[#111111]" title="Undo (Ctrl+Z)">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3 10h10a5 5 0 015 5v2m-15-7l4-4m-4 4l4 4"/>
+          </svg>
+        </button>
+        <!-- Redo -->
+        <button class="w-7 h-7 flex items-center justify-center rounded hover:bg-[#E5E7EB] hover:text-[#111111]" title="Redo (Ctrl+Y)">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 10H11a5 5 0 00-5 5v2m15-7l-4-4m4 4l-4 4"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Center: Document Title -->
+    <div class="flex items-center gap-2">
+      <span class="font-semibold text-[13px] text-[#111111]">Presentation1 - ISPC POWER POINT</span>
+    </div>
+
+    <!-- Right: Status, Search, Avatar, Window Controls -->
+    <div class="flex items-center gap-3">
+      <!-- Sync Status Pill -->
+      <div class="flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-white border border-[#C4CAD3] text-[11px] text-[#4B5563]">
+        <span class="w-1.5 h-1.5 rounded-full bg-[#10B981]"></span>
+        <span>Synced</span>
+      </div>
+
+      <!-- Command Search Box -->
+      <div class="relative flex items-center">
+        <svg class="w-3.5 h-3.5 absolute left-2.5 text-[#6B7280]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+        </svg>
+        <input type="text" placeholder="Search for a command (Ctrl+K)" class="w-[230px] h-[26px] bg-white border border-[#C4CAD3] rounded pl-8 pr-2 text-[11px] focus:outline-none focus:border-[#D32F2F] placeholder-[#6B7280]">
+      </div>
+
+      <!-- User Avatar -->
+      <div class="flex items-center gap-1.5 cursor-pointer pl-1">
+        <div class="w-6 h-6 rounded-full bg-[#EA580C] text-white flex items-center justify-center font-bold text-[10px]">
+          AM
+        </div>
+        <span class="text-[12px] font-medium text-[#374151]">Alex M.</span>
+        <svg class="w-3 h-3 text-[#6B7280]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+      </div>
+
+      <!-- Windows Controls -->
+      <div class="flex items-center ml-2 border-l border-[#C4CAD3] pl-2 text-[#4B5563]">
+        <button class="w-7 h-7 flex items-center justify-center hover:bg-[#E5E7EB]">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M5 12h14"/></svg>
+        </button>
+        <button class="w-7 h-7 flex items-center justify-center hover:bg-[#E5E7EB]">
+          <svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="1"/></svg>
+        </button>
+        <button class="w-7 h-7 flex items-center justify-center hover:bg-[#EF4444] hover:text-white">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Ribbon Tab Row -->
+  <nav class="h-[32px] bg-[#F3F4F6] border-b border-[#C4CAD3] px-3 flex items-center text-[12px] font-medium shrink-0">
+    <div class="flex items-center gap-1">
+      <button class="px-3 py-1 rounded text-[#4B5563] hover:text-[#111111] hover:bg-[#E5E7EB]">File</button>
+      <!-- Active Home Tab -->
+      <button class="px-3.5 py-1 text-[#D32F2F] font-semibold border-b-2 border-[#D32F2F] bg-white/70">Home</button>
+      <button class="px-3 py-1 rounded text-[#4B5563] hover:text-[#111111] hover:bg-[#E5E7EB]">Insert</button>
+      <button class="px-3 py-1 rounded text-[#4B5563] hover:text-[#111111] hover:bg-[#E5E7EB]">Design</button>
+      <button class="px-3 py-1 rounded text-[#4B5563] hover:text-[#111111] hover:bg-[#E5E7EB]">Animations</button>
+      <button class="px-3 py-1 rounded text-[#4B5563] hover:text-[#111111] hover:bg-[#E5E7EB]">Slide Show</button>
+      <button class="px-3 py-1 rounded text-[#4B5563] hover:text-[#111111] hover:bg-[#E5E7EB]">Review</button>
+      <button class="px-3 py-1 rounded text-[#4B5563] hover:text-[#111111] hover:bg-[#E5E7EB]">View</button>
+    </div>
+  </nav>
+
+  <!-- Ribbon Container: Exactly 120px height -->
+  <div class="h-[120px] bg-[#F3F4F6] border-b border-[#C4CAD3] px-3.5 py-1.5 flex items-center gap-2 select-none overflow-x-auto shrink-0">
+
+    <!-- 1. Clipboard Group -->
+    <div class="ribbon-group shrink-0 gap-2">
+      <!-- Large Paste -->
+      <button class="ribbon-btn flex flex-col items-center justify-center p-1 rounded hover:bg-[#E5E7EB] w-[46px] h-[68px]">
+        <svg class="w-6 h-6 text-[#1E293B]" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/>
+        </svg>
+        <span class="text-[12px] text-[#111111] leading-[16px] mt-0.5">Paste</span>
+        <svg class="w-2.5 h-2.5 text-gray-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+      </button>
+      <!-- Stacked Cut, Copy, Format Painter -->
+      <div class="flex flex-col justify-between h-[68px]">
+        <button class="ribbon-btn flex items-center gap-1.5 px-1.5 py-0.5 rounded text-[12px] text-[#111111] leading-[16px] hover:bg-[#E5E7EB]">
+          <svg class="w-3.5 h-3.5 text-[#4B5563]" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><line x1="20" y1="4" x2="8.12" y2="15.88"/><line x1="14.47" y1="14.48" x2="20" y2="20"/><line x1="8.12" y1="8.12" x2="12" y2="12"/></svg>
+          <span>Cut</span>
+        </button>
+        <button class="ribbon-btn flex items-center gap-1.5 px-1.5 py-0.5 rounded text-[12px] text-[#111111] leading-[16px] hover:bg-[#E5E7EB]">
+          <svg class="w-3.5 h-3.5 text-[#4B5563]" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
+          <span>Copy</span>
+        </button>
+        <button class="ribbon-btn flex items-center gap-1.5 px-1.5 py-0.5 rounded text-[12px] text-[#111111] leading-[16px] hover:bg-[#E5E7EB]">
+          <svg class="w-3.5 h-3.5 text-[#4B5563]" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M19 11l-8-8-8 8m16 0v7a2 2 0 01-2 2H7a2 2 0 01-2-2v-7m14 0l-3-3"/></svg>
+          <span>Format Painter</span>
+        </button>
+      </div>
+      <div class="ribbon-group-title">Clipboard</div>
+    </div>
+
+    <!-- 2. Slides Group -->
+    <div class="ribbon-group shrink-0 gap-2">
+      <!-- Large New Slide -->
+      <button class="ribbon-btn flex flex-col items-center justify-center p-1 rounded hover:bg-[#E5E7EB] w-[50px] h-[68px]">
+        <div class="relative">
+          <svg class="w-6 h-6 text-[#1E293B]" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M7 20h10"/></svg>
+          <span class="absolute -top-1 -right-1 text-[#D32F2F] text-xs font-bold leading-none">+</span>
+        </div>
+        <span class="text-[12px] text-[#111111] leading-[16px] mt-0.5">New Slide</span>
+        <svg class="w-2.5 h-2.5 text-gray-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+      </button>
+      <!-- Stacked Layout, Reset, Delete -->
+      <div class="flex flex-col justify-between h-[68px]">
+        <button class="ribbon-btn flex items-center gap-1.5 px-1.5 py-0.5 rounded text-[12px] text-[#111111] leading-[16px] hover:bg-[#E5E7EB]">
+          <svg class="w-3.5 h-3.5 text-[#4B5563]" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>
+          <span>Layout</span>
+        </button>
+        <button class="ribbon-btn flex items-center gap-1.5 px-1.5 py-0.5 rounded text-[12px] text-[#111111] leading-[16px] hover:bg-[#E5E7EB]">
+          <svg class="w-3.5 h-3.5 text-[#4B5563]" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
+          <span>Reset</span>
+        </button>
+        <button class="ribbon-btn flex items-center gap-1.5 px-1.5 py-0.5 rounded text-[12px] text-[#111111] leading-[16px] hover:bg-[#E5E7EB]">
+          <svg class="w-3.5 h-3.5 text-[#4B5563]" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
+          <span>Delete</span>
+        </button>
+      </div>
+      <div class="ribbon-group-title">Slides</div>
+    </div>
+
+    <!-- 3. Font Group (Highlight active font states: Calibri, 44 Active Highlighted, Bold Active #FDECEA, Color #D32F2F) -->
+    <div class="ribbon-group shrink-0 flex-col justify-start">
+      <div class="flex flex-col gap-1.5 w-[235px]">
+        <!-- Row 1: Font Family Dropdown & Size Box -->
+        <div class="flex items-center gap-1.5">
+          <!-- Font Name Dropdown -->
+          <div class="relative flex items-center h-[26px] bg-white border border-[#C4CAD3] rounded px-2 w-[124px] justify-between cursor-pointer hover:border-gray-400">
+            <span class="text-[12px] font-medium text-[#111111] truncate">Calibri</span>
+            <svg class="w-2.5 h-2.5 text-gray-500 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+          </div>
+          <!-- Font Size Box - ACTIVE HIGHLIGHTED 44 -->
+          <div class="relative flex items-center h-[26px] bg-[#FDECEA] border-2 border-[#D32F2F] rounded px-1.5 w-[52px] justify-between cursor-pointer shadow-sm">
+            <span class="text-[12px] font-bold text-[#D32F2F]">44</span>
+            <svg class="w-2.5 h-2.5 text-[#D32F2F] shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+          </div>
+          <!-- Grow / Shrink Font -->
+          <button class="w-6 h-[26px] flex items-center justify-center rounded hover:bg-[#E5E7EB] text-[#111111] text-[12px] font-bold" title="Increase Font Size">
+            A<span class="text-[9px] -translate-y-1">▲</span>
+          </button>
+          <button class="w-6 h-[26px] flex items-center justify-center rounded hover:bg-[#E5E7EB] text-[#111111] text-[11px] font-medium" title="Decrease Font Size">
+            A<span class="text-[8px] translate-y-0.5">▼</span>
+          </button>
+        </div>
+
+        <!-- Row 2: Styling buttons (Bold Active with #FDECEA fill, Color with #D32F2F swatch) -->
+        <div class="flex items-center gap-1">
+          <!-- Bold - ACTIVE -->
+          <button class="w-6 h-6 flex items-center justify-center rounded bg-[#FDECEA] border border-[#D32F2F] text-[#D32F2F] font-bold text-[13px] shadow-xs" title="Bold (Ctrl+B)">
+            B
+          </button>
+          <!-- Italic -->
+          <button class="w-6 h-6 flex items-center justify-center rounded hover:bg-[#E5E7EB] text-[#4B5563] italic font-serif text-[13px]" title="Italic (Ctrl+I)">
+            I
+          </button>
+          <!-- Underline -->
+          <button class="w-6 h-6 flex items-center justify-center rounded hover:bg-[#E5E7EB] text-[#4B5563] underline text-[12px] font-medium" title="Underline (Ctrl+U)">
+            U
+          </button>
+          <!-- Strikethrough -->
+          <button class="w-6 h-6 flex items-center justify-center rounded hover:bg-[#E5E7EB] text-[#4B5563] line-through text-[11px]" title="Strikethrough">
+            ab
+          </button>
+          <!-- Shadow -->
+          <button class="w-6 h-6 flex items-center justify-center rounded hover:bg-[#E5E7EB] text-[#4B5563] font-bold text-[12px] shadow-sm" title="Text Shadow">
+            S
+          </button>
+          <!-- Character Spacing -->
+          <button class="w-6 h-6 flex items-center justify-center rounded hover:bg-[#E5E7EB] text-[#4B5563] text-[10px] font-medium" title="Character Spacing">
+            AV
+          </button>
+          <!-- Font Color (#D32F2F indicator bar) -->
+          <button class="h-6 px-1 flex flex-col items-center justify-center rounded hover:bg-[#E5E7EB] ml-1" title="Font Color">
+            <span class="text-[12px] font-bold leading-none text-[#111111]">A</span>
+            <span class="w-4 h-1 bg-[#D32F2F] rounded-xs mt-0.5"></span>
+          </button>
+        </div>
+      </div>
+      <div class="ribbon-group-title">Font</div>
+    </div>
+
+    <!-- 4. Paragraph Group (Align Left Active with #FDECEA fill) -->
+    <div class="ribbon-group shrink-0 flex-col justify-start">
+      <div class="flex flex-col gap-1.5 w-[160px]">
+        <!-- Row 1: Bullets, Indent, Line Spacing -->
+        <div class="flex items-center gap-1">
+          <!-- Bullets -->
+          <button class="w-6 h-6 flex items-center justify-center rounded hover:bg-[#E5E7EB] text-[#4B5563]" title="Bullets">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><line x1="9" y1="6" x2="20" y2="6"/><line x1="9" y1="12" x2="20" y2="12"/><line x1="9" y1="18" x2="20" y2="18"/><circle cx="4" cy="6" r="1.5" fill="currentColor"/><circle cx="4" cy="12" r="1.5" fill="currentColor"/><circle cx="4" cy="18" r="1.5" fill="currentColor"/></svg>
+          </button>
+          <!-- Decrease Indent -->
+          <button class="w-6 h-6 flex items-center justify-center rounded hover:bg-[#E5E7EB] text-[#4B5563]" title="Decrease Indent">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><line x1="3" y1="6" x2="21" y2="6"/><line x1="9" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/><polyline points="6 9 3 12 6 15"/></svg>
+          </button>
+          <!-- Increase Indent -->
+          <button class="w-6 h-6 flex items-center justify-center rounded hover:bg-[#E5E7EB] text-[#4B5563]" title="Increase Indent">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><line x1="3" y1="6" x2="21" y2="6"/><line x1="9" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/><polyline points="3 9 6 12 3 15"/></svg>
+          </button>
+          <!-- Line Spacing -->
+          <button class="w-6 h-6 flex items-center justify-center rounded hover:bg-[#E5E7EB] text-[#4B5563]" title="Line Spacing">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polyline points="7 3 7 21"/><polyline points="4 6 7 3 10 6"/><polyline points="4 18 7 21 10 18"/><line x1="14" y1="6" x2="21" y2="6"/><line x1="14" y1="12" x2="21" y2="12"/><line x1="14" y1="18" x2="21" y2="18"/></svg>
+          </button>
+        </div>
+
+        <!-- Row 2: Align Left (Active #FDECEA fill), Center, Right, Justify -->
+        <div class="flex items-center gap-1">
+          <!-- Align Left - ACTIVE -->
+          <button class="w-6 h-6 flex items-center justify-center rounded bg-[#FDECEA] border border-[#D32F2F] text-[#D32F2F]" title="Align Left (Ctrl+L)">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="15" y2="12"/><line x1="3" y1="18" x2="18" y2="18"/></svg>
+          </button>
+          <!-- Center -->
+          <button class="w-6 h-6 flex items-center justify-center rounded hover:bg-[#E5E7EB] text-[#4B5563]" title="Center (Ctrl+E)">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><line x1="3" y1="6" x2="21" y2="6"/><line x1="6" y1="12" x2="18" y2="12"/><line x1="4" y1="18" x2="20" y2="18"/></svg>
+          </button>
+          <!-- Align Right -->
+          <button class="w-6 h-6 flex items-center justify-center rounded hover:bg-[#E5E7EB] text-[#4B5563]" title="Align Right (Ctrl+R)">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><line x1="3" y1="6" x2="21" y2="6"/><line x1="9" y1="12" x2="21" y2="12"/><line x1="6" y1="18" x2="21" y2="18"/></svg>
+          </button>
+          <!-- Justify -->
+          <button class="w-6 h-6 flex items-center justify-center rounded hover:bg-[#E5E7EB] text-[#4B5563]" title="Justify (Ctrl+J)">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+          </button>
+        </div>
+      </div>
+      <div class="ribbon-group-title">Paragraph</div>
+    </div>
+
+    <!-- 5. Drawing Group: Shapes gallery box, Arrange, Quick Styles, Fill, Outline -->
+    <div class="ribbon-group shrink-0 gap-2">
+      <!-- Mini Shapes Gallery Box -->
+      <div class="w-[84px] h-[66px] bg-white border border-[#C4CAD3] rounded p-1 flex flex-col justify-between">
+        <div class="grid grid-cols-4 gap-1 text-[#4B5563]">
+          <div class="w-3.5 h-3.5 border border-current"></div>
+          <div class="w-3.5 h-3.5 rounded-full border border-current"></div>
+          <div class="w-3.5 h-3.5 flex items-center justify-center text-[10px]">▲</div>
+          <div class="w-3.5 h-3.5 flex items-center justify-center text-[10px]">★</div>
+          <div class="w-3.5 h-3.5 flex items-center justify-center text-[10px]">➜</div>
+          <div class="w-3.5 h-3.5 border border-current rounded-xs"></div>
+          <div class="w-3.5 h-3.5 border-dashed border border-current"></div>
+          <div class="w-3.5 h-3.5 flex items-center justify-center text-[9px]">◇</div>
+        </div>
+        <div class="flex justify-end gap-1 text-[9px] text-gray-400 border-t border-gray-200 pt-0.5">
+          <span>▼</span>
+        </div>
+      </div>
+
+      <!-- Large Arrange -->
+      <button class="ribbon-btn flex flex-col items-center justify-center p-1 rounded hover:bg-[#E5E7EB] w-[46px] h-[68px]">
+        <svg class="w-5 h-5 text-[#1E293B]" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+          <rect x="7" y="7" width="13" height="13" rx="1"/>
+          <path d="M4 17V5a1 1 0 011-1h12"/>
+        </svg>
+        <span class="text-[12px] text-[#111111] leading-[16px] mt-0.5">Arrange</span>
+      </button>
+
+      <!-- Large Quick Styles -->
+      <button class="ribbon-btn flex flex-col items-center justify-center p-1 rounded hover:bg-[#E5E7EB] w-[50px] h-[68px]">
+        <div class="w-5 h-5 bg-[#D97706] rounded-xs shadow-xs border border-[#B45309]"></div>
+        <span class="text-[12px] text-[#111111] leading-[16px] mt-0.5">Quick Styles</span>
+      </button>
+
+      <!-- Stacked Shape Fill & Shape Outline -->
+      <div class="flex flex-col justify-around h-[68px]">
+        <button class="ribbon-btn flex items-center gap-1.5 px-1.5 py-0.5 rounded text-[12px] text-[#111111] leading-[16px] hover:bg-[#E5E7EB]">
+          <span class="w-3.5 h-3.5 rounded-full bg-[#3B82F6] border border-gray-300"></span>
+          <span>Shape Fill</span>
+        </button>
+        <button class="ribbon-btn flex items-center gap-1.5 px-1.5 py-0.5 rounded text-[12px] text-[#111111] leading-[16px] hover:bg-[#E5E7EB]">
+          <span class="w-3.5 h-3.5 rounded-full border-2 border-[#1E293B] bg-transparent"></span>
+          <span>Shape Outline</span>
+        </button>
+      </div>
+      <div class="ribbon-group-title">Drawing</div>
+    </div>
+
+    <!-- 6. Editing Group: Find, Replace, Select -->
+    <div class="ribbon-group shrink-0">
+      <div class="flex flex-col justify-between h-[68px] w-[86px]">
+        <button class="ribbon-btn flex items-center gap-1.5 px-1.5 py-0.5 rounded text-[12px] text-[#111111] leading-[16px] hover:bg-[#E5E7EB]">
+          <svg class="w-3.5 h-3.5 text-[#4B5563]" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+          <span>Find</span>
+        </button>
+        <button class="ribbon-btn flex items-center gap-1.5 px-1.5 py-0.5 rounded text-[12px] text-[#111111] leading-[16px] hover:bg-[#E5E7EB]">
+          <svg class="w-3.5 h-3.5 text-[#4B5563]" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
+          <span>Replace</span>
+        </button>
+        <button class="ribbon-btn flex items-center gap-1.5 px-1.5 py-0.5 rounded text-[12px] text-[#111111] leading-[16px] hover:bg-[#E5E7EB]">
+          <svg class="w-3.5 h-3.5 text-[#4B5563]" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M3 3l7.07 16.97 2.51-7.39 7.39-2.51L3 3z"/></svg>
+          <span>Select</span>
+        </button>
+      </div>
+      <div class="ribbon-group-title">Editing</div>
+    </div>
+
+  </div>
+
+  <!-- Main Work Area: Left Thumbnails + Center Slide Canvas + Docked Right Format Pane -->
+  <div class="flex-1 flex overflow-hidden">
+
+    <!-- LEFT THUMBNAIL PANE (300px wide) -->
+    <aside class="w-[300px] bg-white border-r border-[#C4CAD3] flex flex-col shrink-0 select-none">
+      <!-- Tabs: Slides / Outline -->
+      <div class="h-[34px] border-b border-[#C4CAD3] flex items-center justify-between px-3 bg-[#F9FAFB]">
+        <div class="flex items-center gap-4 text-[12px] font-medium">
+          <button class="text-[#D32F2F] font-semibold border-b-2 border-[#D32F2F] h-[34px] px-1">Slides</button>
+          <button class="text-[#6B7280] hover:text-[#111111] h-[34px] px-1">Outline</button>
+        </div>
+        <button class="text-[#9CA3AF] hover:text-[#111111] p-1">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <!-- Slide Thumbnails Container -->
+      <div class="flex-1 p-3 overflow-y-auto">
+        <!-- Thumbnail 1 (Active Selected with Red Border) -->
+        <div class="flex items-start gap-2 mb-4 group cursor-pointer">
+          <div class="flex flex-col items-center pt-1 text-[11px] font-semibold text-[#111111] w-4">
+            <span>1</span>
+            <span class="text-[#D97706] text-[10px]">★</span>
+          </div>
+
+          <div class="flex-1 border-2 border-[#D32F2F] rounded bg-white shadow-sm p-2 aspect-video relative flex flex-col justify-between overflow-hidden">
+            <!-- Active Indicator Pill on thumbnail -->
+            <div class="absolute top-1 right-1 w-2.5 h-2.5 rounded-full bg-[#D32F2F] flex items-center justify-center">
+              <svg class="w-2 h-2 text-white" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+            </div>
+            <div>
+              <div class="text-[8px] font-bold text-[#111111] border-b border-gray-200 pb-0.5">Solar System</div>
+              <ul class="text-[6px] text-[#4B5563] list-disc list-inside mt-1 leading-tight space-y-0.5">
+                <li>Sun</li>
+                <li>Planets</li>
+                <li>Moons</li>
+              </ul>
+            </div>
+            <div class="text-[5px] text-gray-300 self-end font-mono">16:9</div>
+          </div>
+        </div>
+
+        <!-- Add Slide Prompt -->
+        <button class="w-[calc(100%-24px)] ml-6 h-[40px] border border-dashed border-[#94A3B8] rounded bg-gray-50/50 hover:bg-gray-100 flex items-center justify-center gap-1.5 text-[11px] text-[#4B5563] font-medium transition-colors">
+          <span class="text-sm font-bold text-[#D32F2F]">+</span>
+          <span>New Slide</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- CENTER WORKSPACE CANVAS (#E9ECF0 background) -->
+    <main class="flex-1 relative flex flex-col bg-[#E9ECF0] overflow-hidden">
+      <!-- Slide Viewport -->
+      <div class="flex-1 flex items-center justify-center p-8 overflow-auto relative">
+
+        <!-- 16:9 Slide Canvas (Pure White, Shadowed) -->
+        <div class="w-[960px] h-[540px] bg-white shadow-2xl relative flex flex-col p-10 border border-[#CBD5E1] select-none shrink-0">
+
+          <!-- TITLE BOX: SELECTED WITH 8 SQUARE EDIT HANDLES -->
+          <div class="relative w-full mb-6">
+            <!-- The Selection Box Overlay with dashed border and 8 square resize handles -->
+            <div class="relative border-2 border-dashed border-[#3B82F6] bg-blue-50/20 p-2 rounded-xs">
+              <!-- Top-Left Handle -->
+              <div class="absolute -top-1.5 -left-1.5 w-3 h-3 bg-white border-2 border-[#1D4ED8] rounded-xs shadow-xs z-20 cursor-nwse-resize"></div>
+              <!-- Top-Center Handle -->
+              <div class="absolute -top-1.5 left-1/2 -translate-x-1/2 w-3 h-3 bg-white border-2 border-[#1D4ED8] rounded-xs shadow-xs z-20 cursor-ns-resize"></div>
+              <!-- Top-Right Handle -->
+              <div class="absolute -top-1.5 -right-1.5 w-3 h-3 bg-white border-2 border-[#1D4ED8] rounded-xs shadow-xs z-20 cursor-nesw-resize"></div>
+              <!-- Middle-Left Handle -->
+              <div class="absolute top-1/2 -translate-y-1/2 -left-1.5 w-3 h-3 bg-white border-2 border-[#1D4ED8] rounded-xs shadow-xs z-20 cursor-ew-resize"></div>
+              <!-- Middle-Right Handle -->
+              <div class="absolute top-1/2 -translate-y-1/2 -right-1.5 w-3 h-3 bg-white border-2 border-[#1D4ED8] rounded-xs shadow-xs z-20 cursor-ew-resize"></div>
+              <!-- Bottom-Left Handle -->
+              <div class="absolute -bottom-1.5 -left-1.5 w-3 h-3 bg-white border-2 border-[#1D4ED8] rounded-xs shadow-xs z-20 cursor-nesw-resize"></div>
+              <!-- Bottom-Center Handle -->
+              <div class="absolute -bottom-1.5 left-1/2 -translate-x-1/2 w-3 h-3 bg-white border-2 border-[#1D4ED8] rounded-xs shadow-xs z-20 cursor-ns-resize"></div>
+              <!-- Bottom-Right Handle -->
+              <div class="absolute -bottom-1.5 -right-1.5 w-3 h-3 bg-white border-2 border-[#1D4ED8] rounded-xs shadow-xs z-20 cursor-nwse-resize"></div>
+
+              <!-- Title Text: Bold Calibri 44px -->
+              <h1 class="text-[44px] font-bold leading-none text-[#111111] tracking-tight selection:bg-blue-200">
+                Solar System<span class="inline-block w-0.5 h-[40px] bg-[#D32F2F] ml-1 align-middle animate-pulse"></span>
+              </h1>
+            </div>
+          </div>
+
+          <!-- Body Content Placeholder Box (Standard dashed layout container) -->
+          <div class="w-full border border-dashed border-[#CBD5E1] p-6 rounded-xs flex-1 flex flex-col justify-start">
+            <ul class="space-y-4">
+              <li class="flex items-center gap-3">
+                <span class="w-2.5 h-2.5 rounded-full bg-[#D32F2F] shrink-0"></span>
+                <span class="text-[26px] font-medium text-[#1F2937]">Sun</span>
+              </li>
+              <li class="flex items-center gap-3">
+                <span class="w-2.5 h-2.5 rounded-full bg-[#D32F2F] shrink-0"></span>
+                <span class="text-[26px] font-medium text-[#1F2937]">Planets</span>
+              </li>
+              <li class="flex items-center gap-3">
+                <span class="w-2.5 h-2.5 rounded-full bg-[#D32F2F] shrink-0"></span>
+                <span class="text-[26px] font-medium text-[#1F2937]">Moons</span>
+              </li>
+            </ul>
+          </div>
+
+          <!-- Slide Watermark Info -->
+          <div class="absolute bottom-3 right-5 text-[10px] font-mono tracking-widest text-slate-300">
+            16:9 STANDARD WIDESCREEN
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Notes Bar (Above bottom status bar) -->
+      <div class="h-[28px] bg-white border-t border-[#C4CAD3] px-4 flex items-center justify-between text-[11px] text-[#4B5563] shrink-0">
+        <div class="flex items-center gap-2 cursor-pointer hover:text-[#111111]">
+          <svg class="w-3.5 h-3.5 text-gray-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+          <span class="font-medium">Click to add notes</span>
+        </div>
+        <div class="text-[11px] text-gray-400">Comments (0)</div>
+      </div>
+    </main>
+
+    <!-- DOCKED RIGHT PANE: "Format Text" (320px wide, clean 16px padding) -->
+    <aside class="w-[320px] bg-white border-l border-[#C4CAD3] flex flex-col shrink-0 select-none shadow-sm">
+      <!-- Pane Header -->
+      <div class="h-[42px] border-b border-[#C4CAD3] px-4 flex items-center justify-between bg-[#F9FAFB] shrink-0">
+        <div class="flex items-center gap-2">
+          <svg class="w-4 h-4 text-[#D32F2F]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h8m-8 6h16"/>
+          </svg>
+          <h2 class="font-bold text-[13px] text-[#111111]">Format Text</h2>
+        </div>
+        <div class="flex items-center gap-1">
+          <button class="w-6 h-6 flex items-center justify-center rounded hover:bg-gray-200 text-gray-500 hover:text-black" title="Pin / Dock options">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+          </button>
+          <button class="w-6 h-6 flex items-center justify-center rounded hover:bg-red-50 text-gray-500 hover:text-[#D32F2F]" title="Close Pane">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Pane Content (Scrollable, 16px padding) -->
+      <div class="flex-1 overflow-y-auto p-4 space-y-3.5">
+
+        <!-- Accordion 1 (Expanded): Text Fill -->
+        <div class="border border-[#CBD5E1] rounded-md overflow-hidden bg-white shadow-2xs">
+          <!-- Accordion Header -->
+          <div class="bg-[#F8FAFC] px-3.5 py-2.5 flex items-center justify-between cursor-pointer border-b border-[#E2E8F0]">
+            <div class="flex items-center gap-2">
+              <svg class="w-3.5 h-3.5 text-[#D32F2F] rotate-90 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7"/></svg>
+              <span class="text-[12px] font-bold text-[#0F172A]">Text Fill</span>
+            </div>
+            <span class="text-[10px] text-emerald-600 font-semibold bg-emerald-50 px-1.5 py-0.5 rounded">Active</span>
+          </div>
+
+          <!-- Accordion Body: Fill Options -->
+          <div class="p-3.5 space-y-3 bg-white text-[12px]">
+            <!-- Radio Fill Types -->
+            <div class="space-y-1.5">
+              <label class="flex items-center gap-2 cursor-pointer">
+                <input type="radio" name="text-fill" class="text-[#D32F2F] focus:ring-[#D32F2F]">
+                <span class="text-[#475569]">No Fill</span>
+              </label>
+              <label class="flex items-center gap-2 cursor-pointer font-medium text-[#111111]">
+                <input type="radio" name="text-fill" checked class="text-[#D32F2F] focus:ring-[#D32F2F] accent-[#D32F2F]">
+                <span>Solid Fill</span>
+              </label>
+              <label class="flex items-center gap-2 cursor-pointer">
+                <input type="radio" name="text-fill" class="text-[#D32F2F] focus:ring-[#D32F2F]">
+                <span class="text-[#475569]">Gradient Fill</span>
+              </label>
+              <label class="flex items-center gap-2 cursor-pointer">
+                <input type="radio" name="text-fill" class="text-[#D32F2F] focus:ring-[#D32F2F]">
+                <span class="text-[#475569]">Picture or Texture Fill</span>
+              </label>
+              <label class="flex items-center gap-2 cursor-pointer">
+                <input type="radio" name="text-fill" class="text-[#D32F2F] focus:ring-[#D32F2F]">
+                <span class="text-[#475569]">Pattern Fill</span>
+              </label>
+            </div>
+
+            <!-- Solid Fill Settings Box -->
+            <div class="pt-2 border-t border-gray-100 space-y-3">
+              <!-- Color Row -->
+              <div class="flex items-center justify-between">
+                <span class="text-[12px] text-[#334155] font-medium">Color:</span>
+                <div class="flex items-center gap-2">
+                  <div class="flex items-center gap-1.5 px-2 py-1 border border-[#C4CAD3] rounded bg-white cursor-pointer hover:border-gray-400 shadow-2xs">
+                    <!-- Color Swatch #111111 -->
+                    <span class="w-4 h-4 rounded-xs bg-[#111111] border border-gray-300"></span>
+                    <span class="text-[11px] font-mono text-[#334155]">#111111</span>
+                    <svg class="w-2.5 h-2.5 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Transparency Slider Row -->
+              <div class="space-y-1.5">
+                <div class="flex items-center justify-between text-[12px]">
+                  <span class="text-[#334155] font-medium">Transparency:</span>
+                  <span class="font-mono text-[11px] font-semibold text-[#111111] bg-gray-100 px-1.5 py-0.5 rounded border border-gray-200">0%</span>
+                </div>
+                <div class="flex items-center gap-3">
+                  <input type="range" min="0" max="100" value="0" class="w-full accent-[#D32F2F] cursor-pointer h-1.5 bg-gray-200 rounded-lg">
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Accordion 2 (Collapsed): Text Outline -->
+        <div class="border border-[#CBD5E1] rounded-md overflow-hidden bg-white shadow-2xs">
+          <div class="bg-[#F8FAFC] px-3.5 py-2.5 flex items-center justify-between cursor-pointer hover:bg-gray-100">
+            <div class="flex items-center gap-2">
+              <svg class="w-3.5 h-3.5 text-gray-400 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7"/></svg>
+              <span class="text-[12px] font-medium text-[#334155]">Text Outline</span>
+            </div>
+            <span class="text-[10px] text-gray-400">Solid / Gradient</span>
+          </div>
+        </div>
+
+        <!-- Accordion 3 (Collapsed): Text Effects -->
+        <div class="border border-[#CBD5E1] rounded-md overflow-hidden bg-white shadow-2xs">
+          <div class="bg-[#F8FAFC] px-3.5 py-2.5 flex items-center justify-between cursor-pointer hover:bg-gray-100">
+            <div class="flex items-center gap-2">
+              <svg class="w-3.5 h-3.5 text-gray-400 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7"/></svg>
+              <span class="text-[12px] font-medium text-[#334155]">Text Effects</span>
+            </div>
+            <span class="text-[10px] text-gray-400">Shadow, Glow, 3D</span>
+          </div>
+        </div>
+
+        <!-- Accordion 4 (Collapsed): Spacing & Bullets -->
+        <div class="border border-[#CBD5E1] rounded-md overflow-hidden bg-white shadow-2xs">
+          <div class="bg-[#F8FAFC] px-3.5 py-2.5 flex items-center justify-between cursor-pointer hover:bg-gray-100">
+            <div class="flex items-center gap-2">
+              <svg class="w-3.5 h-3.5 text-gray-400 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7"/></svg>
+              <span class="text-[12px] font-medium text-[#334155]">Spacing & Bullets</span>
+            </div>
+            <span class="text-[10px] text-gray-400">Margins, Baseline</span>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Docked Pane Footer / Quick Action -->
+      <div class="p-3 border-t border-[#C4CAD3] bg-[#F9FAFB] flex items-center justify-between text-[11px] text-gray-500">
+        <button class="text-[#D32F2F] hover:underline font-medium">Reset to Default</button>
+        <span class="text-gray-400">Auto-applied</span>
+      </div>
+    </aside>
+
+  </div>
+
+  <!-- Bottom Desktop Status Bar -->
+  <footer class="h-[26px] bg-[#F3F4F6] border-t border-[#C4CAD3] px-3 flex items-center justify-between text-[11px] text-[#4B5563] shrink-0 select-none">
+    <div class="flex items-center gap-3">
+      <div class="flex items-center gap-1.5">
+        <svg class="w-3.5 h-3.5 text-gray-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+        <span class="font-medium text-[#111111]">Slide 1 of 1</span>
+      </div>
+      <span class="text-gray-300">|</span>
+      <span>Office Theme</span>
+      <span class="text-gray-300">|</span>
+      <span>English (United States)</span>
+      <span class="text-gray-300">|</span>
+      <span class="flex items-center gap-1 text-emerald-600">
+        <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+        <span>No proofing errors</span>
+      </span>
+    </div>
+
+    <!-- Right Controls: View Modes & Zoom -->
+    <div class="flex items-center gap-3">
+      <!-- View mode buttons -->
+      <div class="flex items-center gap-0.5">
+        <!-- Normal (Selected) -->
+        <button class="w-5 h-5 flex items-center justify-center rounded bg-[#FDECEA] text-[#D32F2F]" title="Normal View">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="1"/><path d="M3 9h18M9 21V9"/></svg>
+        </button>
+        <!-- Slide Sorter -->
+        <button class="w-5 h-5 flex items-center justify-center rounded hover:bg-gray-200 text-gray-600" title="Slide Sorter">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>
+        </button>
+        <!-- Reading View -->
+        <button class="w-5 h-5 flex items-center justify-center rounded hover:bg-gray-200 text-gray-600" title="Reading View">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 016.5 17H20M4 4.5A2.5 2.5 0 016.5 2H20v20H6.5A2.5 2.5 0 014 19.5v-15z"/></svg>
+        </button>
+        <!-- Slide Show -->
+        <button class="w-5 h-5 flex items-center justify-center rounded hover:bg-gray-200 text-gray-600" title="Slide Show (F5)">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+        </button>
+      </div>
+
+      <span class="text-gray-300">|</span>
+
+      <!-- Zoom Slider -->
+      <div class="flex items-center gap-2">
+        <button class="text-gray-500 hover:text-black font-bold text-xs">-</button>
+        <input type="range" min="20" max="200" value="66" class="w-20 accent-[#D32F2F] h-1 bg-gray-300 rounded cursor-pointer">
+        <button class="text-gray-500 hover:text-black font-bold text-xs">+</button>
+        <span class="w-8 text-right font-mono text-[11px] font-medium text-[#111111]">66%</span>
+      </div>
+
+      <!-- Fit to Window Button -->
+      <button class="w-5 h-5 flex items-center justify-center rounded hover:bg-gray-200 text-gray-600" title="Fit slide to current window">
+        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="1"/><path d="M8 3v18M16 3v18M3 8h18M3 16h18"/></svg>
+      </button>
+    </div>
+  </footer>
+
+</body>
+</html>

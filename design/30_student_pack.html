@@ -1,0 +1,709 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=1920, height=1080">
+  <title>31 Student Pack - ISPC POWER POINT</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Playfair+Display:ital,wght@0,600;1,400&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              red: '#D32F2F',
+              redHover: '#B71C1C',
+              darkRed: '#8B0000',
+              accent: '#E53935'
+            },
+            slateDark: {
+              900: '#0B132B',
+              850: '#111B38',
+              800: '#1E293B',
+              700: '#334155'
+            }
+          },
+          fontFamily: {
+            sans: ['Segoe UI', 'Inter', 'system-ui', 'sans-serif'],
+            display: ['Inter', 'Segoe UI', 'sans-serif'],
+            mono: ['JetBrains Mono', 'Consolas', 'monospace']
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      overflow: hidden;
+      background-color: #0f172a;
+      user-select: none;
+      font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+    }
+    /* Windows scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #f1f5f9;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 3px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #94a3b8;
+    }
+    .custom-gradient-card {
+      background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+    }
+  </style>
+</head>
+<body class="w-[1920px] h-[1080px] flex flex-col bg-slate-100 text-slate-800 antialiased overflow-hidden">
+
+  <!-- ================= TOP ENVIRONMENT FRAME TITLE BAR ================= -->
+  <div class="h-[30px] bg-[#0A0E1A] text-slate-300 text-[11px] px-3 flex items-center justify-between border-b border-slate-800 select-none z-50">
+    <div class="flex items-center gap-2">
+      <span class="inline-flex items-center px-1.5 py-0.5 rounded font-mono font-semibold bg-red-600/20 text-red-400 border border-red-500/30 text-[10px]">
+        31 STUDENT PACK
+      </span>
+      <span class="text-slate-400">ISPC POWER POINT Desktop Environment (1920×1080) • Academic & Student Toolkit Suite v4.2</span>
+    </div>
+    <div class="flex items-center gap-4 text-[11px]">
+      <div class="flex items-center gap-1.5 text-emerald-400">
+        <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
+        <span class="font-medium">Academic License: Active & Verified</span>
+      </div>
+      <span class="text-slate-600">|</span>
+      <div class="text-slate-400 flex items-center gap-1">
+        <i class="fa-solid fa-graduation-cap text-indigo-400 text-[10px]"></i>
+        <span>ISPC Campus Cloud Sync</span>
+      </div>
+      <span class="text-slate-600">|</span>
+      <span class="text-slate-400 font-mono text-[10px]">Templates Cache: Ready (3 Tools)</span>
+    </div>
+  </div>
+
+  <!-- ================= POWERPOINT APPLICATION TITLE BAR ================= -->
+  <header class="h-[40px] bg-[#1E293B] text-slate-100 px-3 flex items-center justify-between border-b border-slate-700/60 select-none z-40">
+    <!-- Left: App Brand & Quick Access -->
+    <div class="flex items-center gap-2">
+      <div class="w-6 h-6 rounded bg-[#D32F2F] flex items-center justify-center text-white font-bold text-xs shadow-sm shadow-red-900/50">
+        P
+      </div>
+      <div class="flex items-center text-slate-400 gap-1 pl-1 border-r border-slate-700 pr-2.5">
+        <button class="w-6 h-6 rounded hover:bg-slate-700 flex items-center justify-center text-slate-300 transition-colors" title="Save (Ctrl+S)">
+          <i class="fa-regular fa-floppy-disk text-[11px]"></i>
+        </button>
+        <button class="w-6 h-6 rounded hover:bg-slate-700 flex items-center justify-center text-slate-400 hover:text-slate-200 transition-colors" title="Undo (Ctrl+Z)">
+          <i class="fa-solid fa-arrow-rotate-left text-[11px]"></i>
+        </button>
+        <button class="w-6 h-6 rounded hover:bg-slate-700 flex items-center justify-center text-slate-400 hover:text-slate-200 transition-colors" title="Redo (Ctrl+Y)">
+          <i class="fa-solid fa-arrow-rotate-right text-[11px]"></i>
+        </button>
+      </div>
+
+      <!-- File Name & Sync Pill -->
+      <div class="flex items-center gap-2 pl-2">
+        <span class="font-semibold text-xs text-slate-200 tracking-wide">Presentation1 - ISPC POWER POINT</span>
+        <span class="inline-flex items-center gap-1 text-[10px] text-emerald-400 bg-emerald-950/60 border border-emerald-500/30 px-1.5 py-0.5 rounded-full font-medium">
+          <i class="fa-solid fa-cloud-check text-[9px]"></i> Cloud Synced
+        </span>
+      </div>
+    </div>
+
+    <!-- Center: Universal Search / Command Bar -->
+    <div class="w-[480px]">
+      <div class="relative flex items-center">
+        <i class="fa-solid fa-magnifying-glass absolute left-3 text-slate-400 text-xs"></i>
+        <input type="text"
+               placeholder="Search templates, academic tools, citation formats (Alt+Q)"
+               value="Search templates & student tools (Alt+Q)"
+               class="w-full bg-slate-900/70 border border-slate-700/80 rounded-md py-1 pl-8 pr-16 text-xs text-slate-200 placeholder-slate-400 focus:outline-none focus:border-red-500/70 font-sans" readonly>
+        <kbd class="absolute right-2 text-[10px] bg-slate-800 text-slate-400 border border-slate-700 px-1.5 py-0.5 rounded">Alt+Q</kbd>
+      </div>
+    </div>
+
+    <!-- Right: Collaboration, Profile, Window Controls -->
+    <div class="flex items-center gap-2">
+      <!-- Presence Avatars -->
+      <div class="flex items-center -space-x-1.5 mr-1">
+        <div class="w-6 h-6 rounded-full bg-slate-700 border-2 border-slate-800 flex items-center justify-center text-[10px] font-bold text-slate-200" title="Sarah K. (Editor)">SK</div>
+        <div class="w-6 h-6 rounded-full bg-amber-600 border-2 border-slate-800 flex items-center justify-center text-[10px] font-bold text-white" title="Alex M. (You)">AM</div>
+      </div>
+
+      <button class="flex items-center gap-1.5 px-3 py-1 bg-[#D32F2F] hover:bg-[#B71C1C] text-white text-xs font-medium rounded shadow-sm transition-colors">
+        <i class="fa-solid fa-user-plus text-[10px]"></i>
+        <span>Share Deck</span>
+      </button>
+
+      <div class="h-4 w-px bg-slate-700 mx-1"></div>
+
+      <!-- Window min/max/close -->
+      <div class="flex items-center text-slate-400">
+        <button class="w-7 h-7 hover:bg-slate-700 hover:text-white flex items-center justify-center transition-colors">
+          <i class="fa-solid fa-minus text-[10px]"></i>
+        </button>
+        <button class="w-7 h-7 hover:bg-slate-700 hover:text-white flex items-center justify-center transition-colors">
+          <i class="fa-regular fa-square text-[10px]"></i>
+        </button>
+        <button class="w-7 h-7 hover:bg-red-600 hover:text-white flex items-center justify-center transition-colors">
+          <i class="fa-solid fa-xmark text-xs"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ================= RIBBON TABS BAR ================= -->
+  <div class="h-[34px] bg-[#1E293B] border-b border-slate-700/80 px-2 flex items-center justify-between text-xs text-slate-300 select-none">
+    <div class="flex items-center h-full space-x-0.5">
+      <button class="px-3.5 h-full font-bold text-white bg-[#D32F2F] hover:bg-[#B71C1C] transition-colors flex items-center">
+        FILE
+      </button>
+      <button class="px-3 h-full hover:bg-slate-800 text-slate-300 hover:text-white transition-colors flex items-center">
+        Home
+      </button>
+      <button class="px-3 h-full hover:bg-slate-800 text-slate-300 hover:text-white transition-colors flex items-center">
+        Insert
+      </button>
+      <button class="px-3 h-full hover:bg-slate-800 text-slate-300 hover:text-white transition-colors flex items-center">
+        Design
+      </button>
+      <button class="px-3 h-full hover:bg-slate-800 text-slate-300 hover:text-white transition-colors flex items-center">
+        Transitions
+      </button>
+      <button class="px-3 h-full hover:bg-slate-800 text-slate-300 hover:text-white transition-colors flex items-center">
+        Animations
+      </button>
+      <button class="px-3 h-full hover:bg-slate-800 text-slate-300 hover:text-white transition-colors flex items-center">
+        Slide Show
+      </button>
+      <button class="px-3 h-full hover:bg-slate-800 text-slate-300 hover:text-white transition-colors flex items-center">
+        Review
+      </button>
+      <button class="px-3 h-full hover:bg-slate-800 text-slate-300 hover:text-white transition-colors flex items-center">
+        View
+      </button>
+      <!-- Active Tab: Student Pack & Academic Tools -->
+      <button class="px-3.5 h-full relative font-semibold text-white bg-slate-800 flex items-center gap-1.5 border-t-2 border-[#D32F2F]">
+        <i class="fa-solid fa-graduation-cap text-[#D32F2F] text-[11px]"></i>
+        <span>Student Pack</span>
+        <span class="w-1.5 h-1.5 rounded-full bg-red-500"></span>
+      </button>
+    </div>
+
+    <!-- Quick Action / Preset badge on right -->
+    <div class="flex items-center gap-2 text-[11px] text-slate-400 pr-2">
+      <span class="flex items-center gap-1 bg-slate-800/80 px-2 py-0.5 rounded border border-slate-700/60">
+        <i class="fa-solid fa-book-bookmark text-indigo-400 text-[10px]"></i>
+        <span>Catalog: Higher Education & High School</span>
+      </span>
+      <span class="text-slate-600">•</span>
+      <span class="text-slate-300 font-medium">Curated Academic Utilities</span>
+    </div>
+  </div>
+
+  <!-- ================= SUB-RIBBON / CONTEXT TOOLBAR ================= -->
+  <div class="h-[46px] bg-[#243044] border-b border-slate-700/90 px-4 flex items-center justify-between text-xs text-slate-200">
+    <div class="flex items-center gap-4">
+      <div class="flex items-center gap-2 pr-4 border-r border-slate-600/70">
+        <button class="flex items-center gap-1.5 px-2.5 py-1 bg-slate-700/70 hover:bg-slate-700 text-white rounded text-xs border border-slate-600 transition-colors">
+          <i class="fa-solid fa-arrow-left text-[10px]"></i>
+          <span>Back to Deck</span>
+        </button>
+        <button class="flex items-center gap-1.5 px-2.5 py-1 bg-slate-700/70 hover:bg-slate-700 text-slate-200 rounded text-xs border border-slate-600 transition-colors">
+          <i class="fa-solid fa-rotate text-[10px]"></i>
+          <span>Reset Formats</span>
+        </button>
+      </div>
+
+      <!-- Quick Filter Pills -->
+      <div class="flex items-center gap-1.5">
+        <span class="text-[11px] text-slate-400 font-medium mr-1">Filter Utilities:</span>
+        <span class="px-2.5 py-0.5 rounded-full bg-[#D32F2F] text-white font-medium text-[11px] shadow-sm">All Academic (3)</span>
+        <span class="px-2.5 py-0.5 rounded-full bg-slate-700/60 hover:bg-slate-700 text-slate-300 text-[11px] cursor-pointer">Research & Sourcing</span>
+        <span class="px-2.5 py-0.5 rounded-full bg-slate-700/60 hover:bg-slate-700 text-slate-300 text-[11px] cursor-pointer">Presentation Delivery</span>
+        <span class="px-2.5 py-0.5 rounded-full bg-slate-700/60 hover:bg-slate-700 text-slate-300 text-[11px] cursor-pointer">Thesis Formats</span>
+      </div>
+    </div>
+
+    <!-- Academic Mode Indicator & Target Slide -->
+    <div class="flex items-center gap-3">
+      <div class="flex items-center gap-1.5 bg-slate-800/90 border border-slate-700 px-3 py-1 rounded text-xs">
+        <span class="text-slate-400">Target Insertion:</span>
+        <span class="font-semibold text-red-400">After Slide 3 (Active Selection)</span>
+        <i class="fa-solid fa-chevron-down text-[9px] text-slate-400 ml-1"></i>
+      </div>
+      <div class="flex items-center gap-1.5 text-xs text-slate-300 bg-indigo-950/40 border border-indigo-700/40 px-2.5 py-1 rounded">
+        <i class="fa-solid fa-shield-halved text-indigo-400 text-[11px]"></i>
+        <span>Plagiarism Safe & Turnitin Formatted</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= MAIN CONTENT AREA (HUB VIEW) ================= -->
+  <main class="flex-1 overflow-y-auto px-10 py-7 bg-slate-900/95 flex flex-col justify-between relative">
+    <!-- Subtle Background grid pattern for presentation workbench vibe -->
+    <div class="absolute inset-0 bg-[radial-gradient(#334155_1px,transparent_1px)] [background-size:24px_24px] opacity-25 pointer-events-none"></div>
+
+    <!-- HUB HEADER BANNER -->
+    <div class="relative z-10 mb-5 flex items-start justify-between">
+      <div>
+        <div class="flex items-center gap-2 mb-1">
+          <span class="px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider bg-red-500/20 text-red-400 border border-red-500/30 rounded">
+            Student Edition & Research Suite
+          </span>
+          <span class="text-xs text-slate-400">• High-Fidelity Academic Slide Generators</span>
+        </div>
+        <h1 class="text-2xl font-bold text-white tracking-tight flex items-center gap-3">
+          <i class="fa-solid fa-graduation-cap text-[#D32F2F]"></i>
+          <span>Student Pack Utility Hub</span>
+        </h1>
+        <p class="text-xs text-slate-400 mt-1 max-w-2xl leading-relaxed">
+          Streamline university, high school, and lab presentations with automated academic utilities. Generate standard citation overlays, compile formatted bibliographies, and rehearse with custom presentation countdown timers.
+        </p>
+      </div>
+
+      <!-- Quick Stats / Helper widget -->
+      <div class="flex items-center gap-4 bg-slate-800/90 border border-slate-700/80 rounded-lg p-3 shadow-md backdrop-blur">
+        <div class="text-center px-2">
+          <div class="text-[10px] uppercase font-semibold text-slate-400 tracking-wider">Citation Engine</div>
+          <div class="text-sm font-bold text-emerald-400 flex items-center justify-center gap-1">
+            <i class="fa-solid fa-check text-[10px]"></i> CSL 1.0.2
+          </div>
+        </div>
+        <div class="h-8 w-px bg-slate-700"></div>
+        <div class="text-center px-2">
+          <div class="text-[10px] uppercase font-semibold text-slate-400 tracking-wider">Default Style</div>
+          <div class="text-sm font-bold text-slate-200">APA 7th Ed.</div>
+        </div>
+        <div class="h-8 w-px bg-slate-700"></div>
+        <div class="text-center px-2">
+          <div class="text-[10px] uppercase font-semibold text-slate-400 tracking-wider">Deck Theme Match</div>
+          <div class="text-sm font-bold text-indigo-400">Office Celestial</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ================= 3 TEMPLATE UTILITY CARDS SIDE BY SIDE ================= -->
+    <div class="relative z-10 grid grid-cols-3 gap-7 items-stretch flex-1 max-h-[720px] mb-2">
+
+      <!-- ================= CARD 1: CITATION SLIDE GENERATOR ================= -->
+      <div class="bg-white rounded-xl shadow-xl border border-slate-200/90 flex flex-col justify-between overflow-hidden hover:border-slate-300 transition-all hover:shadow-2xl">
+        <!-- Card Top Bar & Badge -->
+        <div class="p-5 pb-3">
+          <div class="flex items-center justify-between mb-3">
+            <div class="w-10 h-10 rounded-lg bg-red-50 text-[#D32F2F] flex items-center justify-center text-lg border border-red-100 shadow-sm">
+              <i class="fa-solid fa-quote-left"></i>
+            </div>
+            <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200">
+              <i class="fa-solid fa-bolt text-[9px]"></i> Auto-Sourced
+            </span>
+          </div>
+
+          <h2 class="text-lg font-bold text-slate-900 tracking-tight flex items-center gap-2">
+            <span>Citation Slide Generator</span>
+          </h2>
+          <p class="text-xs text-slate-500 mt-1 leading-snug">
+            Create quote cards with verified DOI references, journal timestamps, and formatted footnote callouts.
+          </p>
+
+          <!-- Interactive Options Form -->
+          <div class="mt-4 space-y-2.5">
+            <div>
+              <label class="block text-[11px] font-semibold text-slate-700 mb-1">Citation Standard & Format</label>
+              <div class="grid grid-cols-3 gap-1.5 text-center text-xs">
+                <button class="py-1 px-2 rounded border border-red-500 bg-red-50 text-[#D32F2F] font-bold text-[11px] shadow-sm">APA 7th</button>
+                <button class="py-1 px-2 rounded border border-slate-200 bg-slate-50 text-slate-600 hover:bg-slate-100 text-[11px]">MLA 9th</button>
+                <button class="py-1 px-2 rounded border border-slate-200 bg-slate-50 text-slate-600 hover:bg-slate-100 text-[11px]">Chicago</button>
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-[11px] font-semibold text-slate-700 mb-1">Quote Source / DOI Quick Lookup</label>
+              <div class="relative">
+                <input type="text"
+                       value="10.1038/s41586-023-06604-x (Nature Astrophysics)"
+                       class="w-full text-xs bg-slate-50 border border-slate-300 rounded px-2.5 py-1.5 text-slate-800 font-mono pr-7 focus:outline-none focus:border-red-500" readonly>
+                <i class="fa-solid fa-check text-emerald-600 text-xs absolute right-2.5 top-2.5"></i>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Slide Preview Box -->
+        <div class="px-5 py-2">
+          <div class="text-[10px] uppercase font-bold text-slate-400 tracking-wider mb-1.5 flex items-center justify-between">
+            <span>Dynamic Slide Preview</span>
+            <span class="text-slate-500 font-normal">16:9 Academic Layout</span>
+          </div>
+
+          <!-- Preview Frame (Dark Slide Theme Matching Deck) -->
+          <div class="w-full h-[180px] bg-[#0B132B] rounded-lg p-3.5 border border-slate-800 text-white flex flex-col justify-between shadow-inner relative overflow-hidden group">
+            <div class="absolute top-0 left-0 w-1.5 h-full bg-[#D32F2F]"></div>
+
+            <div class="flex items-center justify-between pl-2">
+              <span class="text-[9px] font-mono tracking-wider text-red-400 uppercase font-semibold">Slide 4 • Academic Citation</span>
+              <span class="text-[9px] text-slate-400 font-mono">ISPC Labs Deck</span>
+            </div>
+
+            <!-- Quote in actual display font -->
+            <div class="pl-2 my-auto">
+              <p class="font-serif italic text-xs leading-relaxed text-slate-200 line-clamp-3">
+                &ldquo;Orbital resonance in planetary migration suggests high-entropy initial conditions, proving solar nebular instability occurred early in the Jovian era.&rdquo;
+              </p>
+              <p class="text-[10px] text-slate-400 mt-1 font-medium font-sans">
+                — Dr. Elena Rostova et al., <span class="text-slate-300 italic">Journal of Astronomical Physics</span> (2024)
+              </p>
+            </div>
+
+            <!-- Footnote citation -->
+            <div class="pl-2 pt-1.5 border-t border-slate-800/80 flex items-center justify-between text-[8px] text-slate-400 font-mono">
+              <span>DOI: 10.1038/s41586-023-06604-x</span>
+              <span class="text-red-400 font-semibold">[Ref 01]</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card Footer Action -->
+        <div class="p-5 pt-3 bg-slate-50/80 border-t border-slate-200/80 flex items-center justify-between">
+          <div class="flex items-center gap-1.5 text-[11px] text-slate-500">
+            <i class="fa-solid fa-circle-info text-slate-400 text-xs"></i>
+            <span>Includes auto-callout footnote</span>
+          </div>
+
+          <button class="px-5 py-2 bg-[#D32F2F] hover:bg-[#B71C1C] text-white rounded-lg font-semibold text-xs flex items-center gap-2 shadow-sm transition-transform active:scale-95">
+            <i class="fa-solid fa-plus text-[10px]"></i>
+            <span>Insert</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- ================= CARD 2: APA / MLA BIBLIOGRAPHY SLIDE ================= -->
+      <div class="bg-white rounded-xl shadow-xl border border-slate-200/90 flex flex-col justify-between overflow-hidden hover:border-slate-300 transition-all hover:shadow-2xl">
+        <!-- Card Top Bar & Badge -->
+        <div class="p-5 pb-3">
+          <div class="flex items-center justify-between mb-3">
+            <div class="w-10 h-10 rounded-lg bg-indigo-50 text-indigo-600 flex items-center justify-center text-lg border border-indigo-100 shadow-sm">
+              <i class="fa-solid fa-book-open"></i>
+            </div>
+            <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-indigo-50 text-indigo-700 border border-indigo-200">
+              <i class="fa-solid fa-list-ol text-[9px]"></i> Multi-Entry
+            </span>
+          </div>
+
+          <h2 class="text-lg font-bold text-slate-900 tracking-tight flex items-center gap-2">
+            <span>APA / MLA Bibliography Slide</span>
+          </h2>
+          <p class="text-xs text-slate-500 mt-1 leading-snug">
+            Generates a clean, hanging-indent reference list formatted according to official academic style guidelines.
+          </p>
+
+          <!-- Interactive Options Form -->
+          <div class="mt-4 space-y-2.5">
+            <div class="flex items-center justify-between">
+              <label class="text-[11px] font-semibold text-slate-700">Style Engine Selection</label>
+              <span class="text-[10px] text-slate-500 font-mono">3 Entries Ready</span>
+            </div>
+            <div class="grid grid-cols-2 gap-2">
+              <label class="flex items-center gap-2 p-2 rounded-lg border border-red-500/80 bg-red-50/50 cursor-pointer">
+                <input type="radio" name="bib_style" checked class="text-red-600 focus:ring-red-500">
+                <div>
+                  <div class="text-xs font-bold text-slate-900 leading-none">APA 7th Edition</div>
+                  <div class="text-[10px] text-slate-500 mt-0.5">Author (Year). Title. Publisher.</div>
+                </div>
+              </label>
+
+              <label class="flex items-center gap-2 p-2 rounded-lg border border-slate-200 bg-slate-50 hover:bg-slate-100/70 cursor-pointer">
+                <input type="radio" name="bib_style" class="text-red-600 focus:ring-red-500">
+                <div>
+                  <div class="text-xs font-bold text-slate-900 leading-none">MLA 9th Edition</div>
+                  <div class="text-[10px] text-slate-500 mt-0.5">Author. &ldquo;Title.&rdquo; Container, Year.</div>
+                </div>
+              </label>
+            </div>
+
+            <div class="flex items-center justify-between pt-1">
+              <label class="flex items-center gap-1.5 text-[11px] text-slate-600 cursor-pointer">
+                <input type="checkbox" checked class="rounded text-red-600 focus:ring-red-500">
+                <span>Enable Hanging Indent formatting (0.5 in)</span>
+              </label>
+              <span class="text-[10px] text-indigo-600 font-medium cursor-pointer hover:underline">+ Import BibTeX</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Slide Preview Box -->
+        <div class="px-5 py-2">
+          <div class="text-[10px] uppercase font-bold text-slate-400 tracking-wider mb-1.5 flex items-center justify-between">
+            <span>Dynamic Slide Preview</span>
+            <span class="text-slate-500 font-normal">Hanging Indent Sample</span>
+          </div>
+
+          <!-- Preview Frame -->
+          <div class="w-full h-[180px] bg-[#0B132B] rounded-lg p-3.5 border border-slate-800 text-white flex flex-col justify-between shadow-inner relative overflow-hidden">
+            <div class="flex items-center justify-between border-b border-slate-800 pb-1.5">
+              <span class="text-[11px] font-bold text-white tracking-wide">References Cited</span>
+              <span class="text-[9px] font-mono text-slate-400 bg-slate-800 px-1.5 py-0.5 rounded">APA 7.0</span>
+            </div>
+
+            <!-- Hanging Indent Mock -->
+            <div class="space-y-2 py-1 text-[9px] text-slate-300 font-sans">
+              <div class="pl-3 -indent-3 leading-tight">
+                <span class="text-white font-medium">Hawking, S. W.</span> (2020). <span class="italic text-slate-300">A Brief History of Time & Cosmic Topology</span>. Bantam Books.
+              </div>
+              <div class="pl-3 -indent-3 leading-tight">
+                <span class="text-white font-medium">Rostova, E., &amp; Alvarez, M.</span> (2024). Jovian core migrations during early accretion. <span class="italic text-slate-300">Astrophysical Journal</span>, 942(1), 108–119.
+              </div>
+              <div class="pl-3 -indent-3 leading-tight">
+                <span class="text-white font-medium">Sagan, C.</span> (1994). <span class="italic text-slate-300">Pale Blue Dot: A Vision of the Human Future in Space</span>. Random House.
+              </div>
+            </div>
+
+            <div class="pt-1 border-t border-slate-800/80 flex items-center justify-between text-[8px] text-slate-500 font-mono">
+              <span>Auto-numbered 1 to 3</span>
+              <span class="text-emerald-400">Validated Reference Syntax</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card Footer Action -->
+        <div class="p-5 pt-3 bg-slate-50/80 border-t border-slate-200/80 flex items-center justify-between">
+          <div class="flex items-center gap-1.5 text-[11px] text-slate-500">
+            <i class="fa-solid fa-file-export text-slate-400 text-xs"></i>
+            <span>Places at end of deck</span>
+          </div>
+
+          <button class="px-5 py-2 bg-[#D32F2F] hover:bg-[#B71C1C] text-white rounded-lg font-semibold text-xs flex items-center gap-2 shadow-sm transition-transform active:scale-95">
+            <i class="fa-solid fa-plus text-[10px]"></i>
+            <span>Insert</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- ================= CARD 3: PRESENTATION COUNTDOWN TIMER ================= -->
+      <div class="bg-white rounded-xl shadow-xl border-2 border-red-500/40 flex flex-col justify-between overflow-hidden hover:border-red-500 transition-all hover:shadow-2xl relative">
+        <!-- Accent top highlight banner -->
+        <div class="absolute top-0 inset-x-0 h-1 bg-[#D32F2F]"></div>
+
+        <!-- Card Top Bar & Badge -->
+        <div class="p-5 pb-3">
+          <div class="flex items-center justify-between mb-3">
+            <div class="w-10 h-10 rounded-lg bg-red-100 text-[#D32F2F] flex items-center justify-center text-lg border border-red-200 shadow-sm">
+              <i class="fa-solid fa-stopwatch-20"></i>
+            </div>
+            <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-red-100 text-[#D32F2F] border border-red-200">
+              <i class="fa-solid fa-star text-[9px]"></i> Rehearse & Present
+            </span>
+          </div>
+
+          <h2 class="text-lg font-bold text-slate-900 tracking-tight flex items-center gap-2">
+            <span>Presentation Countdown Timer</span>
+          </h2>
+          <p class="text-xs text-slate-500 mt-1 leading-snug">
+            Embed an interactive presentation timer overlay with custom minute thresholds, audio bell, and rehearsal pacing.
+          </p>
+
+          <!-- Interactive Inputs: Minutes Input Box & Style -->
+          <div class="mt-4 space-y-2.5">
+            <div>
+              <div class="flex items-center justify-between mb-1">
+                <label class="text-[11px] font-semibold text-slate-700">Timer Duration (Minutes)</label>
+                <span class="text-[10px] text-red-600 font-semibold">Standard Defense: 10m</span>
+              </div>
+
+              <!-- Minutes Input Container -->
+              <div class="flex items-center gap-2">
+                <div class="relative flex-1">
+                  <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-slate-400 text-xs">
+                    <i class="fa-regular fa-clock"></i>
+                  </div>
+                  <input type="number"
+                         min="1"
+                         max="60"
+                         value="10"
+                         class="w-full pl-8 pr-12 py-1.5 bg-slate-50 border-2 border-red-500/70 rounded-lg text-sm font-bold text-slate-900 focus:outline-none focus:border-[#D32F2F]" placeholder="10">
+                  <span class="absolute right-3 inset-y-0 flex items-center text-xs font-semibold text-slate-400">MIN</span>
+                </div>
+
+                <!-- Preset Pills -->
+                <div class="flex items-center gap-1">
+                  <button class="px-2 py-1.5 rounded bg-slate-100 hover:bg-slate-200 text-[11px] font-semibold text-slate-700">3m</button>
+                  <button class="px-2 py-1.5 rounded bg-slate-100 hover:bg-slate-200 text-[11px] font-semibold text-slate-700">5m</button>
+                  <button class="px-2 py-1.5 rounded bg-red-100 text-red-700 text-[11px] font-bold border border-red-300">10m</button>
+                  <button class="px-2 py-1.5 rounded bg-slate-100 hover:bg-slate-200 text-[11px] font-semibold text-slate-700">15m</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Timer Overlay Style Options -->
+            <div class="grid grid-cols-2 gap-2 pt-1 text-[11px]">
+              <label class="flex items-center gap-1.5 text-slate-700 cursor-pointer">
+                <input type="checkbox" checked class="rounded text-red-600 focus:ring-red-500">
+                <span>Sound warning at 1 min</span>
+              </label>
+              <label class="flex items-center gap-1.5 text-slate-700 cursor-pointer">
+                <input type="checkbox" checked class="rounded text-red-600 focus:ring-red-500">
+                <span>Presenter view only</span>
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <!-- Slide Preview Box (Timer Preview) -->
+        <div class="px-5 py-2">
+          <div class="text-[10px] uppercase font-bold text-slate-400 tracking-wider mb-1.5 flex items-center justify-between">
+            <span>Timer Widget Live Preview</span>
+            <span class="text-red-500 font-semibold text-[10px] flex items-center gap-1">
+              <span class="w-1.5 h-1.5 rounded-full bg-red-500 animate-ping"></span> Live Mockup
+            </span>
+          </div>
+
+          <!-- Preview Frame -->
+          <div class="w-full h-[180px] bg-[#0B132B] rounded-lg p-3.5 border border-slate-800 text-white flex flex-col justify-between shadow-inner relative overflow-hidden">
+            <!-- Simulated Slide Backdrop Content -->
+            <div class="opacity-30 pointer-events-none flex items-center justify-between border-b border-slate-700 pb-1">
+              <span class="text-[10px] font-mono text-slate-300">ISPC Defense Presentation • Slide 1</span>
+              <span class="text-[9px] text-slate-400">1080p Stage</span>
+            </div>
+
+            <!-- Floating Overlay Widget Card in Center -->
+            <div class="my-auto mx-auto w-[240px] bg-slate-900/90 border border-slate-700/80 rounded-xl p-3 shadow-2xl backdrop-blur text-center relative">
+              <div class="text-[9px] uppercase tracking-wider text-slate-400 font-semibold mb-0.5 flex items-center justify-center gap-1">
+                <i class="fa-solid fa-hourglass-half text-red-400 text-[9px]"></i>
+                <span>Remaining Speech Time</span>
+              </div>
+
+              <!-- Big Bold Digital Countdown Display -->
+              <div class="text-3xl font-mono font-bold tracking-tight text-white flex items-center justify-center gap-1 my-0.5">
+                <span class="text-red-400">09</span>
+                <span class="text-red-500 animate-pulse">:</span>
+                <span class="text-white">42</span>
+              </div>
+
+              <!-- Radial / Linear Progress Bar -->
+              <div class="w-full bg-slate-800 h-1.5 rounded-full overflow-hidden mt-1.5">
+                <div class="bg-gradient-to-r from-red-500 to-amber-500 h-full rounded-full w-[82%]"></div>
+              </div>
+
+              <div class="flex items-center justify-between text-[8px] text-slate-400 font-mono mt-1">
+                <span>00:00</span>
+                <span class="text-emerald-400 font-semibold">Pacing: Optimal</span>
+                <span>10:00 Max</span>
+              </div>
+            </div>
+
+            <div class="pt-1 border-t border-slate-800/80 flex items-center justify-between text-[8px] text-slate-500 font-mono">
+              <span>Corner Docked or Centered</span>
+              <span class="text-amber-400">Audible Cue: Soft Chime</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card Footer Action with specified #D32F2F button -->
+        <div class="p-5 pt-3 bg-red-50/50 border-t border-red-100 flex items-center justify-between">
+          <div class="flex items-center gap-1.5 text-[11px] text-slate-600">
+            <i class="fa-solid fa-circle-check text-red-500 text-xs"></i>
+            <span class="font-medium text-slate-700">10 min timer configured</span>
+          </div>
+
+          <button class="px-5 py-2 bg-[#D32F2F] hover:bg-[#B71C1C] text-white rounded-lg font-bold text-xs flex items-center gap-2 shadow-md hover:shadow-red-900/30 transition-transform active:scale-95">
+            <i class="fa-solid fa-stopwatch text-[11px]"></i>
+            <span>Insert</span>
+          </button>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- ================= BOTTOM TOOLKIT FOOTER / DOCK BAR ================= -->
+    <div class="relative z-10 bg-slate-800/95 border border-slate-700/80 rounded-xl px-5 py-3 flex items-center justify-between shadow-lg backdrop-blur">
+      <div class="flex items-center gap-6">
+        <div class="flex items-center gap-2.5">
+          <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 shadow-sm shadow-emerald-400/50"></span>
+          <div>
+            <span class="text-xs font-semibold text-white">Student Pack Extension v2.4</span>
+            <span class="text-[11px] text-slate-400 ml-2">Synced with Zotero, Mendeley & BibTeX formats</span>
+          </div>
+        </div>
+
+        <div class="h-4 w-px bg-slate-700"></div>
+
+        <div class="flex items-center gap-2 text-xs text-slate-300">
+          <i class="fa-solid fa-keyboard text-slate-400 text-xs"></i>
+          <span>Shortcut: Press <kbd class="px-1.5 py-0.5 rounded bg-slate-700 text-slate-200 border border-slate-600 font-mono text-[10px]">Ctrl + Alt + S</kbd> anywhere to summon Student Hub</span>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-3">
+        <button class="px-3 py-1.5 rounded-lg border border-slate-600 text-slate-300 hover:text-white hover:bg-slate-700/70 text-xs transition-colors flex items-center gap-1.5">
+          <i class="fa-solid fa-download text-[10px]"></i>
+          <span>Download Extra Academic Templates</span>
+        </button>
+        <button class="px-3.5 py-1.5 rounded-lg bg-slate-700 hover:bg-slate-600 text-white text-xs font-semibold transition-colors flex items-center gap-1.5">
+          <i class="fa-solid fa-gear text-[10px]"></i>
+          <span>Toolkit Settings</span>
+        </button>
+      </div>
+    </div>
+  </main>
+
+  <!-- ================= POWERPOINT DESKTOP STATUS BAR ================= -->
+  <footer class="h-[28px] bg-[#1E293B] border-t border-slate-700/90 px-3 flex items-center justify-between text-[11px] text-slate-300 select-none z-50">
+    <div class="flex items-center gap-4">
+      <span class="hover:text-white cursor-pointer font-medium">Slide 3 of 12</span>
+      <span class="text-slate-600">|</span>
+      <span class="hover:text-white cursor-pointer flex items-center gap-1">
+        <i class="fa-regular fa-file-powerpoint text-red-400 text-[10px]"></i> Office Theme (Celestial)
+      </span>
+      <span class="text-slate-600">|</span>
+      <span class="text-emerald-400 flex items-center gap-1">
+        <i class="fa-solid fa-circle-check text-[10px]"></i> Academic Rules: Enforced (APA/MLA)
+      </span>
+      <span class="text-slate-600">|</span>
+      <span class="text-slate-400 flex items-center gap-1">
+        <i class="fa-solid fa-shield-cat text-indigo-400 text-[10px]"></i> Student Pack Ready
+      </span>
+    </div>
+
+    <!-- Right Controls: View Switchers & Zoom Slider (66%) -->
+    <div class="flex items-center gap-3">
+      <div class="flex items-center gap-1 pr-2 border-r border-slate-700">
+        <button class="w-6 h-5 rounded hover:bg-slate-700 flex items-center justify-center text-slate-400 hover:text-slate-200" title="Normal View">
+          <i class="fa-solid fa-table-columns text-[10px]"></i>
+        </button>
+        <button class="w-6 h-5 rounded hover:bg-slate-700 flex items-center justify-center text-slate-400 hover:text-slate-200" title="Slide Sorter">
+          <i class="fa-solid fa-grip text-[10px]"></i>
+        </button>
+        <button class="w-6 h-5 rounded hover:bg-slate-700 flex items-center justify-center text-slate-400 hover:text-slate-200" title="Reading View">
+          <i class="fa-solid fa-book-open-reader text-[10px]"></i>
+        </button>
+        <button class="w-6 h-5 rounded hover:bg-slate-700 flex items-center justify-center text-red-400 hover:text-red-300" title="Slide Show (F5)">
+          <i class="fa-solid fa-play text-[9px]"></i>
+        </button>
+      </div>
+
+      <!-- Zoom Controller calibrated to 66% -->
+      <div class="flex items-center gap-2">
+        <button class="text-slate-400 hover:text-white text-xs font-bold leading-none">-</button>
+        <div class="w-20 bg-slate-700 h-1 rounded-full relative">
+          <div class="bg-red-500 h-1 rounded-full w-[66%]"></div>
+          <div class="w-2.5 h-2.5 rounded-full bg-white absolute top-1/2 -mt-[5px] left-[66%] -ml-[5px] shadow"></div>
+        </div>
+        <button class="text-slate-400 hover:text-white text-xs font-bold leading-none">+</button>
+        <span class="w-8 text-right font-mono text-[11px] text-slate-300">66%</span>
+        <button class="ml-1 text-slate-400 hover:text-white" title="Fit slide to current window">
+          <i class="fa-solid fa-arrows-to-eye text-[11px]"></i>
+        </button>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>

@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=1920, height=1080, initial-scale=1.0" name="viewport"/>
+<title>13 Text Formatting - ISPC POWER POINT</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<style>
+    * {
+      box-sizing: border-box;
+      user-select: none;
+    }
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      margin: 0;
+      padding: 0;
+      width: 1920px;
+      height: 1080px;
+      overflow: hidden;
+      background-color: #E9ECF0;
+      color: #111111;
+      font-size: 13px;
+    }
+    .ribbon-btn {
+      transition: background-color 0.1s ease, border-color 0.1s ease;
+    }
+    .ribbon-btn:hover {
+      background-color: #E5E7EB;
+    }
+    .ribbon-btn-active {
+      background-color: #FDECEA !important;
+      border: 1px solid #D32F2F !important;
+      color: #D32F2F !important;
+    }
+    /* Group box styling */
+    .ribbon-group {
+      position: relative;
+      background: #FFFFFF;
+      border: 1px solid #C4CAD3;
+      border-radius: 6px;
+      height: 106px;
+      padding: 10px 12px 24px 12px;
+      display: flex;
+      align-items: center;
+    }
+    .ribbon-group-title {
+      position: absolute;
+      bottom: 6px;
+      left: 0;
+      right: 0;
+      text-align: center;
+      font-size: 11px;
+      font-weight: 500;
+      color: #1F1F1F;
+      line-height: 1;
+      pointer-events: none;
+    }
+    /* Custom scrollbars */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #F3F4F6;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #CBD5E1;
+      border-radius: 3px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #94A3B8;
+    }
+  </style>
+</head>
+<body class="flex flex-col h-screen select-none bg-[#E9ECF0]">
+<!-- Top System / Environment Header Bar -->
+<div class="h-[28px] bg-[#1E293B] text-white px-4 flex items-center justify-between text-[11px] font-medium border-b border-slate-700 z-50">
+<div class="flex items-center gap-2"><span class="inline-block w-2 h-2 rounded-full bg-[#D32F2F]"></span><span class="font-bold tracking-wide">14 Image Tools</span><span class="text-slate-400">|</span><span class="text-slate-300">ISPC POWER POINT Desktop Environment (1920×1080)</span></div>
+<div class="flex items-center gap-4 text-slate-400">
+<span>Build 2026.1 Windows Edition</span>
+<div class="flex items-center gap-1.5 text-emerald-400">
+<span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
+<span>Ready</span>
+</div>
+</div>
+</div>
+<!-- PowerPoint Title Bar -->
+<header class="h-[42px] bg-[#F3F4F6] border-b border-[#C4CAD3] px-3 flex items-center justify-between select-none shrink-0">
+<!-- Left: App Icon & Quick Access Tools -->
+<div class="flex items-center gap-2">
+<div class="w-6 h-6 rounded-full bg-[#D32F2F] text-white flex items-center justify-center font-bold text-xs shadow-sm">
+        P
+      </div>
+<div class="flex items-center text-[#4B5563] ml-1">
+<!-- Save -->
+<button class="w-7 h-7 flex items-center justify-center rounded hover:bg-[#E5E7EB] hover:text-[#111111]" title="Save (Ctrl+S)">
+<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewbox="0 0 24 24">
+<path d="M8 7H5a2 2 0 00-2 2v9a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-3m-1 4l-3 3m0 0l-3-3m3 3V4" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+</button>
+<!-- Undo -->
+<button class="w-7 h-7 flex items-center justify-center rounded hover:bg-[#E5E7EB] hover:text-[#111111]" title="Undo (Ctrl+Z)">
+<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewbox="0 0 24 24">
+<path d="M3 10h10a5 5 0 015 5v2m-15-7l4-4m-4 4l4 4" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+</button>
+<!-- Redo -->
+<button class="w-7 h-7 flex items-center justify-center rounded hover:bg-[#E5E7EB] hover:text-[#111111]" title="Redo (Ctrl+Y)">
+<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewbox="0 0 24 24">
+<path d="M21 10H11a5 5 0 00-5 5v2m15-7l-4-4m4 4l-4 4" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+</button>
+</div>
+</div>
+<!-- Center: Document Title -->
+<div class="flex items-center gap-2">
+<span class="font-semibold text-[13px] text-[#111111]">Presentation1 - ISPC POWER POINT</span>
+</div>
+<!-- Right: Status, Search, Avatar, Window Controls -->
+<div class="flex items-center gap-3">
+<!-- Sync Status Pill -->
+<div class="flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-white border border-[#C4CAD3] text-[11px] text-[#4B5563]">
+<span class="w-1.5 h-1.5 rounded-full bg-[#10B981]"></span>
+<span>Synced</span>
+</div>
+<!-- Command Search Box -->
+<div class="relative flex items-center">
+<svg class="w-3.5 h-3.5 absolute left-2.5 text-[#6B7280]" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+<path d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+</svg>
+<input class="w-[230px] h-[26px] bg-white border border-[#C4CAD3] rounded pl-8 pr-2 text-[11px] focus:outline-none focus:border-[#D32F2F] placeholder-[#6B7280]" placeholder="Search for a command (Ctrl+K)" type="text"/>
+</div>
+<!-- User Avatar -->
+<div class="flex items-center gap-1.5 cursor-pointer pl-1">
+<div class="w-6 h-6 rounded-full bg-[#EA580C] text-white flex items-center justify-center font-bold text-[10px]">
+          AM
+        </div>
+<span class="text-[12px] font-medium text-[#374151]">Alex M.</span>
+<svg class="w-3 h-3 text-[#6B7280]" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M19 9l-7 7-7-7" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+</div>
+<!-- Windows Controls -->
+<div class="flex items-center ml-2 border-l border-[#C4CAD3] pl-2 text-[#4B5563]">
+<button class="w-7 h-7 flex items-center justify-center hover:bg-[#E5E7EB]">
+<svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24"><path d="M5 12h14"></path></svg>
+</button>
+<button class="w-7 h-7 flex items-center justify-center hover:bg-[#E5E7EB]">
+<svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24"><rect height="18" rx="1" width="18" x="3" y="3"></rect></svg>
+</button>
+<button class="w-7 h-7 flex items-center justify-center hover:bg-[#EF4444] hover:text-white">
+<svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24"><path d="M6 18L18 6M6 6l12 12"></path></svg>
+</button>
+</div>
+</div>
+</header>
+<!-- Ribbon Tab Row -->
+<nav class="h-[32px] bg-[#F3F4F6] border-b border-[#C4CAD3] px-3 flex items-center text-[12px] font-medium shrink-0"><div class="flex items-center gap-1 w-full"><button class="px-3 py-1 rounded text-[#4B5563] hover:text-[#111111] hover:bg-[#E5E7EB]">File</button><button class="px-3 py-1 rounded text-[#4B5563] hover:text-[#111111] hover:bg-[#E5E7EB]">Home</button><button class="px-3 py-1 rounded text-[#4B5563] hover:text-[#111111] hover:bg-[#E5E7EB]">Insert</button><button class="px-3 py-1 rounded text-[#4B5563] hover:text-[#111111] hover:bg-[#E5E7EB]">Design</button><button class="px-3 py-1 rounded text-[#4B5563] hover:text-[#111111] hover:bg-[#E5E7EB]">Animations</button><button class="px-3 py-1 rounded text-[#4B5563] hover:text-[#111111] hover:bg-[#E5E7EB]">Slide Show</button><button class="px-3 py-1 rounded text-[#4B5563] hover:text-[#111111] hover:bg-[#E5E7EB]">Review</button><button class="px-3 py-1 rounded text-[#4B5563] hover:text-[#111111] hover:bg-[#E5E7EB]">View</button><div class="ml-4 flex items-center bg-[#FDECEA] border-b-2 border-[#D32F2F] px-2 py-0.5 rounded-t"><span class="text-[9px] font-semibold text-[#D32F2F] mr-1.5 uppercase tracking-wide">Picture Tools</span><button class="px-2 py-0.5 text-[#D32F2F] font-semibold">Picture Format</button></div></div></nav>
+<!-- Ribbon Container: Exactly 120px height -->
+<div class="h-[120px] bg-[#F3F4F6] border-b border-[#C4CAD3] px-3.5 py-1.5 flex items-center gap-2 select-none overflow-x-auto shrink-0"><div class="ribbon-group shrink-0 gap-2"><div class="flex flex-col justify-between h-[68px]"><button class="ribbon-btn flex items-center gap-1.5 px-2 py-0.5 rounded text-[12px] text-[#111111] hover:bg-[#E5E7EB]"><svg class="w-3.5 h-3.5 text-[#D32F2F]" fill="none" stroke="currentColor" stroke-width="1.8" viewbox="0 0 24 24"><circle cx="12" cy="12" r="5"></circle><line x1="12" x2="12" y1="1" y2="3"></line><line x1="12" x2="12" y1="21" y2="23"></line><line x1="4.22" x2="5.64" y1="4.22" y2="5.64"></line><line x1="18.36" x2="19.78" y1="18.36" y2="19.78"></line><line x1="1" x2="3" y1="12" y2="12"></line><line x1="21" x2="23" y1="12" y2="12"></line><line x1="4.22" x2="5.64" y1="19.78" y2="18.36"></line><line x1="18.36" x2="19.78" y1="5.64" y2="4.22"></line></svg><span>Brightness</span></button><button class="ribbon-btn flex items-center gap-1.5 px-2 py-0.5 rounded text-[12px] text-[#111111] hover:bg-[#E5E7EB]"><svg class="w-3.5 h-3.5 text-[#4B5563]" fill="none" stroke="currentColor" stroke-width="1.8" viewbox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="M12 3a9 9 0 000 18z" fill="currentColor"></path></svg><span>Contrast</span></button><button class="ribbon-btn flex items-center gap-1.5 px-2 py-0.5 rounded text-[12px] text-[#111111] hover:bg-[#E5E7EB]"><svg class="w-3.5 h-3.5 text-[#3B82F6]" fill="none" stroke="currentColor" stroke-width="1.8" viewbox="0 0 24 24"><path d="M7 21a4 4 0 01-4-4V5a2 2 0 012-2h4a2 2 0 012 2v12a4 4 0 01-4 4zm0 0h12a2 2 0 002-2v-4a2 2 0 00-2-2h-2.343M11 7.343l1.657-1.657a2 2 0 012.828 0l2.829 2.829a2 2 0 010 2.828l-8.486 8.485M7 17h.01" stroke-linecap="round" stroke-linejoin="round"></path></svg><span>Recolor</span></button></div><div class="ribbon-group-title">Adjust</div></div><div class="ribbon-group shrink-0 gap-3"><div class="flex items-center gap-1.5 bg-gray-50 p-1 rounded border border-gray-200"><div class="w-11 h-9 bg-white border-2 border-[#111111] shadow-xs rounded-xs flex items-center justify-center cursor-pointer hover:border-[#D32F2F]"><div class="w-8 h-6 bg-gray-200 border border-gray-300"></div></div><div class="w-11 h-9 bg-white border border-gray-300 rounded-xs shadow-xs flex items-center justify-center cursor-pointer hover:border-[#D32F2F]"><div class="w-8 h-6 bg-gray-200 rounded-sm border border-gray-300"></div></div><div class="w-11 h-9 bg-white border border-gray-300 rounded-xs shadow-xs flex items-center justify-center cursor-pointer hover:border-[#D32F2F]"><div class="w-8 h-6 bg-gray-200 rounded-full border border-gray-300"></div></div><div class="w-11 h-9 bg-white border-2 border-[#3B82F6] rounded-xs shadow-xs flex items-center justify-center cursor-pointer"><div class="w-8 h-6 bg-gray-200 border border-blue-200"></div></div></div><div class="flex flex-col justify-between h-[68px]"><button class="ribbon-btn flex items-center gap-1.5 px-2 py-0.5 rounded text-[12px] text-[#111111] hover:bg-[#E5E7EB]"><span class="w-3.5 h-3.5 rounded-full border-2 border-[#3B82F6] bg-transparent"></span><span>Picture Border</span></button><button class="ribbon-btn flex items-center gap-1.5 px-2 py-0.5 rounded text-[12px] text-[#111111] hover:bg-[#E5E7EB]"><svg class="w-3.5 h-3.5 text-[#D97706]" fill="none" stroke="currentColor" stroke-width="1.8" viewbox="0 0 24 24"><circle cx="12" cy="12" r="8"></circle><circle cx="12" cy="12" r="3"></circle></svg><span>Picture Effects</span></button><button class="ribbon-btn flex items-center gap-1.5 px-2 py-0.5 rounded text-[12px] text-[#111111] hover:bg-[#E5E7EB]"><svg class="w-3.5 h-3.5 text-[#4B5563]" fill="none" stroke="currentColor" stroke-width="1.8" viewbox="0 0 24 24"><rect height="16" rx="2" width="16" x="4" y="4"></rect><circle cx="12" cy="12" r="5"></circle></svg><span>Mask to Shape</span></button></div><div class="ribbon-group-title">Picture Styles</div></div><div class="ribbon-group shrink-0 gap-2.5"><button class="ribbon-btn flex flex-col items-center justify-center p-1 rounded hover:bg-[#E5E7EB] w-[46px] h-[68px]"><svg class="w-6 h-6 text-[#1E293B]" fill="none" stroke="currentColor" stroke-width="1.8" viewbox="0 0 24 24"><path d="M6 2v14a2 2 0 002 2h14M18 22V8a2 2 0 00-2-2H2" stroke-linecap="round" stroke-linejoin="round"></path></svg><span class="text-[12px] text-[#111111] leading-[16px] mt-0.5">Crop</span></button><div class="flex flex-col justify-between h-[68px] w-[96px]"><div class="flex items-center gap-1 bg-white border border-[#C4CAD3] rounded px-1.5 py-0.5"><span class="text-[11px] text-[#4B5563] w-12">Height:</span><span class="text-[11px] font-semibold text-[#111111]">3.5 in</span><div class="flex flex-col ml-auto text-[7px] text-gray-500"><span>▲</span><span>▼</span></div></div><div class="flex items-center gap-1 bg-white border border-[#C4CAD3] rounded px-1.5 py-0.5"><span class="text-[11px] text-[#4B5563] w-12">Width:</span><span class="text-[11px] font-semibold text-[#111111]">5.0 in</span><div class="flex flex-col ml-auto text-[7px] text-gray-500"><span>▲</span><span>▼</span></div></div></div><div class="ribbon-group-title">Size</div></div><div class="ribbon-group shrink-0 gap-1.5"><div class="flex flex-col justify-between h-[68px] w-[110px]"><button class="ribbon-btn flex items-center gap-1.5 px-1.5 py-0.5 rounded text-[11px] text-[#111111] hover:bg-[#E5E7EB]"><svg class="w-3 h-3 text-[#4B5563]" fill="none" stroke="currentColor" stroke-width="1.8" viewbox="0 0 24 24"><rect height="13" rx="1" width="13" x="2" y="2"></rect><rect height="13" rx="1" width="13" x="9" y="9"></rect></svg><span>Bring Forward</span></button><button class="ribbon-btn flex items-center gap-1.5 px-1.5 py-0.5 rounded text-[11px] text-[#111111] hover:bg-[#E5E7EB]"><svg class="w-3 h-3 text-[#4B5563]" fill="none" stroke="currentColor" stroke-width="1.8" viewbox="0 0 24 24"><rect height="13" rx="1" width="13" x="9" y="9"></rect><rect height="13" rx="1" width="13" x="2" y="2"></rect></svg><span>Send Backward</span></button><div class="flex items-center gap-1"><button class="ribbon-btn flex items-center gap-1 px-1 py-0.5 rounded text-[11px] text-[#111111] hover:bg-[#E5E7EB]"><svg class="w-3 h-3 text-[#4B5563]" fill="none" stroke="currentColor" stroke-width="1.8" viewbox="0 0 24 24"><line x1="3" x2="3" y1="4" y2="20"></line><rect height="4" rx="1" width="12" x="7" y="6"></rect><rect height="4" rx="1" width="8" x="7" y="14"></rect></svg><span>Align</span></button><button class="ribbon-btn flex items-center gap-1 px-1 py-0.5 rounded text-[11px] text-[#111111] hover:bg-[#E5E7EB]"><svg class="w-3 h-3 text-[#4B5563]" fill="none" stroke="currentColor" stroke-width="1.8" viewbox="0 0 24 24"><path d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" stroke-linecap="round" stroke-linejoin="round"></path></svg><span>Rotate</span></button></div></div><div class="ribbon-group-title">Arrange</div></div></div>
+<!-- Main Work Area: Left Thumbnails + Center Slide Canvas + Docked Right Format Pane -->
+<div class="flex-1 flex overflow-hidden">
+<!-- LEFT THUMBNAIL PANE (300px wide) -->
+<aside class="w-[300px] bg-white border-r border-[#C4CAD3] flex flex-col shrink-0 select-none">
+<!-- Tabs: Slides / Outline -->
+<div class="h-[34px] border-b border-[#C4CAD3] flex items-center justify-between px-3 bg-[#F9FAFB]">
+<div class="flex items-center gap-4 text-[12px] font-medium">
+<button class="text-[#D32F2F] font-semibold border-b-2 border-[#D32F2F] h-[34px] px-1">Slides</button>
+<button class="text-[#6B7280] hover:text-[#111111] h-[34px] px-1">Outline</button>
+</div>
+<button class="text-[#9CA3AF] hover:text-[#111111] p-1">
+<svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M6 18L18 6M6 6l12 12" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+</button>
+</div>
+<!-- Slide Thumbnails Container -->
+<div class="flex-1 p-3 overflow-y-auto">
+<!-- Thumbnail 1 (Active Selected with Red Border) -->
+<div class="flex items-start gap-2 mb-4 group cursor-pointer">
+<div class="flex flex-col items-center pt-1 text-[11px] font-semibold text-[#111111] w-4">
+<span>1</span>
+<span class="text-[#D97706] text-[10px]">★</span>
+</div>
+<div class="flex-1 border-2 border-[#D32F2F] rounded bg-white shadow-sm p-2 aspect-video relative flex flex-col justify-between overflow-hidden"><div class="absolute top-1 right-1 w-2.5 h-2.5 rounded-full bg-[#D32F2F] flex items-center justify-center"><svg class="w-2 h-2 text-white" fill="none" stroke="currentColor" stroke-width="3" viewbox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg></div><div class="text-[8px] font-bold text-[#111111] border-b border-gray-200 pb-0.5">Solar System</div><div class="flex items-center justify-between flex-1 mt-1 gap-1"><ul class="text-[6px] text-[#4B5563] list-disc list-inside leading-tight space-y-0.5"><li>Sun</li><li>Planets</li><li>Moons</li></ul><img alt="Saturn Thumbnail" class="w-14 h-9 object-cover rounded-xs border border-gray-300" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAykbfvs4BO6qOAE7VYQlWq3nFNtrIIOXlERc0p4ctJeb9T3qY_emicVYF_y2Vhw_sZaXalVuL3wykVmerimcJagIEh36mpZNqncubpfTScin6o-m8_aDuqiMZqC3jhFqeYWK0mfpy40r6Aa00YXuiNv6MZbDAGQQH35vApnz4MSBd4JJZBeLv_P0pnpu5uxwVETH4G-tA8xSqJREA_lFJuefsr2zs8AWBcrh6jnUw2M1B1DseqkWhNUQ"/></div><div class="text-[5px] text-gray-300 self-end font-mono">16:9</div></div>
+</div>
+<!-- Add Slide Prompt -->
+<button class="w-[calc(100%-24px)] ml-6 h-[40px] border border-dashed border-[#94A3B8] rounded bg-gray-50/50 hover:bg-gray-100 flex items-center justify-center gap-1.5 text-[11px] text-[#4B5563] font-medium transition-colors">
+<span class="text-sm font-bold text-[#D32F2F]">+</span>
+<span>New Slide</span>
+</button>
+</div>
+</aside>
+<!-- CENTER WORKSPACE CANVAS (#E9ECF0 background) -->
+<main class="flex-1 relative flex flex-col bg-[#E9ECF0] overflow-hidden">
+<!-- Slide Viewport -->
+<div class="flex-1 flex items-center justify-center p-8 overflow-auto relative">
+<!-- 16:9 Slide Canvas (Pure White, Shadowed) -->
+<div class="w-[960px] h-[540px] bg-white shadow-2xl relative flex flex-col p-10 border border-[#CBD5E1] select-none shrink-0"><div class="w-full mb-4"><h1 class="text-[40px] font-bold leading-none text-[#111111] tracking-tight">Solar System</h1></div><div class="w-full flex-1 flex items-center justify-between gap-8"><div class="w-1/2 flex flex-col justify-center pl-2"><ul class="space-y-6"><li class="flex items-center gap-3"><span class="w-2.5 h-2.5 rounded-full bg-[#D32F2F] shrink-0"></span><span class="text-[28px] font-medium text-[#1F2937]">Sun</span></li><li class="flex items-center gap-3"><span class="w-2.5 h-2.5 rounded-full bg-[#D32F2F] shrink-0"></span><span class="text-[28px] font-medium text-[#1F2937]">Planets</span></li><li class="flex items-center gap-3"><span class="w-2.5 h-2.5 rounded-full bg-[#D32F2F] shrink-0"></span><span class="text-[28px] font-medium text-[#1F2937]">Moons</span></li></ul></div><div class="w-1/2 flex items-center justify-center"><div class="relative border-2 border-dashed border-[#3B82F6] p-1 rounded-xs inline-block"><div class="absolute -top-7 left-1/2 -translate-x-1/2 flex flex-col items-center z-20 cursor-pointer"><div class="w-4 h-4 rounded-full bg-white border-2 border-[#1D4ED8] shadow-xs flex items-center justify-center"><svg class="w-2.5 h-2.5 text-[#1D4ED8]" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24"><path d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9"></path></svg></div><div class="w-0.5 h-3 bg-[#3B82F6]"></div></div><div class="absolute -top-1.5 -left-1.5 w-3 h-3 bg-white border-2 border-[#1D4ED8] rounded-xs shadow-xs z-20 cursor-nwse-resize"></div><div class="absolute -top-1.5 left-1/2 -translate-x-1/2 w-3 h-3 bg-white border-2 border-[#1D4ED8] rounded-xs shadow-xs z-20 cursor-ns-resize"></div><div class="absolute -top-1.5 -right-1.5 w-3 h-3 bg-white border-2 border-[#1D4ED8] rounded-xs shadow-xs z-20 cursor-nesw-resize"></div><div class="absolute top-1/2 -translate-y-1/2 -left-1.5 w-3 h-3 bg-white border-2 border-[#1D4ED8] rounded-xs shadow-xs z-20 cursor-ew-resize"></div><div class="absolute top-1/2 -translate-y-1/2 -right-1.5 w-3 h-3 bg-white border-2 border-[#1D4ED8] rounded-xs shadow-xs z-20 cursor-ew-resize"></div><div class="absolute -bottom-1.5 -left-1.5 w-3 h-3 bg-white border-2 border-[#1D4ED8] rounded-xs shadow-xs z-20 cursor-nesw-resize"></div><div class="absolute -bottom-1.5 left-1/2 -translate-x-1/2 w-3 h-3 bg-white border-2 border-[#1D4ED8] rounded-xs shadow-xs z-20 cursor-ns-resize"></div><div class="absolute -bottom-1.5 -right-1.5 w-3 h-3 bg-white border-2 border-[#1D4ED8] rounded-xs shadow-xs z-20 cursor-nwse-resize"></div><img alt="Planet Saturn" class="w-[380px] h-[260px] object-cover rounded shadow-md block" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAykbfvs4BO6qOAE7VYQlWq3nFNtrIIOXlERc0p4ctJeb9T3qY_emicVYF_y2Vhw_sZaXalVuL3wykVmerimcJagIEh36mpZNqncubpfTScin6o-m8_aDuqiMZqC3jhFqeYWK0mfpy40r6Aa00YXuiNv6MZbDAGQQH35vApnz4MSBd4JJZBeLv_P0pnpu5uxwVETH4G-tA8xSqJREA_lFJuefsr2zs8AWBcrh6jnUw2M1B1DseqkWhNUQ"/></div></div></div><div class="absolute bottom-3 right-5 text-[10px] font-mono tracking-widest text-slate-300">16:9 STANDARD WIDESCREEN</div></div>
+</div>
+<!-- Notes Bar (Above bottom status bar) -->
+<div class="h-[28px] bg-white border-t border-[#C4CAD3] px-4 flex items-center justify-between text-[11px] text-[#4B5563] shrink-0">
+<div class="flex items-center gap-2 cursor-pointer hover:text-[#111111]">
+<svg class="w-3.5 h-3.5 text-gray-500" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M19 9l-7 7-7-7" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+<span class="font-medium">Click to add notes</span>
+</div>
+<div class="text-[11px] text-gray-400">Comments (0)</div>
+</div>
+</main>
+<!-- DOCKED RIGHT PANE: "Format Text" (320px wide, clean 16px padding) -->
+<aside class="w-[320px] bg-white border-l border-[#C4CAD3] flex flex-col shrink-0 select-none shadow-sm"><div class="h-[42px] border-b border-[#C4CAD3] px-4 flex items-center justify-between bg-[#F9FAFB] shrink-0"><div class="flex items-center gap-2"><svg class="w-4 h-4 text-[#D32F2F]" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24"><rect height="18" rx="2" width="18" x="3" y="3"></rect><circle cx="8.5" cy="8.5" r="1.5"></circle><polyline points="21 15 16 10 5 21"></polyline></svg><h2 class="font-bold text-[13px] text-[#111111]">Format Picture</h2></div><div class="flex items-center gap-1"><button class="w-6 h-6 flex items-center justify-center rounded hover:bg-gray-200 text-gray-500 hover:text-black" title="Options"><svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M19 9l-7 7-7-7" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg></button><button class="w-6 h-6 flex items-center justify-center rounded hover:bg-red-50 text-gray-500 hover:text-[#D32F2F]" title="Close Pane"><svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M6 18L18 6M6 6l12 12" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg></button></div></div><div class="flex-1 overflow-y-auto p-4 space-y-3.5"><div class="border border-[#CBD5E1] rounded-md overflow-hidden bg-white shadow-2xs"><div class="bg-[#F8FAFC] px-3.5 py-2.5 flex items-center justify-between border-b border-[#E2E8F0]"><div class="flex items-center gap-2"><svg class="w-3.5 h-3.5 text-[#D32F2F] rotate-90 transition-transform" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M9 5l7 7-7 7" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"></path></svg><span class="text-[12px] font-bold text-[#0F172A]">Alt Text</span></div><span class="text-[10px] text-emerald-600 font-semibold bg-emerald-50 px-1.5 py-0.5 rounded">Active</span></div><div class="p-3.5 space-y-2 bg-white"><p class="text-[11px] text-[#4B5563] leading-relaxed">How would you describe this object and its context to someone who is blind?</p><textarea class="w-full h-20 p-2 border border-[#C4CAD3] rounded text-[12px] text-[#111111] focus:outline-none focus:border-[#D32F2F]" readonly="">High-resolution photo of Saturn and its rings</textarea></div></div><div class="border border-[#CBD5E1] rounded-md overflow-hidden bg-white shadow-2xs"><div class="bg-[#F8FAFC] px-3.5 py-2.5 flex items-center justify-between cursor-pointer hover:bg-gray-100"><div class="flex items-center gap-2"><svg class="w-3.5 h-3.5 text-gray-400 transition-transform" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M9 5l7 7-7 7" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"></path></svg><span class="text-[12px] font-medium text-[#334155]">Picture Corrections</span></div><span class="text-[10px] text-gray-400">Sharpness, Brightness, Contrast</span></div></div><div class="border border-[#CBD5E1] rounded-md overflow-hidden bg-white shadow-2xs"><div class="bg-[#F8FAFC] px-3.5 py-2.5 flex items-center justify-between cursor-pointer hover:bg-gray-100"><div class="flex items-center gap-2"><svg class="w-3.5 h-3.5 text-gray-400 transition-transform" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M9 5l7 7-7 7" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"></path></svg><span class="text-[12px] font-medium text-[#334155]">Picture Color</span></div><span class="text-[10px] text-gray-400">Color Tone, Recolor</span></div></div><div class="border border-[#CBD5E1] rounded-md overflow-hidden bg-white shadow-2xs"><div class="bg-[#F8FAFC] px-3.5 py-2.5 flex items-center justify-between cursor-pointer hover:bg-gray-100"><div class="flex items-center gap-2"><svg class="w-3.5 h-3.5 text-gray-400 transition-transform" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M9 5l7 7-7 7" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"></path></svg><span class="text-[12px] font-medium text-[#334155]">Crop</span></div><span class="text-[10px] text-gray-400">Ratio, Fill, Fit</span></div></div></div><div class="p-3 border-t border-[#C4CAD3] bg-[#F9FAFB] flex items-center justify-between text-[11px] text-gray-500"><button class="text-[#D32F2F] hover:underline font-medium">Reset Picture</button><span class="text-gray-400">Auto-applied</span></div></aside>
+</div>
+<!-- Bottom Desktop Status Bar -->
+<footer class="h-[26px] bg-[#F3F4F6] border-t border-[#C4CAD3] px-3 flex items-center justify-between text-[11px] text-[#4B5563] shrink-0 select-none">
+<div class="flex items-center gap-3">
+<div class="flex items-center gap-1.5">
+<svg class="w-3.5 h-3.5 text-gray-500" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"></path></svg>
+<span class="font-medium text-[#111111]">Slide 1 of 1</span>
+</div>
+<span class="text-gray-300">|</span>
+<span>Office Theme</span>
+<span class="text-gray-300">|</span>
+<span>English (United States)</span>
+<span class="text-gray-300">|</span>
+<span class="flex items-center gap-1 text-emerald-600">
+<svg class="w-3 h-3" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M5 13l4 4L19 7" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+<span>No proofing errors</span>
+</span>
+</div>
+<!-- Right Controls: View Modes & Zoom -->
+<div class="flex items-center gap-3">
+<!-- View mode buttons -->
+<div class="flex items-center gap-0.5">
+<!-- Normal (Selected) -->
+<button class="w-5 h-5 flex items-center justify-center rounded bg-[#FDECEA] text-[#D32F2F]" title="Normal View">
+<svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24"><rect height="18" rx="1" width="18" x="3" y="3"></rect><path d="M3 9h18M9 21V9"></path></svg>
+</button>
+<!-- Slide Sorter -->
+<button class="w-5 h-5 flex items-center justify-center rounded hover:bg-gray-200 text-gray-600" title="Slide Sorter">
+<svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24"><rect height="7" width="7" x="3" y="3"></rect><rect height="7" width="7" x="14" y="3"></rect><rect height="7" width="7" x="3" y="14"></rect><rect height="7" width="7" x="14" y="14"></rect></svg>
+</button>
+<!-- Reading View -->
+<button class="w-5 h-5 flex items-center justify-center rounded hover:bg-gray-200 text-gray-600" title="Reading View">
+<svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 016.5 17H20M4 4.5A2.5 2.5 0 016.5 2H20v20H6.5A2.5 2.5 0 014 19.5v-15z"></path></svg>
+</button>
+<!-- Slide Show -->
+<button class="w-5 h-5 flex items-center justify-center rounded hover:bg-gray-200 text-gray-600" title="Slide Show (F5)">
+<svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
+</button>
+</div>
+<span class="text-gray-300">|</span>
+<!-- Zoom Slider -->
+<div class="flex items-center gap-2">
+<button class="text-gray-500 hover:text-black font-bold text-xs">-</button>
+<input class="w-20 accent-[#D32F2F] h-1 bg-gray-300 rounded cursor-pointer" max="200" min="20" type="range" value="66"/>
+<button class="text-gray-500 hover:text-black font-bold text-xs">+</button>
+<span class="w-8 text-right font-mono text-[11px] font-medium text-[#111111]">66%</span>
+</div>
+<!-- Fit to Window Button -->
+<button class="w-5 h-5 flex items-center justify-center rounded hover:bg-gray-200 text-gray-600" title="Fit slide to current window">
+<svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24"><rect height="18" rx="1" width="18" x="3" y="3"></rect><path d="M8 3v18M16 3v18M3 8h18M3 16h18"></path></svg>
+</button>
+</div>
+</footer>
+</body>
+</html>
