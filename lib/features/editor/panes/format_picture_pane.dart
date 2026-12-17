@@ -1,4 +1,5 @@
-﻿import 'package:flutter/material.dart';
+import 'package:flutter/material.dart';
+
 class FormatPicturePane extends StatelessWidget {
   const FormatPicturePane({super.key});
   @override

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+
 import '../../../core/theme/app_colors.dart';
 import '../../../state/editor_controller.dart';
 import '../../../state/presentation_controller.dart';
@@ -32,7 +33,8 @@ class _NotesStripState extends ConsumerState<NotesStrip> {
     final editorState = ref.watch(editorControllerProvider);
     final presNotifier = ref.read(presentationControllerProvider.notifier);
 
-    final currentSlideIndex = editorState.currentSlideIndex < presentation.slides.length
+    final currentSlideIndex =
+        editorState.currentSlideIndex < presentation.slides.length
         ? editorState.currentSlideIndex
         : 0;
     final currentSlide = presentation.slides[currentSlideIndex];
@@ -42,18 +44,15 @@ class _NotesStripState extends ConsumerState<NotesStrip> {
     }
 
     return Container(
-      height: 38,
+      height: 40,
       decoration: const BoxDecoration(
-        color: Colors.white,
-        border: Border(
-          top: BorderSide(color: Color(0xFFC4CAD3), width: 1.0),
-          bottom: BorderSide(color: Color(0xFFC4CAD3), width: 1.0),
-        ),
+        color: AppColors.surface,
+        border: Border(top: BorderSide(color: AppColors.border, width: 1.0)),
       ),
       padding: const EdgeInsets.symmetric(horizontal: 14.0, vertical: 4.0),
       child: Row(
         children: [
-          const Icon(Icons.edit_note, size: 18, color: Color(0xFF666666)),
+          const Icon(Icons.edit_note, size: 18, color: AppColors.textTertiary),
           const SizedBox(width: 8),
           Expanded(
             child: TextField(
@@ -70,7 +69,7 @@ class _NotesStripState extends ConsumerState<NotesStrip> {
                 hintStyle: TextStyle(
                   fontFamily: 'Segoe UI',
                   fontSize: 12,
-                  color: Color(0xFF888888),
+                  color: AppColors.textTertiary,
                   fontStyle: FontStyle.italic,
                 ),
               ),

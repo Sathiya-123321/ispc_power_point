@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+
 import '../theme/app_colors.dart';
 
 class GalleryStripItem {
@@ -6,11 +7,7 @@ class GalleryStripItem {
   final Widget child;
   final String? tooltip;
 
-  const GalleryStripItem({
-    required this.id,
-    required this.child,
-    this.tooltip,
-  });
+  const GalleryStripItem({required this.id, required this.child, this.tooltip});
 }
 
 class GalleryStrip extends StatefulWidget {
@@ -40,7 +37,10 @@ class _GalleryStripState extends State<GalleryStrip> {
 
   void _scrollUp() {
     _scrollController.animateTo(
-      (_scrollController.offset - 60).clamp(0.0, _scrollController.position.maxScrollExtent),
+      (_scrollController.offset - 60).clamp(
+        0.0,
+        _scrollController.position.maxScrollExtent,
+      ),
       duration: const Duration(milliseconds: 200),
       curve: Curves.easeOut,
     );
@@ -48,7 +48,10 @@ class _GalleryStripState extends State<GalleryStrip> {
 
   void _scrollDown() {
     _scrollController.animateTo(
-      (_scrollController.offset + 60).clamp(0.0, _scrollController.position.maxScrollExtent),
+      (_scrollController.offset + 60).clamp(
+        0.0,
+        _scrollController.position.maxScrollExtent,
+      ),
       duration: const Duration(milliseconds: 200),
       curve: Curves.easeOut,
     );
@@ -66,78 +69,100 @@ class _GalleryStripState extends State<GalleryStrip> {
       width: widget.width,
       height: widget.height,
       decoration: BoxDecoration(
-        color: Colors.white,
-        border: Border.all(color: AppColors.groupBoxBorder, width: 1.0),
-        borderRadius: BorderRadius.circular(2.0),
+        color: AppColors.surface,
+        border: Border.all(color: AppColors.border, width: 1.0),
+        borderRadius: BorderRadius.circular(4.0),
       ),
-      child: Row(
-        children: [
-          Expanded(
-            child: SingleChildScrollView(
-              controller: _scrollController,
-              scrollDirection: Axis.horizontal,
-              padding: const EdgeInsets.all(3.0),
-              child: Row(
-                children: widget.items.map((item) {
-                  final bool isSelected = item.id == widget.selectedId;
-                  return GestureDetector(
-                    onTap: () => widget.onSelected?.call(item.id),
-                    child: Container(
-                      margin: const EdgeInsets.only(right: 4.0),
-                      padding: const EdgeInsets.all(2.0),
-                      decoration: BoxDecoration(
-                        color: isSelected ? AppColors.selectedFill : Colors.transparent,
-                        border: Border.all(
-                          color: isSelected ? AppColors.selectedOrange : AppColors.groupBoxBorder,
-                          width: isSelected ? 2.0 : 1.0,
+      child: ClipRRect(
+        borderRadius: BorderRadius.circular(3.0),
+        child: Row(
+          children: [
+            Expanded(
+              child: SingleChildScrollView(
+                controller: _scrollController,
+                scrollDirection: Axis.horizontal,
+                padding: const EdgeInsets.all(3.0),
+                child: Row(
+                  children: widget.items.map((item) {
+                    final bool isSelected = item.id == widget.selectedId;
+                    return GestureDetector(
+                      onTap: () => widget.onSelected?.call(item.id),
+                      child: AnimatedContainer(
+                        duration: const Duration(milliseconds: 90),
+                        margin: const EdgeInsets.only(right: 4.0),
+                        padding: const EdgeInsets.all(2.0),
+                        decoration: BoxDecoration(
+                          color: isSelected
+                              ? AppColors.accentTint
+                              : Colors.transparent,
+                          border: Border.all(
+                            color: isSelected
+                                ? AppColors.accent
+                                : AppColors.border,
+                            width: isSelected ? 1.5 : 1.0,
+                          ),
+                          borderRadius: BorderRadius.circular(3.0),
                         ),
-                        borderRadius: BorderRadius.circular(2.0),
+                        child: item.child,
                       ),
-                      child: item.child,
-                    ),
-                  );
-                }).toList(),
+                    );
+                  }).toList(),
+                ),
               ),
             ),
-          ),
-          Container(
-            width: 18,
-            decoration: const BoxDecoration(
-              border: Border(left: BorderSide(color: AppColors.groupBoxBorder, width: 1.0)),
-              color: AppColors.groupBoxFill,
+            Container(
+              width: 18,
+              decoration: const BoxDecoration(
+                border: Border(
+                  left: BorderSide(color: AppColors.border, width: 1.0),
+                ),
+                color: AppColors.surfaceMuted,
+              ),
+              child: Column(
+                children: [
+                  Expanded(
+                    child: InkWell(
+                      onTap: _scrollUp,
+                      child: const Center(
+                        child: Icon(
+                          Icons.keyboard_arrow_up_rounded,
+                          size: 14,
+                          color: AppColors.textSecondary,
+                        ),
+                      ),
+                    ),
+                  ),
+                  const Divider(height: 1, color: AppColors.border),
+                  Expanded(
+                    child: InkWell(
+                      onTap: _scrollDown,
+                      child: const Center(
+                        child: Icon(
+                          Icons.keyboard_arrow_down_rounded,
+                          size: 14,
+                          color: AppColors.textSecondary,
+                        ),
+                      ),
+                    ),
+                  ),
+                  const Divider(height: 1, color: AppColors.border),
+                  Expanded(
+                    child: InkWell(
+                      onTap: widget.onMorePressed,
+                      child: const Center(
+                        child: Icon(
+                          Icons.more_horiz_rounded,
+                          size: 14,
+                          color: AppColors.textSecondary,
+                        ),
+                      ),
+                    ),
+                  ),
+                ],
+              ),
             ),
-            child: Column(
-              children: [
-                Expanded(
-                  child: InkWell(
-                    onTap: _scrollUp,
-                    child: const Center(
-                      child: Icon(Icons.arrow_drop_up, size: 14, color: Color(0xFF555555)),
-                    ),
-                  ),
-                ),
-                const Divider(height: 1, thickness: 1, color: AppColors.groupBoxBorder),
-                Expanded(
-                  child: InkWell(
-                    onTap: _scrollDown,
-                    child: const Center(
-                      child: Icon(Icons.arrow_drop_down, size: 14, color: Color(0xFF555555)),
-                    ),
-                  ),
-                ),
-                const Divider(height: 1, thickness: 1, color: AppColors.groupBoxBorder),
-                Expanded(
-                  child: InkWell(
-                    onTap: widget.onMorePressed,
-                    child: const Center(
-                      child: Icon(Icons.expand_more, size: 14, color: Color(0xFF555555)),
-                    ),
-                  ),
-                ),
-              ],
-            ),
-          ),
-        ],
+          ],
+        ),
       ),
     );
   }

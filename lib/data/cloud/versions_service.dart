@@ -1,3 +1,5 @@
-﻿class VersionsService {
-  Future<List<String>> getVersions(String deckId) async { return []; }
+class VersionsService {
+  Future<List<String>> getVersions(String deckId) async {
+    return [];
+  }
 }

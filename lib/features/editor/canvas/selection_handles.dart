@@ -1,4 +1,5 @@
-﻿import 'package:flutter/material.dart';
+import 'package:flutter/material.dart';
+
 class SelectionHandles extends StatelessWidget {
   const SelectionHandles({super.key});
   @override

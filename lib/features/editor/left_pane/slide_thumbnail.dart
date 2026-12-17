@@ -1,4 +1,5 @@
-﻿import 'package:flutter/material.dart';
+import 'package:flutter/material.dart';
+
 class SlideThumbnail extends StatelessWidget {
   const SlideThumbnail({super.key});
   @override

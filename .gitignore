@@ -46,3 +46,17 @@ app.*.map.json
 
 # Widget Preview related
 .widget_preview/
+
+# Local dev / IDE / build logs
+.vs/
+build_error.txt
+flutter_build_log.txt
+release_build_log.txt
+/release/
+
+# Backup / working copies
+*.bak
+*backup
+*.backup
+*.before-*
+*_backup.dart

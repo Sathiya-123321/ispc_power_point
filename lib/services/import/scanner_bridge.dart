@@ -1,3 +1,3 @@
-﻿class ScannerBridge {
+class ScannerBridge {
   Future<void> scanDocument() async {}
 }

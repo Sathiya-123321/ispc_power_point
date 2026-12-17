@@ -1,3 +1,3 @@
-﻿class RecoveryService {
+class RecoveryService {
   Future<void> recoverUnsavedDecks() async {}
 }

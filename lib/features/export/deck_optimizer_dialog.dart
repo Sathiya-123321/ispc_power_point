@@ -1,4 +1,5 @@
-﻿import 'package:flutter/material.dart';
+import 'package:flutter/material.dart';
+
 class DeckOptimizerDialog extends StatelessWidget {
   const DeckOptimizerDialog({super.key});
   @override

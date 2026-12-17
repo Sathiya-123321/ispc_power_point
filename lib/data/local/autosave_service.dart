@@ -1,4 +1,4 @@
-﻿class AutosaveService {
+class AutosaveService {
   void start() {}
   void stop() {}
 }

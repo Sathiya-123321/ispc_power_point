@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+
 import '../../core/theme/app_colors.dart';
 import '../../core/widgets/ribbon_group_box.dart';
 import '../../core/widgets/ribbon_large_button.dart';
@@ -32,15 +33,22 @@ class _RibbonDemoScreenState extends State<RibbonDemoScreen> {
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text('This is an example dialog matching the Microsoft Office specifications:'),
+            Text(
+              'This is an example dialog matching the Microsoft Office specifications:',
+            ),
             SizedBox(height: 8),
-            Text('• Centered white dialog\n• 1 px #8DB2E3 border\n• Soft shadow elevation\n• Title bar and close X button'),
+            Text(
+              '• Centered white dialog\n• 1 px #8DB2E3 border\n• Soft shadow elevation\n• Title bar and close X button',
+            ),
           ],
         ),
         actions: [
           OutlinedButton(
             onPressed: () => Navigator.of(context).pop(),
-            child: const Text('Cancel', style: TextStyle(fontFamily: 'Segoe UI')),
+            child: const Text(
+              'Cancel',
+              style: TextStyle(fontFamily: 'Segoe UI'),
+            ),
           ),
           const SizedBox(width: 8),
           ElevatedButton(
@@ -79,14 +87,22 @@ class _RibbonDemoScreenState extends State<RibbonDemoScreen> {
                   child: const Center(
                     child: Text(
                       'P',
-                      style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold, fontSize: 13),
+                      style: TextStyle(
+                        color: Colors.white,
+                        fontWeight: FontWeight.bold,
+                        fontSize: 13,
+                      ),
                     ),
                   ),
                 ),
                 const SizedBox(width: 10),
                 const Text(
                   'ISPC POWER POINT - Ribbon Widgets Interactive Gallery',
-                  style: TextStyle(fontFamily: 'Segoe UI', fontWeight: FontWeight.w600, fontSize: 12),
+                  style: TextStyle(
+                    fontFamily: 'Segoe UI',
+                    fontWeight: FontWeight.w600,
+                    fontSize: 12,
+                  ),
                 ),
               ],
             ),
@@ -212,12 +228,26 @@ class _RibbonDemoScreenState extends State<RibbonDemoScreen> {
                             RibbonDropdown<String>(
                               value: _selectedFont,
                               items: const [
-                                DropdownMenuItem(value: 'Calibri', child: Text('Calibri')),
-                                DropdownMenuItem(value: 'Segoe UI', child: Text('Segoe UI')),
-                                DropdownMenuItem(value: 'Arial', child: Text('Arial')),
-                                DropdownMenuItem(value: 'Times New Roman', child: Text('Times New Roman')),
+                                DropdownMenuItem(
+                                  value: 'Calibri',
+                                  child: Text('Calibri'),
+                                ),
+                                DropdownMenuItem(
+                                  value: 'Segoe UI',
+                                  child: Text('Segoe UI'),
+                                ),
+                                DropdownMenuItem(
+                                  value: 'Arial',
+                                  child: Text('Arial'),
+                                ),
+                                DropdownMenuItem(
+                                  value: 'Times New Roman',
+                                  child: Text('Times New Roman'),
+                                ),
                               ],
-                              onChanged: (v) => setState(() => _selectedFont = v ?? 'Calibri'),
+                              onChanged: (v) => setState(
+                                () => _selectedFont = v ?? 'Calibri',
+                              ),
                               width: 110,
                             ),
                             const SizedBox(width: 4),
@@ -269,14 +299,39 @@ class _RibbonDemoScreenState extends State<RibbonDemoScreen> {
                     title: 'Quick Styles',
                     child: GalleryStrip(
                       selectedId: _selectedGalleryItem,
-                      onSelected: (id) => setState(() => _selectedGalleryItem = id),
+                      onSelected: (id) =>
+                          setState(() => _selectedGalleryItem = id),
                       items: [
-                        _buildGalleryTile('1', const Color(0xFFD24726), 'Accent 1'),
-                        _buildGalleryTile('2', const Color(0xFF2B579A), 'Blue fill'),
-                        _buildGalleryTile('3', const Color(0xFF107C41), 'Green fill'),
-                        _buildGalleryTile('4', const Color(0xFF742774), 'Purple fill'),
-                        _buildGalleryTile('5', const Color(0xFFE38800), 'Orange fill'),
-                        _buildGalleryTile('6', const Color(0xFF555555), 'Grey fill'),
+                        _buildGalleryTile(
+                          '1',
+                          const Color(0xFFD24726),
+                          'Accent 1',
+                        ),
+                        _buildGalleryTile(
+                          '2',
+                          const Color(0xFF2B579A),
+                          'Blue fill',
+                        ),
+                        _buildGalleryTile(
+                          '3',
+                          const Color(0xFF107C41),
+                          'Green fill',
+                        ),
+                        _buildGalleryTile(
+                          '4',
+                          const Color(0xFF742774),
+                          'Purple fill',
+                        ),
+                        _buildGalleryTile(
+                          '5',
+                          const Color(0xFFE38800),
+                          'Orange fill',
+                        ),
+                        _buildGalleryTile(
+                          '6',
+                          const Color(0xFF555555),
+                          'Grey fill',
+                        ),
                       ],
                     ),
                   ),
@@ -295,7 +350,8 @@ class _RibbonDemoScreenState extends State<RibbonDemoScreen> {
                           label: 'Toggled',
                           icon: Icons.toggle_on,
                           isToggled: _largeToggled,
-                          onPressed: () => setState(() => _largeToggled = !_largeToggled),
+                          onPressed: () =>
+                              setState(() => _largeToggled = !_largeToggled),
                         ),
                         const RibbonLargeButton(
                           label: 'Disabled',
@@ -316,7 +372,9 @@ class _RibbonDemoScreenState extends State<RibbonDemoScreen> {
                               label: 'Toggled small',
                               icon: Icons.star,
                               isToggled: _smallToggled,
-                              onPressed: () => setState(() => _smallToggled = !_smallToggled),
+                              onPressed: () => setState(
+                                () => _smallToggled = !_smallToggled,
+                              ),
                             ),
                             const RibbonSmallButton(
                               label: 'Disabled small',
@@ -399,7 +457,10 @@ class _RibbonDemoScreenState extends State<RibbonDemoScreen> {
                         style: ElevatedButton.styleFrom(
                           backgroundColor: AppColors.mainButton,
                           foregroundColor: Colors.white,
-                          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: 16,
+                            vertical: 10,
+                          ),
                         ),
                         onPressed: _showTestDialog,
                         icon: const Icon(Icons.palette_outlined, size: 18),
@@ -440,7 +501,9 @@ class _RibbonDemoScreenState extends State<RibbonDemoScreen> {
                 right: BorderSide(color: AppColors.tabBorder, width: 1),
               )
             : null,
-        borderRadius: isActive ? const BorderRadius.vertical(top: Radius.circular(3)) : null,
+        borderRadius: isActive
+            ? const BorderRadius.vertical(top: Radius.circular(3))
+            : null,
       ),
       child: Text(
         title,

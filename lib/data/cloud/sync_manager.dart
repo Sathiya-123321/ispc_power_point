@@ -1,3 +1,3 @@
-﻿class SyncManager {
+class SyncManager {
   Future<void> mergeChanges() async {}
 }

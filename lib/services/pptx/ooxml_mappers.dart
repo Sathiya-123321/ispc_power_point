@@ -1,3 +1,3 @@
-﻿class OoxmlMappers {
+class OoxmlMappers {
   static Map<String, dynamic> toOoxml() => {};
 }

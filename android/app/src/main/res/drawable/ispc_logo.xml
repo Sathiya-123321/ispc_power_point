@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Brand mark shared by the native launch screen, Android 12+ splash and
+     the Flutter splash CustomPainter. Geometry is defined in a 108 x 108
+     viewport and centered on the screen. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <path
+        android:fillColor="@color/ispc_brand"
+        android:pathData="M34,8 L74,8 C88.36,8 100,19.64 100,34 L100,74 C100,88.36 88.36,100 74,100 L34,100 C19.64,100 8,88.36 8,74 L8,34 C8,19.64 19.64,8 34,8 Z" />
+    <path
+        android:fillColor="@android:color/white"
+        android:pathData="M36,29 L55,29 C66.5,29 75,36.5 75,46 C75,55.5 66.5,63 55,63 L49,63 L49,79 L36,79 Z" />
+    <path
+        android:fillColor="@color/ispc_brand"
+        android:pathData="M49,41 L49,52 L54,52 C58,52 61,49.5 61,46.5 C61,43.5 58,41 54,41 Z" />
+</vector>

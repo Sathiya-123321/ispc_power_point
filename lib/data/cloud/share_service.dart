@@ -1,3 +1,5 @@
-﻿class ShareService {
-  Future<String> createShareLink(String deckId) async { return ''; }
+class ShareService {
+  Future<String> createShareLink(String deckId) async {
+    return '';
+  }
 }

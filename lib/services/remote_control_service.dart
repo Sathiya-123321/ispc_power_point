@@ -76,20 +76,25 @@ class RemoteControlService {
   // ── Private helpers ───────────────────────────────────────────────────────
 
   void _serve(HttpServer server) {
-    server.listen((HttpRequest request) async {
-      if (WebSocketTransformer.isUpgradeRequest(request)) {
-        // WebSocket upgrade
-        final ws = await WebSocketTransformer.upgrade(request);
-        _onSocketConnected(ws);
-      } else {
-        // Serve the mobile HTML page
-        request.response
-          ..statusCode = HttpStatus.ok
-          ..headers.contentType = ContentType.html
-          ..write(buildMobilePage())
-          ..close();
-      }
-    }, onError: (_) {/* server closed */});
+    server.listen(
+      (HttpRequest request) async {
+        if (WebSocketTransformer.isUpgradeRequest(request)) {
+          // WebSocket upgrade
+          final ws = await WebSocketTransformer.upgrade(request);
+          _onSocketConnected(ws);
+        } else {
+          // Serve the mobile HTML page
+          request.response
+            ..statusCode = HttpStatus.ok
+            ..headers.contentType = ContentType.html
+            ..write(buildMobilePage())
+            ..close();
+        }
+      },
+      onError: (_) {
+        /* server closed */
+      },
+    );
   }
 
   void _onSocketConnected(WebSocket ws) {
@@ -164,7 +169,8 @@ class RemoteControlService {
   // ── Mobile page ───────────────────────────────────────────────────────────
 
   /// Returns a self-contained HTML page for the phone browser.
-  String buildMobilePage() => '''<!DOCTYPE html>
+  String buildMobilePage() =>
+      '''<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8"/>

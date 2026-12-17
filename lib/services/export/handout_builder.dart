@@ -1,9 +1,11 @@
 // ignore_for_file: avoid_print
 import 'dart:io';
 import 'dart:typed_data';
+
 import 'package:path_provider/path_provider.dart';
 import 'package:pdf/pdf.dart';
 import 'package:pdf/widgets.dart' as pw;
+
 import '../../data/models/presentation.dart';
 import '../../data/models/slide.dart';
 import '../../data/models/slide_element.dart';
@@ -58,11 +60,17 @@ class HandoutBuilder {
                     children: [
                       pw.Text(
                         headerText.isNotEmpty ? headerText : presentation.title,
-                        style: pw.TextStyle(fontSize: 9, fontWeight: pw.FontWeight.bold),
+                        style: pw.TextStyle(
+                          fontSize: 9,
+                          fontWeight: pw.FontWeight.bold,
+                        ),
                       ),
                       pw.Text(
                         'Handout — Page $pageNum',
-                        style: const pw.TextStyle(fontSize: 8, color: PdfColors.grey600),
+                        style: const pw.TextStyle(
+                          fontSize: 8,
+                          color: PdfColors.grey600,
+                        ),
                       ),
                     ],
                   ),
@@ -84,7 +92,10 @@ class HandoutBuilder {
                             child: pw.Container(
                               decoration: pw.BoxDecoration(
                                 color: PdfColors.white,
-                                border: pw.Border.all(color: PdfColors.grey400, width: 0.5),
+                                border: pw.Border.all(
+                                  color: PdfColors.grey400,
+                                  width: 0.5,
+                                ),
                               ),
                               padding: const pw.EdgeInsets.all(4),
                               child: pw.Stack(
@@ -98,7 +109,10 @@ class HandoutBuilder {
                                     right: 4,
                                     child: pw.Text(
                                       '${slideIdx + 1}',
-                                      style: const pw.TextStyle(fontSize: 6, color: PdfColors.grey600),
+                                      style: const pw.TextStyle(
+                                        fontSize: 6,
+                                        color: PdfColors.grey600,
+                                      ),
                                     ),
                                   ),
                                 ],
@@ -106,7 +120,8 @@ class HandoutBuilder {
                             ),
                           ),
                           // Note lines (only for 3-per-page layout)
-                          if (includeNoteLines && layout == HandoutLayout.threePerPage)
+                          if (includeNoteLines &&
+                              layout == HandoutLayout.threePerPage)
                             pw.Column(
                               children: List.generate(
                                 4,
@@ -130,7 +145,10 @@ class HandoutBuilder {
                     alignment: pw.Alignment.center,
                     child: pw.Text(
                       '— $pageNum —',
-                      style: const pw.TextStyle(fontSize: 7, color: PdfColors.grey500),
+                      style: const pw.TextStyle(
+                        fontSize: 7,
+                        color: PdfColors.grey500,
+                      ),
                     ),
                   ),
                 ],
@@ -165,7 +183,9 @@ class HandoutBuilder {
                 maxLines: 2,
                 style: pw.TextStyle(
                   fontSize: (el.fontSize * 0.08).clamp(4.0, 8.0),
-                  fontWeight: el.isBold ? pw.FontWeight.bold : pw.FontWeight.normal,
+                  fontWeight: el.isBold
+                      ? pw.FontWeight.bold
+                      : pw.FontWeight.normal,
                 ),
               ),
             ),
@@ -178,38 +198,42 @@ class HandoutBuilder {
 
   int _slidesPerPage(HandoutLayout l) {
     switch (l) {
-      case HandoutLayout.onePerPage: return 1;
-      case HandoutLayout.twoPerPage: return 2;
-      case HandoutLayout.threePerPage: return 3;
-      case HandoutLayout.fourPerPage: return 4;
-      case HandoutLayout.sixPerPage: return 6;
-      case HandoutLayout.ninePerPage: return 9;
-    }
-  }
-
-  int _rowsForLayout(HandoutLayout l) {
-    switch (l) {
-      case HandoutLayout.onePerPage: return 1;
-      case HandoutLayout.twoPerPage: return 1;
-      case HandoutLayout.threePerPage: return 1;
-      case HandoutLayout.fourPerPage: return 2;
-      case HandoutLayout.sixPerPage: return 2;
-      case HandoutLayout.ninePerPage: return 3;
+      case HandoutLayout.onePerPage:
+        return 1;
+      case HandoutLayout.twoPerPage:
+        return 2;
+      case HandoutLayout.threePerPage:
+        return 3;
+      case HandoutLayout.fourPerPage:
+        return 4;
+      case HandoutLayout.sixPerPage:
+        return 6;
+      case HandoutLayout.ninePerPage:
+        return 9;
     }
   }
 
   int _colsForLayout(HandoutLayout l) {
     switch (l) {
-      case HandoutLayout.onePerPage: return 1;
-      case HandoutLayout.twoPerPage: return 2;
-      case HandoutLayout.threePerPage: return 3;
-      case HandoutLayout.fourPerPage: return 2;
-      case HandoutLayout.sixPerPage: return 3;
-      case HandoutLayout.ninePerPage: return 3;
+      case HandoutLayout.onePerPage:
+        return 1;
+      case HandoutLayout.twoPerPage:
+        return 2;
+      case HandoutLayout.threePerPage:
+        return 3;
+      case HandoutLayout.fourPerPage:
+        return 2;
+      case HandoutLayout.sixPerPage:
+        return 3;
+      case HandoutLayout.ninePerPage:
+        return 3;
     }
   }
 
-  Future<String> saveHandout(Presentation presentation, {HandoutLayout layout = HandoutLayout.sixPerPage}) async {
+  Future<String> saveHandout(
+    Presentation presentation, {
+    HandoutLayout layout = HandoutLayout.sixPerPage,
+  }) async {
     final bytes = await buildHandout(presentation, layout: layout);
     final dir = await getApplicationDocumentsDirectory();
     final safeTitle = presentation.title.replaceAll(RegExp(r'[^\w\s-]'), '');

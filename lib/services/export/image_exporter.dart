@@ -2,8 +2,10 @@
 import 'dart:io';
 import 'dart:typed_data';
 import 'dart:ui' as ui;
+
 import 'package:flutter/material.dart';
 import 'package:path_provider/path_provider.dart';
+
 import '../../data/models/presentation.dart';
 import '../../data/models/slide.dart';
 import '../../data/models/slide_element.dart';
@@ -24,7 +26,10 @@ class ImageExporter {
     int jpegQuality = 85,
   }) async {
     final recorder = ui.PictureRecorder();
-    final canvas = Canvas(recorder, Rect.fromLTWH(0, 0, _slideW * scale, _slideH * scale));
+    final canvas = Canvas(
+      recorder,
+      Rect.fromLTWH(0, 0, _slideW * scale, _slideH * scale),
+    );
 
     // Scale canvas
     canvas.scale(scale);
@@ -41,7 +46,10 @@ class ImageExporter {
     }
 
     final picture = recorder.endRecording();
-    final img = await picture.toImage((_slideW * scale).round(), (_slideH * scale).round());
+    final img = await picture.toImage(
+      (_slideW * scale).round(),
+      (_slideH * scale).round(),
+    );
 
     late ui.ImageByteFormat byteFormat;
     if (format == ImageExportFormat.jpg) {
@@ -97,10 +105,7 @@ class ImageExporter {
     } else if (el.type == SlideElementType.shape) {
       canvas.save();
       final rect = Rect.fromLTWH(el.x, el.y, el.width, el.height);
-      canvas.drawRect(
-        rect,
-        Paint()..color = const Color(0xFF4472C4),
-      );
+      canvas.drawRect(rect, Paint()..color = const Color(0xFF4472C4));
       canvas.drawRect(
         rect,
         Paint()
@@ -128,8 +133,13 @@ class ImageExporter {
     final paths = <String>[];
 
     for (int i = 0; i < presentation.slides.length; i++) {
-      final bytes = await exportSlide(presentation.slides[i], format: format, scale: scale);
-      final path = '${folder.path}/Slide_${(i + 1).toString().padLeft(2, '0')}.$ext';
+      final bytes = await exportSlide(
+        presentation.slides[i],
+        format: format,
+        scale: scale,
+      );
+      final path =
+          '${folder.path}/Slide_${(i + 1).toString().padLeft(2, '0')}.$ext';
       await File(path).writeAsBytes(bytes);
       paths.add(path);
     }

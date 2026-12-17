@@ -1,38 +1,80 @@
 import 'package:flutter/material.dart';
 
+/// Microsoft 365 / Fluent colour tokens used across the editor chrome.
+///
+/// Legacy names are kept so existing widgets keep compiling while every
+/// surface resolves to the current light-theme palette.
 class AppColors {
   AppColors._();
 
-  // Tab & Ribbon Colors
-  static const Color tabRow = Color(0xFFBFDBFF);
-  static const Color activeTab = Color(0xFFEAF2FB);
-  static const Color tabBorder = Color(0xFF8DB2E3);
-  static const Color ribbon = Color(0xFFD4E3F3);
+  // ---------------------------------------------------------------------------
+  // Base neutrals (Microsoft 365 light theme)
+  // ---------------------------------------------------------------------------
+  static const Color surface = Color(0xFFFFFFFF);
+  static const Color surfaceMuted = Color(0xFFF8F7F6);
+  static const Color surfaceAlt = Color(0xFFF3F2F1);
+  static const Color backdrop = Color(0xFFEDEBE9);
+  static const Color workspace = Color(0xFFF3F2F1);
 
-  // Group Box Colors
-  static const Color groupBoxFill = Color(0xFFE9F1FA);
-  static const Color groupBoxBorder = Color(0xFFA9C4E4);
-  static const Color groupLabelStrip = Color(0xFFC1D9F0);
-  static const Color groupNameText = Color(0xFF1F3F73);
+  static const Color border = Color(0xFFE1DFDD);
+  static const Color borderStrong = Color(0xFFD2D0CE);
+  static const Color divider = Color(0xFFEDEBE9);
 
-  // Workspace Gradient
-  static const Color workspaceGradientStart = Color(0xFFA0BFE8);
-  static const Color workspaceGradientEnd = Color(0xFF5F89C2);
+  static const Color text = Color(0xFF201F1E);
+  static const Color textSecondary = Color(0xFF605E5C);
+  static const Color textTertiary = Color(0xFF8A8886);
+  static const Color disabled = Color(0xFFA19F9D);
 
-  // Status Bar
-  static const Color statusBar = Color(0xFFBDD6F5);
+  // ---------------------------------------------------------------------------
+  // PowerPoint brand accent
+  // ---------------------------------------------------------------------------
+  static const Color accent = Color(0xFFC43E1C);
+  static const Color accentHover = Color(0xFFA93318);
+  static const Color accentPressed = Color(0xFF8F2B14);
+  static const Color accentTint = Color(0xFFFBEAE5);
+  static const Color accentTintStrong = Color(0xFFF6D5CB);
+  static const Color accentBorder = Color(0xFFEBC2B6);
 
-  // Interaction Colors
-  static const Color hover = Color(0xFFFFE8A8);
-  static const Color hoverBorder = Color(0xFFE5B24A);
-  static const Color selectedOrange = Color(0xFFF2A73F);
-  static const Color selectedFill = Color(0xFFFFD98A);
+  // ---------------------------------------------------------------------------
+  // Ribbon & shell aliases (legacy names)
+  // ---------------------------------------------------------------------------
+  static const Color tabRow = surfaceMuted;
+  static const Color activeTab = surface;
+  static const Color tabBorder = border;
+  static const Color ribbon = surface;
 
-  // Brand / Main Button / Logo
-  static const Color mainButton = Color(0xFFD24726);
-  static const Color logo = Color(0xFFD24726);
-  static const Color pressed = Color(0xFFB83C1E);
+  static const Color lightTabRow = surfaceMuted;
+  static const Color lightTabActive = surface;
+  static const Color lightTabBorder = border;
+  static const Color lightRibbon = surface;
+  static const Color lightHover = surfaceAlt;
+  static const Color lightSelected = border;
+  static const Color lightBorder = border;
+  static const Color lightText = text;
 
-  // Text
-  static const Color text = Color(0xFF111111);
+  static bool usesLightRibbon(String tab) => true;
+
+  // Group boxes
+  static const Color groupBoxFill = surface;
+  static const Color groupBoxBorder = border;
+  static const Color groupLabelStrip = surface;
+  static const Color groupNameText = textSecondary;
+
+  // Workspace (flat neutral in the current Office canvas)
+  static const Color workspaceGradientStart = workspace;
+  static const Color workspaceGradientEnd = workspace;
+
+  // Status bar
+  static const Color statusBar = surfaceMuted;
+
+  // Interaction states
+  static const Color hover = surfaceAlt;
+  static const Color hoverBorder = border;
+  static const Color selectedOrange = accent;
+  static const Color selectedFill = accentTint;
+
+  // Brand / primary action / logo
+  static const Color mainButton = accent;
+  static const Color logo = accent;
+  static const Color pressed = accentPressed;
 }

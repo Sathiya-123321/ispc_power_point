@@ -1,4 +1,5 @@
-﻿import 'package:flutter/material.dart';
+import 'package:flutter/material.dart';
+
 class CommandSearchOverlay extends StatelessWidget {
   const CommandSearchOverlay({super.key});
   @override

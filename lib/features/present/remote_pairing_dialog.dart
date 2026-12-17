@@ -7,6 +7,7 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:qr_flutter/qr_flutter.dart';
 
+import '../../core/theme/app_colors.dart';
 import '../../services/remote_control_service.dart';
 
 /// Shows the pairing dialog.  The service is started on open and stopped on
@@ -82,13 +83,17 @@ class _RemotePairingDialogState extends State<_RemotePairingDialog> {
               const SizedBox(height: 24),
 
               if (_serverError) ...[
-                const Icon(Icons.wifi_off, size: 56, color: Colors.grey),
+                const Icon(
+                  Icons.wifi_off,
+                  size: 56,
+                  color: AppColors.textTertiary,
+                ),
                 const SizedBox(height: 16),
                 const Text(
                   'Remote control unavailable on this network.',
                   textAlign: TextAlign.center,
                   style: TextStyle(
-                    color: Colors.grey,
+                    color: AppColors.textTertiary,
                     fontSize: 15,
                     fontFamily: 'Segoe UI',
                   ),
@@ -98,7 +103,10 @@ class _RemotePairingDialogState extends State<_RemotePairingDialog> {
                 const SizedBox(height: 16),
                 const Text(
                   'Starting server…',
-                  style: TextStyle(fontFamily: 'Segoe UI', color: Colors.grey),
+                  style: TextStyle(
+                    fontFamily: 'Segoe UI',
+                    color: AppColors.textTertiary,
+                  ),
                 ),
               ] else ...[
                 // ── QR code ──────────────────────────────────────────────
@@ -131,7 +139,7 @@ class _RemotePairingDialogState extends State<_RemotePairingDialog> {
                     fontWeight: FontWeight.bold,
                     letterSpacing: 10,
                     fontFamily: 'Segoe UI',
-                    color: Color(0xFF1A1A2E),
+                    color: AppColors.text,
                   ),
                 ),
                 const SizedBox(height: 8),
@@ -142,7 +150,7 @@ class _RemotePairingDialogState extends State<_RemotePairingDialog> {
                   textAlign: TextAlign.center,
                   style: const TextStyle(
                     fontSize: 13,
-                    color: Colors.blueGrey,
+                    color: AppColors.textSecondary,
                     fontFamily: 'Segoe UI',
                   ),
                 ),
@@ -203,7 +211,7 @@ class _RemotePairingDialogState extends State<_RemotePairingDialog> {
                 child: ElevatedButton(
                   onPressed: () => Navigator.of(context).pop(),
                   style: ElevatedButton.styleFrom(
-                    backgroundColor: const Color(0xFFD24726),
+                    backgroundColor: AppColors.accent,
                     foregroundColor: Colors.white,
                     shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(8),

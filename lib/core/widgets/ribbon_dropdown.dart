@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
+
 import '../theme/app_colors.dart';
+import '../theme/app_text_styles.dart';
 
 class RibbonDropdown<T> extends StatelessWidget {
   final T? value;
@@ -7,6 +9,7 @@ class RibbonDropdown<T> extends StatelessWidget {
   final ValueChanged<T?>? onChanged;
   final double width;
   final double height;
+  final bool lightStyle;
 
   const RibbonDropdown({
     super.key,
@@ -15,6 +18,7 @@ class RibbonDropdown<T> extends StatelessWidget {
     this.onChanged,
     this.width = 110,
     this.height = 24,
+    this.lightStyle = false,
   });
 
   @override
@@ -23,11 +27,11 @@ class RibbonDropdown<T> extends StatelessWidget {
       width: width,
       height: height,
       decoration: BoxDecoration(
-        color: Colors.white,
-        border: Border.all(color: AppColors.tabBorder, width: 1.0),
-        borderRadius: BorderRadius.circular(2.0),
+        color: AppColors.surface,
+        border: Border.all(color: AppColors.borderStrong, width: 1.0),
+        borderRadius: BorderRadius.circular(4.0),
       ),
-      padding: const EdgeInsets.symmetric(horizontal: 4.0),
+      padding: const EdgeInsets.symmetric(horizontal: 5.0),
       alignment: Alignment.center,
       child: DropdownButtonHideUnderline(
         child: DropdownButton<T>(
@@ -37,17 +41,18 @@ class RibbonDropdown<T> extends StatelessWidget {
           isDense: true,
           isExpanded: true,
           icon: const Icon(
-            Icons.keyboard_arrow_down,
-            size: 16,
-            color: Color(0xFF555555),
+            Icons.keyboard_arrow_down_rounded,
+            size: 14,
+            color: AppColors.textSecondary,
           ),
           style: const TextStyle(
-            fontFamily: 'Segoe UI',
-            fontSize: 12,
+            fontFamily: AppTextStyles.interfaceFontFamily,
+            fontSize: 11.5,
             color: AppColors.text,
           ),
-          dropdownColor: Colors.white,
-          elevation: 4,
+          dropdownColor: AppColors.surface,
+          elevation: 8,
+          borderRadius: BorderRadius.circular(4),
         ),
       ),
     );

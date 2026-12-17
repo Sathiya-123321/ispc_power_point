@@ -1,5 +1,12 @@
+import 'package:flutter/material.dart';
 import 'package:uuid/uuid.dart';
+
+import 'animation_effect.dart';
+import 'comment.dart';
+import 'ink_stroke.dart';
 import 'slide_element.dart';
+import 'slide_recording.dart';
+import 'transition_effect.dart';
 
 enum SlideLayoutType { titleSlide, titleAndContent, blank }
 
@@ -9,6 +16,28 @@ class Slide {
   final SlideLayoutType layout;
   final List<SlideElement> elements;
   final String notes;
+  final Color? backgroundColor;
+
+  /// Transition and advance settings for this slide.
+  final TransitionEffect transition;
+
+  /// Ordered object-animation sequence for this slide. The order is the
+  /// sequence shown in the Animation Pane and used by Slide Show.
+  final List<AnimationEffect> animations;
+  final bool isHidden;
+
+  /// Rehearsed Slide Show timing for this slide, in milliseconds.
+  final int? rehearsedDurationMs;
+
+  /// Narration, webcam clips and timing captured in the Record workspace.
+  final SlideRecording? recording;
+
+  /// Review comments attached to this slide.
+  final List<Comment> comments;
+
+  /// Pen/highlighter annotations drawn during Slide Show and kept with the
+  /// slide. Review → Hide Ink hides them without deleting the stroke data.
+  final List<InkStroke> inkStrokes;
 
   const Slide({
     required this.id,
@@ -16,7 +45,17 @@ class Slide {
     this.layout = SlideLayoutType.titleSlide,
     this.elements = const [],
     this.notes = '',
+    this.backgroundColor,
+    this.transition = const TransitionEffect(),
+    this.animations = const [],
+    this.isHidden = false,
+    this.rehearsedDurationMs,
+    this.recording,
+    this.comments = const [],
+    this.inkStrokes = const [],
   });
+
+  bool get hasRecording => recording?.hasMedia == true;
 
   Slide copyWith({
     String? id,
@@ -24,6 +63,17 @@ class Slide {
     SlideLayoutType? layout,
     List<SlideElement>? elements,
     String? notes,
+    Color? backgroundColor,
+    bool clearBackgroundColor = false,
+    TransitionEffect? transition,
+    List<AnimationEffect>? animations,
+    bool? isHidden,
+    int? rehearsedDurationMs,
+    bool clearRehearsedDuration = false,
+    SlideRecording? recording,
+    bool clearRecording = false,
+    List<Comment>? comments,
+    List<InkStroke>? inkStrokes,
   }) {
     return Slide(
       id: id ?? this.id,
@@ -31,10 +81,25 @@ class Slide {
       layout: layout ?? this.layout,
       elements: elements ?? this.elements,
       notes: notes ?? this.notes,
+      backgroundColor: clearBackgroundColor
+          ? null
+          : backgroundColor ?? this.backgroundColor,
+      transition: transition ?? this.transition,
+      animations: animations ?? this.animations,
+      isHidden: isHidden ?? this.isHidden,
+      rehearsedDurationMs: clearRehearsedDuration
+          ? null
+          : rehearsedDurationMs ?? this.rehearsedDurationMs,
+      recording: clearRecording ? null : recording ?? this.recording,
+      comments: comments ?? this.comments,
+      inkStrokes: inkStrokes ?? this.inkStrokes,
     );
   }
 
-  static Slide createDefault({required int index, SlideLayoutType layout = SlideLayoutType.titleSlide}) {
+  static Slide createDefault({
+    required int index,
+    SlideLayoutType layout = SlideLayoutType.titleSlide,
+  }) {
     const uuid = Uuid();
     final List<SlideElement> defaultElements = [];
 

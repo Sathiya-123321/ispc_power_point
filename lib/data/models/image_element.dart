@@ -1,5 +1,10 @@
-﻿import 'slide_element.dart';
+import 'slide_element.dart';
+
 class ImageElement extends SlideElement {
-  final String imagePath;
-  ImageElement({required super.id, required super.x, required super.y, required this.imagePath});
+  ImageElement({
+    required super.id,
+    required super.x,
+    required super.y,
+    required super.imagePath,
+  }) : super(type: SlideElementType.image);
 }

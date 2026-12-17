@@ -1,3 +1,3 @@
-﻿class OutlineParser {
+class OutlineParser {
   List<String> parseOutline(String rawText) => [];
 }

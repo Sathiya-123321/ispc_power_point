@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+
 import '../../core/theme/app_colors.dart';
 import '../../state/ribbon_controller.dart';
 
@@ -16,133 +17,141 @@ class TabRow extends ConsumerWidget {
       'Home',
       'Insert',
       'Design',
+      'Transitions',
       'Animations',
       'Slide Show',
+      'Record',
       'Review',
       'View',
+      'Help',
+    ];
+
+    final contextualTabs = <String>[
+      if (ribbonState.contextualTab == ContextualTab.pictureFormat)
+        'Picture Format',
+      if (ribbonState.contextualTab == ContextualTab.tableDesign)
+        'Table Design',
+      if (ribbonState.contextualTab == ContextualTab.slideMaster)
+        'Slide Master',
     ];
 
     return Container(
-      height: 36,
-      color: AppColors.tabRow,
-      padding: const EdgeInsets.only(left: 8.0, right: 8.0),
-      child: Row(
-        crossAxisAlignment: CrossAxisAlignment.end,
-        children: [
-          ...standardTabs.map((tab) {
-            final bool isActive = ribbonState.activeTab == tab;
-            return _TabItem(
-              title: tab,
-              isActive: isActive,
-              onTap: () => ribbonNotifier.setTab(tab),
-            );
-          }),
-
-          // Contextual tabs in orange-red
-          if (ribbonState.contextualTab == ContextualTab.pictureFormat)
-            _ContextualTabItem(
-              title: 'Picture Format',
-              isActive: ribbonState.activeTab == 'Picture Format',
-              onTap: () => ribbonNotifier.setTab('Picture Format'),
+      height: 34,
+      decoration: const BoxDecoration(
+        color: AppColors.tabRow,
+        border: Border(bottom: BorderSide(color: AppColors.border)),
+      ),
+      child: SingleChildScrollView(
+        scrollDirection: Axis.horizontal,
+        child: Row(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            const SizedBox(width: 4),
+            ...standardTabs.map(
+              (tab) => _TabItem(
+                title: tab,
+                isActive: ribbonState.activeTab == tab,
+                onTap: () => ribbonNotifier.setTab(tab),
+                isFileTab: tab == 'File',
+              ),
             ),
-          if (ribbonState.contextualTab == ContextualTab.tableDesign)
-            _ContextualTabItem(
-              title: 'Table Design',
-              isActive: ribbonState.activeTab == 'Table Design',
-              onTap: () => ribbonNotifier.setTab('Table Design'),
-            ),
-          if (ribbonState.contextualTab == ContextualTab.slideMaster)
-            _ContextualTabItem(
-              title: 'Slide Master',
-              isActive: ribbonState.activeTab == 'Slide Master',
-              onTap: () => ribbonNotifier.setTab('Slide Master'),
-            ),
-        ],
+            if (contextualTabs.isNotEmpty) ...[
+              Container(
+                width: 1,
+                height: 16,
+                margin: const EdgeInsets.symmetric(horizontal: 8),
+                alignment: Alignment.center,
+                child: const ColoredBox(color: AppColors.border),
+              ),
+              ...contextualTabs.map(
+                (tab) => _TabItem(
+                  title: tab,
+                  isActive: ribbonState.activeTab == tab,
+                  onTap: () => ribbonNotifier.setTab(tab),
+                  isContextual: true,
+                ),
+              ),
+            ],
+            const SizedBox(width: 8),
+          ],
+        ),
       ),
     );
   }
 }
 
-class _TabItem extends StatelessWidget {
+class _TabItem extends StatefulWidget {
   final String title;
   final bool isActive;
   final VoidCallback onTap;
+  final bool isContextual;
+  final bool isFileTab;
 
   const _TabItem({
     required this.title,
     required this.isActive,
     required this.onTap,
+    this.isContextual = false,
+    this.isFileTab = false,
   });
 
   @override
-  Widget build(BuildContext context) {
-    return GestureDetector(
-      onTap: onTap,
-      child: Container(
-        height: 30,
-        margin: const EdgeInsets.only(right: 2.0),
-        padding: const EdgeInsets.symmetric(horizontal: 14.0),
-        decoration: BoxDecoration(
-          color: isActive ? AppColors.activeTab : Colors.transparent,
-          border: isActive
-              ? const Border(
-                  top: BorderSide(color: AppColors.tabBorder, width: 1.0),
-                  left: BorderSide(color: AppColors.tabBorder, width: 1.0),
-                  right: BorderSide(color: AppColors.tabBorder, width: 1.0),
-                )
-              : null,
-          borderRadius: isActive ? const BorderRadius.vertical(top: Radius.circular(3.0)) : null,
-        ),
-        alignment: Alignment.center,
-        child: Text(
-          title,
-          style: TextStyle(
-            fontFamily: 'Segoe UI',
-            fontSize: 12.5,
-            fontWeight: isActive ? FontWeight.bold : FontWeight.w500,
-            color: isActive ? AppColors.mainButton : AppColors.text,
-          ),
-        ),
-      ),
-    );
-  }
+  State<_TabItem> createState() => _TabItemState();
 }
 
-class _ContextualTabItem extends StatelessWidget {
-  final String title;
-  final bool isActive;
-  final VoidCallback onTap;
-
-  const _ContextualTabItem({
-    required this.title,
-    required this.isActive,
-    required this.onTap,
-  });
+class _TabItemState extends State<_TabItem> {
+  bool _isHovered = false;
 
   @override
   Widget build(BuildContext context) {
-    return GestureDetector(
-      onTap: onTap,
-      child: Container(
-        height: 30,
-        margin: const EdgeInsets.only(left: 4.0, right: 2.0),
-        padding: const EdgeInsets.symmetric(horizontal: 12.0),
-        decoration: BoxDecoration(
-          color: isActive ? AppColors.activeTab : const Color(0xFFFDE8E1),
-          border: Border.all(
-            color: AppColors.selectedOrange,
-            width: 1.0,
+    final bool active = widget.isActive;
+    final bool contextual = widget.isContextual;
+
+    final Color textColor = contextual || (widget.isFileTab && active)
+        ? AppColors.accent
+        : AppColors.text;
+
+    final Color background = active
+        ? (contextual ? AppColors.accentTint : AppColors.surface)
+        : _isHovered
+        ? AppColors.surfaceAlt
+        : Colors.transparent;
+
+    return MouseRegion(
+      cursor: SystemMouseCursors.click,
+      onEnter: (_) => setState(() => _isHovered = true),
+      onExit: (_) => setState(() => _isHovered = false),
+      child: GestureDetector(
+        behavior: HitTestBehavior.opaque,
+        onTap: widget.onTap,
+        child: AnimatedContainer(
+          duration: const Duration(milliseconds: 90),
+          curve: Curves.easeOut,
+          margin: EdgeInsets.only(
+            left: contextual ? 2 : 0,
+            right: contextual ? 2 : 0,
           ),
-          borderRadius: const BorderRadius.vertical(top: Radius.circular(3.0)),
-        ),
-        alignment: Alignment.center,
-        child: Text(
-          title,
-          style: const TextStyle(
-            fontFamily: 'Segoe UI',
-            fontSize: 12.5,
-            fontWeight: FontWeight.bold,
-            color: AppColors.mainButton,
+          padding: const EdgeInsets.symmetric(horizontal: 12),
+          decoration: BoxDecoration(
+            color: background,
+            border: active
+                ? const Border(
+                    bottom: BorderSide(color: AppColors.accent, width: 2),
+                  )
+                : const Border(
+                    bottom: BorderSide(color: Colors.transparent, width: 2),
+                  ),
+          ),
+          alignment: Alignment.center,
+          child: Text(
+            widget.title,
+            style: TextStyle(
+              fontFamily: 'Segoe UI',
+              fontSize: 12.5,
+              height: 1.0,
+              fontWeight: active ? FontWeight.w600 : FontWeight.w400,
+              color: textColor,
+            ),
           ),
         ),
       ),

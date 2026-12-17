@@ -116,6 +116,10 @@ class DeckOptimizerService {
               // Each table ≈ 10 KB + text
               totalBytes += 10 * 1024 + el.text.length * 2;
               break;
+            default:
+              // Audio, video, charts, SmartArt, icons and 3D objects.
+              totalBytes += 10 * 1024;
+              break;
           }
         }
       }
@@ -208,11 +212,12 @@ class DeckOptimizerService {
   /// Two slides with the same signature are considered duplicates.
   String _slideSignature(Slide slide) {
     // Collect all non-placeholder texts, sort for order-independence.
-    final texts = slide.elements
-        .where((e) => !e.isPlaceholder)
-        .map((e) => '${e.type.name}:${e.text.trim()}')
-        .toList()
-      ..sort();
+    final texts =
+        slide.elements
+            .where((e) => !e.isPlaceholder)
+            .map((e) => '${e.type.name}:${e.text.trim()}')
+            .toList()
+          ..sort();
     return texts.join('|');
   }
 }

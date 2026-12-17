@@ -1,11 +1,13 @@
 // ignore_for_file: avoid_print
 import 'dart:io';
 import 'dart:typed_data';
+
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:pdf/pdf.dart';
 import 'package:pdf/widgets.dart' as pw;
+
 import '../../data/models/presentation.dart';
 import '../../data/models/slide.dart';
 import '../../data/models/slide_element.dart';
@@ -39,9 +41,7 @@ class PdfExporter {
             return pw.Stack(
               children: [
                 // White background
-                pw.Positioned.fill(
-                  child: pw.Container(color: PdfColors.white),
-                ),
+                pw.Positioned.fill(child: pw.Container(color: PdfColors.white)),
                 // Elements
                 ..._buildSlideElements(slide),
                 // Slide number
@@ -51,7 +51,10 @@ class PdfExporter {
                     right: 12,
                     child: pw.Text(
                       '${i + 1} / ${presentation.slides.length}',
-                      style: const pw.TextStyle(fontSize: 8, color: PdfColors.grey600),
+                      style: const pw.TextStyle(
+                        fontSize: 8,
+                        color: PdfColors.grey600,
+                      ),
                     ),
                   ),
               ],
@@ -69,8 +72,13 @@ class PdfExporter {
               return pw.Column(
                 crossAxisAlignment: pw.CrossAxisAlignment.start,
                 children: [
-                  pw.Text('Notes – Slide ${i + 1}',
-                      style: pw.TextStyle(fontSize: 14, fontWeight: pw.FontWeight.bold)),
+                  pw.Text(
+                    'Notes – Slide ${i + 1}',
+                    style: pw.TextStyle(
+                      fontSize: 14,
+                      fontWeight: pw.FontWeight.bold,
+                    ),
+                  ),
                   pw.SizedBox(height: 12),
                   pw.Text(slide.notes, style: const pw.TextStyle(fontSize: 11)),
                 ],
@@ -106,8 +114,12 @@ class PdfExporter {
                 displayText,
                 style: pw.TextStyle(
                   fontSize: el.fontSize * 0.72, // 96dpi → 72pt
-                  fontWeight: el.isBold ? pw.FontWeight.bold : pw.FontWeight.normal,
-                  fontStyle: el.isItalic ? pw.FontStyle.italic : pw.FontStyle.normal,
+                  fontWeight: el.isBold
+                      ? pw.FontWeight.bold
+                      : pw.FontWeight.normal,
+                  fontStyle: el.isItalic
+                      ? pw.FontStyle.italic
+                      : pw.FontStyle.normal,
                   color: _toPdfColor(el.fontColor),
                 ),
                 textAlign: _toPdfAlign(el.alignment),
@@ -138,7 +150,10 @@ class PdfExporter {
   }
 
   /// Save to a temp file and return the path
-  Future<String> savePdf(Presentation presentation, {bool includeNotes = false}) async {
+  Future<String> savePdf(
+    Presentation presentation, {
+    bool includeNotes = false,
+  }) async {
     final bytes = await exportToPdf(presentation, includeNotes: includeNotes);
     final dir = await getApplicationDocumentsDirectory();
     final safeTitle = presentation.title.replaceAll(RegExp(r'[^\w\s-]'), '');
